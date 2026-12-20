@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1024" font-family="Segoe UI, Arial, sans-serif" fill="#eef7ef">
+<title>Aetheria · Denah medan v1</title>
+<desc>Proyeksi vertikal. Bagian kiri 600 kali 400 meter. Utara ke atas. Koordinat Three.js dari simpang Emerald Plains.</desc>
+<defs>
+ <pattern id="grid" x="32" y="24" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 64V0H64" stroke="#9fdce3" stroke-width="1.6" opacity=".28" fill="none"/></pattern>
+ <pattern id="woods" width="31" height="29" patternUnits="userSpaceOnUse"><path d="M0 15l5 -9 5 9zm17 13 5 -9 5 9z" fill="none" stroke="#8ddbb7" opacity=".45"/></pattern>
+ <style>.route{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:7}.ring{fill:none;stroke:#adced0;stroke-width:2} .head{font-size:18px;letter-spacing:3px;fill:#eecb7c;font-weight:600} .coord{font:17px Consolas,monospace;fill:#a6c8ce}</style>
+</defs>
+<rect width="1920" height="1024" fill="#092333"/>
+<g id="land" fill="#234e51" stroke="#a5ddcc" stroke-width="3" stroke-linejoin="round">
+ <path d="M533 912L565 881 524 842 464 855 423 780 358 804 270 723 237 639 172 602 198 550 139 488 211 370 251 348 212 251 300 165 390 130 438 68 532 77 559 38 608 39 644 14 737 3 824 22 949 81 935 123 1008 67 1053 64 1119 25 1192 84 1184 124 1243 151 1298 262 1231 353 1251 414 1320 428 1321 460 1396 500 1340 571 1267 598 1253 646 1309 699 1219 783 1179 760 1045 879 971 852 877 925 809 984 726 1019 665 985 632 944 566 950Z"/>
+ <path d="M16 321L48 240 92 227 155 291 162 339 99 408 67 356Z M52 514L85 491 110 509 79 553Z M65 678L98 604 149 590 207 654 135 737Z M195 744L226 720 246 739 222 780Z M1327 227L1373 173 1433 146 1513 199 1516 261 1464 323 1425 369 1376 300 1348 289Z"/>
+ <circle cx="1243" cy="378" r="9"/><circle cx="1267" cy="362" r="9"/><circle cx="1289" cy="341" r="9"/><circle cx="1318" cy="322" r="9"/><circle cx="1343" cy="305" r="9"/><circle cx="1365" cy="291" r="9"/>
+</g>
+<path fill="url(#woods)" d="M156 482L259 330 235 259 427 108 608 84 531 365 486 546 326 684 223 584Z"/>
+<g id="peaks" stroke="#b1b69e" stroke-width="2" fill="#485e58">
+<path d="M920 380Q928 161 1117 49L1272 255 1168 345 1078 361 1029 429Z M1112 476L1160 431 1360 506 1267 580Z"/>
+<g transform="translate(1093 124) rotate(-30)"><ellipse rx="54" ry="33"/><ellipse rx="41.58" ry="25.41"/><ellipse rx="29.700000000000003" ry="18.150000000000002"/><ellipse rx="17.82" ry="10.89"/></g><g transform="translate(1141 229) rotate(-30)"><ellipse rx="91" ry="66"/><ellipse rx="70.07000000000001" ry="50.82"/><ellipse rx="50.050000000000004" ry="36.300000000000004"/><ellipse rx="30.03" ry="21.78"/></g><g transform="translate(993 306) rotate(-30)"><ellipse rx="64" ry="41"/><ellipse rx="49.28" ry="31.57"/><ellipse rx="35.2" ry="22.55"/><ellipse rx="21.12" ry="13.530000000000001"/></g><g transform="translate(1250 512) rotate(20)"><ellipse rx="83" ry="35"/><ellipse rx="63.910000000000004" ry="26.95"/><ellipse rx="45.650000000000006" ry="19.25"/><ellipse rx="27.39" ry="11.55"/></g>
+</g>
+<path id="lake" d="M809 715Q830 649 960 620Q1010 560 1141 569L1206 637 1187 691 1211 742 1092 780 1044 838 987 787 886 749Z" fill="#127d97" stroke="#63d7e4" stroke-width="3"/>
+<circle cx="1072" cy="650" r="39" fill="#234e51" stroke="#92c7b9" stroke-width="3"/>
+<rect width="1536" height="1024" fill="url(#grid)"/>
+<path d="M0 600H1536 M736 0V1024" stroke="#b7e3dc" stroke-dasharray="6 6" opacity=".55"/>
+<g id="arena" class="ring"><circle cx="734" cy="288" r="95"/><circle cx="734" cy="288" r="78"/><circle cx="733" cy="120" r="68" stroke-dasharray="4 5"/><circle cx="395" cy="511" r="58"/></g>
+<path id="jam" class="route" stroke="#ffce74" d="M738 916C693 872 790 789 733 757S740 658 736 600Q739 553 716 537T735 459L734 388 M736 600C610 573 436 640 395 511 M432 572Q525 538 474 459C527 402 555 391 488 351Q442 293 545 279L588 279Q601 395 734 421 M734 388V288"/>
+<path id="expansion" class="route" stroke="#88e7d9" stroke-width="5" stroke-dasharray="11 10" d="M736 600C879 611 872 557 1028 534S1023 406 1156 401L1243 378 1289 341 1365 291 1425 262 M728 750C760 804 768 688 884 659L949 631 1072 650 M395 511Q245 340 100 318"/>
+<g transform="translate(738 916)"><circle r="21" fill="#ffcf77" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">01</text><title>Spawn Cliff</title></g>
+<g transform="translate(736 600)"><circle r="21" fill="#ffcf77" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">02</text><title>Emerald Plains</title></g>
+<g transform="translate(734 388)"><circle r="21" fill="#ffcf77" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">03</text><title>Ancient Gate</title></g>
+<g transform="translate(395 511)"><circle r="21" fill="#ffcf77" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">04</text><title>Whispering Forest</title></g>
+<g transform="translate(734 288)"><circle r="21" fill="#ffcf77" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">05</text><title>Arena Guardian</title></g>
+<g transform="translate(733 120)"><circle r="21" fill="#95eddf" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">06</text><title>World Tree</title></g>
+<g transform="translate(1072 650)"><circle r="21" fill="#95eddf" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">07</text><title>Azure Lake</title></g>
+<g transform="translate(1425 262)"><circle r="21" fill="#95eddf" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">08</text><title>Skyfall Peaks</title></g>
+<g transform="translate(100 318)"><circle r="21" fill="#95eddf" stroke="#092333" stroke-width="4"/><text font-size="19" y="7" text-anchor="middle" font-weight="700" fill="#092333">09</text><title>Reruntuhan barat</title></g>
+<text x="40" y="63" font-family="Georgia,serif" font-size="42" letter-spacing="6">AETHERIA</text><text x="43" y="101" class="head">DENAH MEDAN  /  01</text>
+<g transform="translate(1465 53)" text-anchor="middle"><text font-size="24">N</text><path d="M0 10L-13 56 0 47 13 56Z" fill="#ffce74"/></g>
+<g transform="translate(47 951)" font-size="18"><path d="M0 -8V0H256V-8M128 -8V0" fill="none" stroke="#eef7ef" stroke-width="4"/><text y="28">0</text><text x="117" y="28">50</text><text x="234" y="28">100 m</text></g>
+<rect x="1536" width="384" height="1024" fill="#102e3d"/>
+<g transform="translate(1566 49)"><text class="head">TITIK ACUAN</text><text class="coord" y="32">X timur · Y atas · Z selatan</text>
+<g transform="translate(0 87)"><text font-size="22"><tspan fill="#ffcf77">01   </tspan>Spawn Cliff</text><text y="26" x="36" class="coord">0.8 / 6 / 123.4 m</text></g>
+<g transform="translate(0 162)"><text font-size="22"><tspan fill="#ffcf77">02   </tspan>Emerald Plains</text><text y="26" x="36" class="coord">0 / 12 / 0 m</text></g>
+<g transform="translate(0 237)"><text font-size="22"><tspan fill="#ffcf77">03   </tspan>Ancient Gate</text><text y="26" x="36" class="coord">-0.8 / 22 / -82.8 m</text></g>
+<g transform="translate(0 312)"><text font-size="22"><tspan fill="#ffcf77">04   </tspan>Whispering Forest</text><text y="26" x="36" class="coord">-133.2 / 14 / -34.8 m</text></g>
+<g transform="translate(0 387)"><text font-size="22"><tspan fill="#ffcf77">05   </tspan>Arena Guardian</text><text y="26" x="36" class="coord">-0.8 / 25 / -121.9 m</text></g>
+<g transform="translate(0 462)"><text font-size="22"><tspan fill="#95eddf">06   </tspan>World Tree</text><text y="26" x="36" class="coord">-1.2 / 38 / -187.5 m</text></g>
+<g transform="translate(0 537)"><text font-size="22"><tspan fill="#95eddf">07   </tspan>Azure Lake</text><text y="26" x="36" class="coord">131.3 / 5 / 19.5 m</text></g>
+<g transform="translate(0 612)"><text font-size="22"><tspan fill="#95eddf">08   </tspan>Skyfall Peaks</text><text y="26" x="36" class="coord">269.1 / 58 / -132 m</text></g>
+<g transform="translate(0 687)"><text font-size="22"><tspan fill="#95eddf">09   </tspan>Reruntuhan barat</text><text y="26" x="36" class="coord">-248.4 / 18 / -110.2 m</text></g>
+<g transform="translate(0 775)" font-size="19"><path d="M0 0H50" stroke="#ffce74" stroke-width="6"/><text x="67" y="6">Rute Game Jam</text><path d="M0 39H50" stroke="#88e7d9" stroke-width="5" stroke-dasharray="9 6"/><text x="67" y="45">Akses versi lengkap</text>
+<text y="104">1 kotak = 25 × 25 m</text><text y="138">Bidang 600 × 400 m</text><text y="172" class="coord">Elevasi usulan · v1</text></g></g>
+</svg>

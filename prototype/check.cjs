@@ -1,0 +1,35 @@
+const {chromium}=require('playwright-core'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict')
+;(async()=>{
+ const shell=process.env.LOCALAPPDATA+'/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
+ const executablePath=process.env.BROWSER_EXE||(require('node:fs').existsSync(shell)?shell:'C:/Program Files/Google/Chrome/Application/chrome.exe')
+ require('node:fs').mkdirSync(__dirname+'/../tmp/wk-browser',{recursive:true})
+ const b=await chromium.launch({headless:true,executablePath,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']})
+ try{
+ const p=await b.newPage({viewport:{width:1280,height:720}}),errors=[]
+ p.on('pageerror',e=>{errors.push(e.message);console.log('ERR',e.message)})
+ p.on('console',e=>console.log(e.type(),e.text().slice(0,900)))
+ p.setDefaultTimeout(12000)
+ await p.goto(pathToFileURL(__dirname+'/index.html').href)
+ const shot=n=>p.screenshot({path:__dirname+'/../tmp/wk-browser/'+n+'.png',timeout:30000})
+ const key=k=>p.keyboard.press(k)
+ const wait=ms=>p.waitForTimeout(ms)
+ await wait(1500);console.log('play',await p.locator('#play').textContent(),await p.locator('#intro').textContent())
+ await shot('title')
+ await p.click('#play');await key('g');await wait(1200);await shot('start')
+ console.log('stats',await p.locator('#fps').textContent())
+ if(process.argv.includes('short'))return
+ await key('Tab');await wait(600)
+ await p.mouse.down();await wait(2500);await shot('charge');await p.mouse.up();await wait(2000)
+ console.log('hit',await p.locator('#score').textContent(),await p.locator('#fps').textContent());await shot('after')
+ await key('Tab');await wait(800);for(let i=0;i<4;i++){await p.mouse.down();await p.mouse.up();await wait(160)};await wait(2800);await shot('combo')
+ console.log('combo',await p.locator('#score').textContent())
+ await key('Tab');await wait(900);await p.keyboard.down('j');await wait(2200);await p.keyboard.up('j');await wait(2200);console.log('finish',await p.locator('#score').textContent());await shot('win');assert.equal(await p.locator('#score').textContent(),'3 / 3')
+ await p.keyboard.down('ArrowRight');await wait(350);await p.keyboard.up('ArrowRight');await p.mouse.wheel(0,180)
+ await p.keyboard.down('x');await p.keyboard.down('a');await wait(470);await p.keyboard.up('a');await p.keyboard.up('x')
+ await p.keyboard.down('w');await p.keyboard.down('c');await wait(650);await shot('move');await p.keyboard.up('c');await p.keyboard.up('w')
+ await key('Space');await wait(800);await shot('jump');await wait(1800)
+ await key('Shift');await wait(400);await shot('roll');await wait(1200)
+ await key('h');assert(await p.locator('#cover').isVisible());await p.click('#play');await key('r');await wait(400)
+ assert.equal(await p.locator('#score').textContent(),'0 / 3');assert.deepEqual(errors,[])
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

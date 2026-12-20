@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildkeeper · Zafu: Wild Odyssey</title>
+<style>/*STYLE*/</style></head><body>
+<canvas id="game" tabindex="0" aria-label="Arena Wildkeeper"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="lotus" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M20 33Q5 21 20 4Q35 21 20 33ZM20 33Q4 34 3 15Q18 16 20 33ZM20 33Q36 34 37 15Q22 16 20 33Z"/><path d="M20 28L17 20L20 13L23 20Z" fill="currentColor"/></g></symbol>
+<symbol id="sun" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="20" cy="20" r="10"/><path d="M20 1L23 17L39 20L23 23L20 39L17 23L1 20L17 17Z" fill="currentColor"/><path d="M9 9L31 31M31 9L9 31"/></g></symbol>
+<symbol id="shard" viewBox="0 0 40 40"><path d="M20 2L32 17L20 38L8 17ZM20 2L16 17L20 38L24 17ZM8 17L20 20L32 17" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+</defs></svg>
+<div id="hud" hidden>
+<div id="top"><div id="crest"><svg><use href="#lotus"/></svg></div><div><strong>Wildkeeper</strong><div class="bar"><i id="stamina"></i></div><div class="bar mana"><i id="mana"></i></div></div></div>
+<div id="region"><small>◆　 A E T H E R I A 　◆</small><div>Emerald Plains</div></div>
+<div id="quest"><svg><use href="#shard"/></svg><span><small>LATIHAN SIHIR</small><br><span id="goal">Pecahkan kristal</span>　<b id="score">0 / 3</b></span></div>
+<div id="aim"><i></i></div><div id="targets"></div>
+<div id="notice" role="status"></div>
+<div id="keys"><div><kbd>W A S D</kbd> Gerak　<kbd>C</kbd> Sprint　<kbd>Shift</kbd> Roll　<kbd>Spasi</kbd> Lompat</div><div><kbd>Mouse</kbd> Kamera　<kbd>H</kbd> Kontrol　<kbd>Esc</kbd> Jeda</div></div>
+<div id="spells"><div id="bloom"><svg><use href="#lotus"/></svg><span>Spirit Bloom<small>KLIK KIRI</small></span></div><div id="lance"><svg><use href="#sun"/></svg><span>Solar Lance<small>TAHAN & LEPAS</small></span></div></div>
+<div id="cast" hidden><span></span><div class="bar"><i></i></div></div><div id="fps" hidden></div>
+</div>
+<div id="cover">
+<div id="panel">
+<div class="brand">Z A F U　 /　 W I L D　 O D Y S S E Y</div>
+<h1>Wildkeeper</h1><div id="subtitle">Emerald Plains <em>◆</em> Aetheria</div>
+<div id="intro">Pecahkan tiga kristal ungu dengan sihir. Setiap kristal yang hancur menumbuhkan bunga.</div>
+<div class="guide"><div>Bergerak <b>W A S D</b></div><div>Jalan / sprint <b>X / C</b></div><div>Lompat / roll <b>Spasi / Shift</b></div><div>Kamera / zoom <b>Mouse / roda</b></div><div>Kombo Spirit Bloom <b>Klik beruntun</b></div><div>Solar Lance <b>Tahan 1,2 dtk & lepas</b></div><div>Pilih sasaran <b>Tab</b></div><div>Jeda / ulang <b>Esc / R</b></div></div>
+<button id="play" disabled>Menyiapkan dunia…</button>
+<div id="options"><button id="quality">Grafis · Otomatis</button><button id="sound">Suara · Aktif</button><button id="nature" title="Volume suara alam">Alam · Pelan</button><button id="full">Layar penuh</button></div>
+<small id="foot">H　 PANDUAN　　 G　 FPS　　 F　 LAYAR PENUH</small>
+</div></div>
+<script id="model" type="application/octet-stream">MODEL_DATA</script>
+<script>/*BUNDLE*/</script>
+<!-- THREE_LICENSE -->
+</body></html>

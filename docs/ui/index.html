@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zafu · Wild Odyssey · SHAPE UP · Simulasi v0.2</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdb93}
+body{margin:0;background:#061316;color:#fff9e7;font:15px "Segoe UI",sans-serif;display:grid;min-height:100svh;place-items:center}
+main{width:min(100%,calc((100svh - 92px)*16/9),1600px);min-width:min(100%,750px)}
+#frame{container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a2225;isolation:isolate}
+#art,#screen,#veil{position:absolute;inset:0}
+#art{background-size:200.45% 200.7%;z-index:-2}
+#veil{background:linear-gradient(90deg,#031719f7,#04191ebd 28%,transparent 68%),linear-gradient(0deg,#07182083,transparent 32%);z-index:-1}
+#veil.hud{background:linear-gradient(180deg,#061317bd,transparent 23%,transparent 71%,#041719b3)}
+#veil.center{background:#031418bc;backdrop-filter:blur(5px)}
+#veil.quiet{background:linear-gradient(0deg,#051920dc,transparent 30%)}
+#screen{font-size:1.55cqw;text-shadow:0 .12em .45em #031318}
+button,select,input{font:inherit;accent-color:var(--gold);color:inherit}
+button{border:0;background:none;cursor:pointer;padding:.55em .8em;text-shadow:inherit}
+button:hover{color:var(--gold);background:#082628b0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;pointer-events:none}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{font-family:Georgia,serif}
+h1{font-size:8.8cqw;letter-spacing:.075em;line-height:.96}
+h2{font-size:4.1cqw;line-height:1.15}
+h3{font-size:2.35cqw}
+small{display:block;font:600 1.16cqw "Segoe UI",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin-bottom:.55em}
+.title{font:2.05cqw Georgia,serif;letter-spacing:.295em;color:var(--gold);margin:.4cqw 0 3.6cqw .4cqw}
+.left,.centered{position:absolute;top:50%;transform:translateY(-50%);left:7%;width:40%}
+.centered{left:50%;transform:translate(-50%,-50%);width:62%;text-align:center}
+.left p,.centered p{line-height:1.55;margin:1.15em 0}
+.crest{width:5.6cqw;color:var(--gold);display:block;margin:0 auto 1.5cqw}
+.menu{display:grid;gap:.38cqw;width:25cqw;margin-top:2.5cqw}
+.centered .menu{margin:2.4cqw auto 0}
+.menu button{text-align:left;font:1.86cqw Georgia,serif;display:flex;align-items:center;gap:1.25cqw}
+.menu button:before,.goal:before{content:"";width:.58em;height:.58em;transform:rotate(45deg);display:block;border:1px solid var(--gold)}
+.menu button:first-child,.menu button:hover,.action{background:linear-gradient(90deg,#083539ed,#112e32a1);box-shadow:inset 0 1px #eac581a3,inset 0 -1px #eac581a3}
+.menu button:first-child:before,.menu button:hover:before,.goal:before{background:var(--gold);box-shadow:0 0 12px #fff0a2}
+.topright,.bottomleft,.bottomright,.bottom,.goal,.reticle{position:absolute}
+.topright{right:3%;top:4%}
+.bottomleft{left:4%;bottom:6%}.bottomright{right:4%;bottom:6%}
+.bottom{left:50%;transform:translateX(-50%);bottom:8%;text-align:center;width:max-content;max-width:76%}
+.goal{left:4%;top:6%;display:flex;gap:1.35cqw;align-items:center;font:1.85cqw Georgia,serif}
+.reticle{left:50%;top:50%;transform:translate(-50%,-50%);font-size:4cqw;color:white}
+.action,.topright{border-radius:.26em;background-color:#061d24cb}
+kbd{font:600 .88em "Segoe UI",sans-serif;display:inline-block;border:1px solid #fffaca9c;min-width:1.85em;padding:.15em .43em;border-radius:.25em;color:white;margin-right:.42em;background:#03191b80}
+.bar{width:17cqw;height:.73cqw;background:#07181aab;border:1px solid #f7e1b2aa;margin:.57cqw 0}
+.bar i{display:block;height:100%;background:#a2e5af}
+.bar.energy{height:.48cqw;width:14cqw}.energy i{background:var(--gold)}
+.sub{font:italic 2.1cqw Georgia,serif;margin-bottom:1.4cqw}
+label{display:flex;align-items:center;justify-content:space-between;margin:1.1cqw 0}
+input[type=range]{width:17cqw}input[type=checkbox]{width:1.6cqw;height:1.6cqw}
+select{background:#10292e;border:1px solid #436060;border-radius:4px;padding:.35em}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 6px;color:#c6d9d7;font-size:14px}
+nav strong{font-weight:500;letter-spacing:.1em;font-size:11px;color:var(--gold);margin-right:auto}
+nav button{border:1px solid #385353;border-radius:4px}
+nav button[hidden]{display:none}nav select{max-width:52vw}
+#note{font-size:13px;color:#a4bdbb;padding:0 6px 8px}
+</style>
+<main>
+ <div id="frame"><div id="art"></div><div id="veil"></div><section id="screen" aria-live="polite"></section></div>
+ <nav aria-label="Kontrol prototipe">
+   <strong>SHAPE UP　 /　 UI v0.2</strong>
+   <button id="prev" aria-label="Layar sebelumnya">←</button>
+   <select id="jump" aria-label="Pilih layar"></select>
+   <button id="next" aria-label="Layar berikutnya">→</button>
+   <button id="fail">Simulasi kalah</button>
+   <button id="reset">Ulang dari menu</button>
+ </nav>
+ <div id="note">Klik aksi di gambar atau gunakan ← dan → untuk meninjau layar. Satu klik mewakili aksi tahan atau satu rangkaian serangan.</div>
+</main>
+<script src="flow.js"></script>
+</html>
