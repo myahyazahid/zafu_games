@@ -1,0 +1,23 @@
+CS01-13  /  One step closer  /  01:00–01:05 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Use a restrained first-person view from Zafu’s eye height. Lyra takes one careful step toward the lens with an open palm. A sudden gust rattles the shutters and slams the loose panel shut and she freezes. The candle bends violently, flickers and gutters. Hold on her eyes as she waits for him to respond. Keep the wrist clean. No glowing eyes or new person behind her.
+
+No dialogue in this shot.
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Shutters slam once. Let the room go quiet for a full beat.
+
+Cut
+
+Cut on her stopped hand to Zafu’s reverse angle.

@@ -1,3 +1,4 @@
+import en from './en.json'
 import * as T from 'three'
 import {makeWolf,loadWolf} from './wolf.js'
 const V=T.Vector3,clamp=T.MathUtils.clamp
@@ -41,20 +42,26 @@ export async function makeForest(scene,world,fx,audio,message){
  }
  const tell=mesh(new T.PlaneGeometry(1,1),basic(0xff4365,.57),0,0,0)
  tell.rotation.x=-Math.PI/2
- const tether=mesh(cylinder,basic(0xb355ff,.83),0,0,0)
+ const chains=fx.targets.map(()=>{
+  const line=mesh(cylinder,basic(0xa649ff,.72),0,0,0)
+  const spark=mesh(new T.IcosahedronGeometry(.096,1),basic(0xffbdff),0,0,0)
+  return {line,spark}
+ })
+ function extinguish(){for(const {line,spark} of chains)line.visible=spark.visible=false}
+ wolf.root.traverse(m=>{if(m.isMesh)m.castShadow=false})
  const from=new V(),to=new V(),up=new V(0,1,0)
- const state={get warning(){return phase==='wind'&&state.active},get sniff(){return state.free&&!state.restored&&friendTime<1.6},get greeting(){return state.restored&&age<2.5},wolf,spirit,wp,reset,step,begin,hit,shot,restore,limit,canSee,progress:0}
+ const state={chains,shadow,get warning(){return phase==='wind'&&state.active},get sniff(){return state.free&&!state.restored&&friendTime<1.6},get greeting(){return state.restored&&age<2.5},wolf,spirit,wp,reset,step,begin,hit,shot,restore,limit,canSee,progress:0}
  let phase,elapsed,struck,shots,age,friendTime
- function reset(done=false){
-  Object.assign(state,{active:false,free:done,restored:done,hp:100,progress:0,cooldown:0,shape:false,shift:0})
-  age=done?3:0;friendTime=done?20:0
+ function reset(done=false,restored=false){
+  Object.assign(state,{active:false,free:done,restored,hp:100,progress:0,cooldown:0,shape:false,shift:0})
+  age=restored?3:0;friendTime=done?20:0
   wp.set(done?-51.5:-47,5,done?6:10)
   wolf.root.rotation.y=Math.PI/2
   wolf.pose(0,0,0,0,0,done?0:1)
-  spirit.root.visible=tell.visible=tether.visible=false
-  seed.material.color.setHex(done?0xaaff84:0x8b709e)
-  ring.visible=false;trail.visible=done
-  world.restore(done?26:-1)
+  spirit.root.visible=tell.visible=false;extinguish()
+  seed.material.color.setHex(restored?0xaaff84:0x8b709e)
+  ring.visible=false;trail.visible=restored
+  world.restore(restored?26:-1)
   phase='approach';elapsed=shots=0
   for(const t of fx.targets){
    t.hp=done?0:60;t.core.visible=!done;t.el.hidden=true
@@ -63,8 +70,9 @@ export async function makeForest(scene,world,fx,audio,message){
   }
  }
  function begin(){
+  if(wp.x>-34)wp.set(-39,5,16)
   state.active=true
-  message('Shift untuk menghindar · Pecahkan simpul di akar',4)
+  message(en.warning,4)
  }
  function limit(p,unlocked,oldX){
   if(oldX>=-13.5&&p.x<-13.5&&(p.z<12.6||p.z>19.4))p.x=-13.5
@@ -92,16 +100,16 @@ export async function makeForest(scene,world,fx,audio,message){
   wolf.root.rotation.y=Math.atan2(altar.x-wp.x,altar.z-wp.z)
   const flower=wp.clone().add(new V(Math.sin(wolf.root.rotation.y),0,Math.cos(wolf.root.rotation.y)).multiplyScalar(.74))
   fx.flower(flower)
-  tell.visible=tether.visible=false
+  tell.visible=false;extinguish()
   audio.stop()
   audio.breath()
-  message('Serigala bebas · Ikuti dia ke altar',3)
+  message(en.freed,3)
  }
  function shot(seg,m){
   if(!state.active)return false
   const center=wp.clone().setY(wolf.body.position.y+5)
   if(seg.closestPointToPoint(center,true,new V()).distanceTo(center)>.78)return false
-  if(++shots>=2)message('Pecahkan simpul di akar',2)
+  if(++shots>=2)message(en.knots,2)
   if(m.damage===45){phase='recover';elapsed=0;tell.visible=false}
   fx.scatter(center,0xfff4ad,9)
   return true
@@ -133,11 +141,18 @@ export async function makeForest(scene,world,fx,audio,message){
  function fight(dt,t,p,immune){
   const left=fx.targets.filter(q=>q.hp)
   const pulse=.5+.5*Math.cos(t*(2.4+left.length*1.65))
-  const a=fx.spot(left[0]),b=wp.clone().setY(6),v=a.clone().sub(b)
-  tether.visible=true;tether.position.lerpVectors(a,b,.5)
-  tether.scale.set(.026,v.length(),.026)
-  tether.quaternion.setFromUnitVectors(up,v.normalize())
-  for(const knot of left)knot.crystal.emissiveIntensity=.7+1.7*pulse
+  const spine=wp.clone().setY(6.13)
+  fx.targets.forEach((knot,i)=>{
+   const {line,spark}=chains[i]
+   line.visible=spark.visible=knot.hp>0
+   if(!knot.hp)return
+   const a=fx.spot(knot),delta=a.clone().sub(spine)
+   line.position.lerpVectors(a,spine,.5)
+   line.scale.set(.016,delta.length(),.016)
+   line.quaternion.setFromUnitVectors(up,delta.normalize())
+   spark.position.lerpVectors(a,spine,(t*1.23+i*.28)%1)
+   knot.crystal.emissiveIntensity=.7+1.7*pulse
+  })
   elapsed+=dt
   let run=0,crouch=0,leap=0
   if(phase==='approach'){
@@ -170,7 +185,7 @@ export async function makeForest(scene,world,fx,audio,message){
     struck=true
     if(!immune){
      state.hp=Math.max(0,state.hp-15)
-     audio.play('hit');message('−15 HP · Hindari garis merah dengan Shift',1.15)
+     audio.play('hit');message(en.hurt,1.15)
     }
    }
    if(u===1){phase='recover';elapsed=0;tell.visible=false}
@@ -189,9 +204,9 @@ export async function makeForest(scene,world,fx,audio,message){
    else if(friendTime>1.6)wolf.root.rotation.y=Math.atan2((greeting?hand:altar).x-wp.x,(greeting?hand:altar).z-wp.z)
    wolf.pose(t,run?1:0,0,0,friendTime<1.6?Math.sin(friendTime*Math.PI/1.6):greeting?.37:0,0)
   }
-  shadow.position.set(wp.x,5.035,wp.z)
+  shadow.position.set(wp.x,wp.y+.035,wp.z)
   seed.rotation.y=t;seed.position.y=6.24+.08*Math.sin(t*2);halo.rotation.y=t*.6
-  seed.visible=halo.visible=state.free
+  seed.visible=halo.visible=state.restored
   light.intensity=state.free?5+Math.sin(t*3):0
   if(state.restored){
    age+=dt;state.cooldown=Math.max(0,state.cooldown-dt)

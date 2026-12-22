@@ -1,0 +1,23 @@
+CS01-09  /  Black iron  /  00:39–00:44 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Stay close on the Captain’s gloved palm. A loose black ring catches the lantern light. The departing cart recedes softly behind him. After a short hesitation his fingers fold around the ring. Drift focus to the flame, ending with the wick near the right third of the frame. One loose ring. No spell effect, mask or sinister grin.
+
+Performance timing from clip start. 0.00–0.95s Captain (continuing) “Go home. I’ll take the medicine to the infirmary.”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+The last harness bell stretches into a low, almost inaudible note.
+
+Cut
+
+Match the lantern flame to the candle in the kitchen. The cart has left between cuts.

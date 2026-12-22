@@ -1,0 +1,23 @@
+CS01-14  /  Stay back  /  01:05–01:10 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Push slowly toward Zafu. He stumbles one step backward, holds up one trembling hand and shouts his warning. His eyes stay human. The final candle glow dies across his face, leaving only cool light. The frame dips as he loses balance. No fur, claws, wolf shadow or visible monster. Preserve his scarf and face.
+
+Performance timing from clip start. 1.15–3.45s Zafu “Lyra, get away from me!” 4.50–5.00s Lyra (continues over cut) “Zafu! Wake up!”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Breathing peaks, Zafu shouts, the candle sputters. Lyra starts calling from off screen.
+
+Cut
+
+Cut to the closed front door before the impact.

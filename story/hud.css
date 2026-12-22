@@ -3,11 +3,11 @@
 @media(max-width:970px){#spells{gap:10px;font-size:16px}#keys{font-size:11px}#spells svg{width:40px;height:40px}#region{display:none}}
 @media(max-width:820px){#keys{display:none}#quest{font-size:12px}#top{transform:scale(.8);transform-origin:top left}}#quest{max-width:34vw;background:linear-gradient(90deg,#281c2acc,#25192877);font-size:15px}
 #quest svg{color:#ffdf9e;flex-shrink:0}
-#interact{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);background:#1e1729da;padding:12px 30px;border-block:1px solid #ffdf9e;color:#ffebbc;font:20px Georgia}
+#interact{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);background:#1e1729da;padding:8px 22px;border-block:1px solid #ffdf9e;color:#ffebbc;font:20px Georgia}
 #notice{background:linear-gradient(90deg,transparent,#211529aa 16% 84%,transparent);padding:9px 5vw;width:max-content;max-width:90vw}
 #hud.reading>*:not(#notice){display:none}
 @media(max-width:940px){#quest{max-width:46vw;font-size:13px}#notice{font-size:16px}}
-#hud:not(.reading) #notice{top:73%}
+#hud:not(.reading) #notice{top:81%;font-size:clamp(14px,1.35vw,20px)}
 #hud:has(#interact:not([hidden])) #notice{top:21%}
 #hud.reading #notice{top:9%}
 .health i{background:linear-gradient(90deg,#d95562,#ffad97)}
@@ -24,3 +24,12 @@
 #trailHint{position:absolute;top:14%;left:50%;transform:translateX(-50%);padding:5px 14px;background:#102d31be;color:#ffebbe;font-size:15px;border-radius:18px}
 #trailHint.lit{box-shadow:0 0 12px #ffd47e88;border:1px solid #ffe4a9}
 @media(max-height:600px){#trailHint{top:19%;font-size:12px}}
+#hud:has(#interact:not([hidden])) #notice{top:30%;font-size:clamp(14px,1.3vw,18px)}
+
+#hud.inspection>*:not(#notice){display:none}
+#hud.inspection:not(.reading) #notice{top:89%;opacity:1;transition:none}
+
+#hud.guardian #region{display:none}
+#hud.guardian #trailHint{top:auto;bottom:4%;background:#100e23eb;border:1px solid #cb9967;white-space:nowrap}
+#hud.guardian #notice{background:#140f26c9;border-radius:6px;padding:4px 10px}
+#dawnFade{position:absolute;inset:0;background:#ffdfa6;opacity:0;pointer-events:none;z-index:3}

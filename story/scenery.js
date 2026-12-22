@@ -1,3 +1,4 @@
+import {bytesOf} from './bytes.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -10,7 +11,7 @@ const colors={leafsFall:0xefa832,leafsDark:0x186858,leafsGreen:0x599e42,grass:0x
 async function load(name,{data,palette}){
  const manager=new T.LoadingManager()
  if(palette)manager.setURLModifier(url=>url.endsWith('colormap.png')?'data:image/png;base64,'+palette:url)
- const {scene}=await new GLTFLoader(manager).parseAsync(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer,'')
+ const {scene}=await new GLTFLoader(manager).parseAsync(bytesOf(data).buffer,'')
  scene.updateMatrixWorld(true)
  const parts=[]
  scene.traverse(m=>{
@@ -69,7 +70,7 @@ export async function scenery(scene,ground,shade,trees,stone){
   }
   for(let i=0;i<95;i++){
    const z=random()*59-4,x=side*(2.8+random()*9)
-   if(Math.abs(z-16)<2)continue
+   if(Math.abs(z-16)<2||z>22)continue
    place(['grass_large','flower_yellowB','flower_purpleA','mushroom_redGroup'][i%4],x,z,.18+random()*.28)
   }
   for(let i=0;i<4;i++){

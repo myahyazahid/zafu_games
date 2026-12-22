@@ -17,6 +17,8 @@ Pada preset rendah, pertahankan telinga, ekor, tanda cakar dan tujuan pendaratan
 
 ## Ancient Guardian
 
+**Arsip konsep SHAPE UP.** Untuk Chapter 6, gunakan [The Hollow Guardian](guardian.md). Versi cerita ini berakhir dengan tembakan ke Eclipse Ring. Interaksi F di bawah hanya berlaku pada konsep lama.
+
 Bangun kepala, bahu, dua lengan dan tangan dari batu. Tempatkan satu kristal di setiap pergelangan. Pisahkan area kena kristal dari benturan tinju. Tangan yang telah bebas harus berhenti menyerang dan kembali menjaga tunas.
 
 1. Perlihatkan bentuk dua telapak yang menaungi tunas pada relief gerbang.

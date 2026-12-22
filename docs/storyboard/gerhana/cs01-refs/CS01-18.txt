@@ -1,0 +1,23 @@
+CS01-18  /  The road back  /  01:24–01:30 · 6 s · 144 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 6 seconds. Begin with Zafu upright on the ridge. In the first second he tilts his head and gives two short whistles. His mouth stays out of frame. For three full seconds he waits motionless except for breathing and the torn scarf. Smoke moves between the roofs. Over the final two seconds slide directly behind his shoulder and settle at third-person camera height. Keep the broken tower ahead. Stop before his first step. No intact spire, Lyra, wolf, title, HUD or camera jump. Match the game’s follow camera.
+
+No dialogue in this shot.
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Same two whistles as shot 05. Leave the reply slot empty for three seconds. Only the loose wheel creaks.
+
+Cut
+
+Hold the final 12 frames steady. Hand control to the player before the first step. Add the objective in the game engine only.

@@ -1,0 +1,23 @@
+CS01-03  /  Three days  /  00:09–00:13 · 4 s · 96 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 4 seconds. Hold a stable bench-height two-shot. Zafu finishes his quip while glancing sideways, keeping the reins in hand. Lyra meets his eyes and replies with mock seriousness before breaking into a small laugh. Their shoulders bounce subtly together as the wheels roll. Let her smile lead the cut. Use the off-screen lead-in from shot 02. No simultaneous mouth movement.
+
+Performance timing from clip start. 0.00–0.95s Zafu (continuing) “You can smell those pies from here, can’t you?” 1.05–3.95s Lyra “I’ve been thinking about them for three days.”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+The reins creak. A playful breath after Lyra’s reply.
+
+Cut
+
+Carry her laugh over the reverse angle.

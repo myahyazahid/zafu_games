@@ -1,0 +1,23 @@
+CS01-04  /  The wrong fork  /  00:13–00:18 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Follow the wagon from above and behind. The fork opens around a pine. The horse begins bearing left while the intact village lies to the right. Zafu looks down the left track. Lyra turns her head toward the right branch, noticing the mistake before he does. Preserve downhill momentum. Keep left and right roads distinct. No crossing the fork yet.
+
+No dialogue in this shot.
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Let the laugh fade into pine wind. Thin out the score.
+
+Cut
+
+Cut to Lyra just before she whistles.

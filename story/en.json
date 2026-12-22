@@ -1,0 +1,377 @@
+{
+  "title": "ZAFU: Wild Odyssey",
+  "hp": " HP",
+  "start": "Start New Story",
+  "resume": "Continue",
+  "restart": "New Story",
+  "guide": "Controls",
+  "settings": "Settings",
+  "credits": "Credits",
+  "fullscreen": "Fullscreen",
+  "window": "Exit Fullscreen",
+  "back": "Back",
+  "loading": "Preparing Aetheria",
+  "enter": "Enter",
+  "retry": "Retry",
+  "main": "Main Menu",
+  "error": "Unable to load the world",
+  "webgl": "Check WebGL 2 and hardware acceleration, then try again.",
+  "retryHint": "Return to your last safe checkpoint at full health.",
+  "lost": "Fallen",
+  "pause": "Paused",
+  "confirm": "Start over?",
+  "replace": "Replace your current story checkpoint? Settings will be kept.",
+  "cancel": "Cancel",
+  "legacy": "Earlier story found. This campaign starts separately. Your old save will stay intact.",
+  "corrupt": "Unreadable save. Confirm before replacing it.",
+  "blocked": "Storage unavailable. Progress lasts only in this tab.",
+  "fsError": "Fullscreen unavailable. Try F11.",
+  "help": "Follow the compass and the gold markers. Use J to shoot nearby marked targets. In the forest, dodge the wolf and break the purple knots.",
+  "volume": "Effects",
+  "music": "Music",
+  "voice": "Voice",
+  "ambience": "Ambience",
+  "sensitivity": "Mouse sensitivity",
+  "quality": "Graphics",
+  "levels": [
+    "Auto",
+    "Low",
+    "High"
+  ],
+  "subs": "English subtitles",
+  "caps": "Sound captions",
+  "motion": "Camera motion",
+  "version": "v0.4  •  GRAYBOX",
+  "journal": "Journal",
+  "empty": "No discoveries yet.",
+  "skip": "Hold Space to Skip",
+  "retryPack": "Scene unavailable. Press R to retry or hold Space to skip.",
+  "prep": "Loading scene…",
+  "human": "E · Return to human form",
+  "spirit": "E · Enter spirit form",
+  "noSpace": "Find room to shift",
+  "stamina": "Not enough stamina",
+  "mana": "Not enough mana",
+  "release": "Release to fire",
+  "hold": "Hold until fully charged",
+  "closer": "Move closer or find a clear angle",
+  "safe": "Back on safe ground",
+  "record": "Lab record · The curse can pass to a willing host. The first subject still responds to his sister’s voice.",
+  "alignHint": "Moon, then claw, then eye. Approach the next ring.",
+  "jump": "Space · Leap from the gold paw print",
+  "audio": "Audio unavailable",
+  "drag": "Middle drag to rotate the camera",
+  "arrows": "Use the arrow keys to look around",
+  "invalidRig": "Missing hand bones",
+  "powers": "E · Spirit Wolf     Q · Root Bind",
+  "wolfPowers": "E · Human     Shift · Dash",
+  "knots": "Break the root knots",
+  "warning": "Shift to dodge · Break the glowing knots",
+  "freed": "Wolf freed · Approach the stone altar",
+  "hurt": "−15 HP · Dodge the red path with Shift",
+  "hint": "Follow the mark",
+  "sprint": "Sprint",
+  "roll": "Dodge",
+  "move": "Move",
+  "space": "Space",
+  "camera": "Camera",
+  "leap": "Jump",
+  "mouse": "Mouse",
+  "objective": "OBJECTIVE",
+  "click": "LEFT CLICK",
+  "charge": "HOLD & RELEASE",
+  "player": "Zafu",
+  "region": "A E T H E R I A",
+  "bloom": "Spirit Bloom",
+  "lance": "Solar Lance",
+  "stop": "Pause",
+  "held": "Hold E through both pulses",
+  "ring": "A charged shot is required",
+  "cast": "Charge J",
+  "form": "Change form with E",
+  "access": "Aetheria game viewport",
+  "team": "Story and design",
+  "art": "Concept art",
+  "models": "Environment · CC0",
+  "sounds": "Sound recordings · CC0",
+  "voices": "Opening voices · Kokoro",
+  "graphics": "3D rendering",
+  "controls": [
+    [
+      "Move",
+      "W A S D"
+    ],
+    [
+      "Walk / sprint",
+      "X / C"
+    ],
+    [
+      "Jump / dodge",
+      "Space / Shift"
+    ],
+    [
+      "Camera",
+      "Mouse / arrows"
+    ],
+    [
+      "Zoom",
+      "Mouse wheel"
+    ],
+    [
+      "Interact",
+      "F"
+    ],
+    [
+      "Lock / cycle",
+      "Right click / Tab"
+    ],
+    [
+      "Spirit Bloom",
+      "Left click / J"
+    ],
+    [
+      "Solar Lance",
+      "Hold 1.2 s and release"
+    ],
+    [
+      "Shift form / dash",
+      "E / Shift"
+    ],
+    [
+      "Spirit leap",
+      "Space at paw print"
+    ],
+    [
+      "Root Bind",
+      "Q"
+    ],
+    [
+      "Pause / controls",
+      "Esc / H"
+    ],
+    [
+      "Skip scene",
+      "Hold Space"
+    ]
+  ],
+  "events": {
+    "village": "The Silent Village",
+    "door": "Inspect the torn hinges",
+    "doorNote": "The hinges bent outward. Something broke out of our house.",
+    "key": "Find the gate key in the kitchen",
+    "keyNote": "Village gate key collected.",
+    "cart": "Aim at the knot and shoot",
+    "cartNote": "The cart blocked the alley. Both villagers survived.",
+    "gate": "Unlock the village gate",
+    "gateNote": "A bell rings. Two short whistles from the woods. Lyra’s call!",
+    "forest": "The Hunted",
+    "tracks": "Inspect the tracks",
+    "tracksNote": "A wolf walked beside Lyra.",
+    "wolf": "Follow the trail west",
+    "pendant": "Take the crescent pendant",
+    "ruins": "The Forbidden Ruins",
+    "doorway": "Open the crescent door",
+    "cage": "Inspect the cage · R for lab record",
+    "cageNote": "Moon, claw, eye. The scar in the drawing is mine.",
+    "moon": "Align the moon",
+    "claw": "Align the claw",
+    "eye": "Align the eye",
+    "leap": "Follow Lyra’s scent in spirit form",
+    "prison": "The Prisoner",
+    "gap": "Slip through the gap as a wolf",
+    "cell": "Pull the cell lever",
+    "gift": "Return the pendant to Lyra",
+    "bind": "Bind the pursuers",
+    "rope": "Shoot the gold binding at the winch",
+    "waitRope": "Cross the bridge and wait for Lyra’s signal",
+    "cutRope": "Lyra · Now! Cut it!",
+    "retryBind": "They caught up. Bind the masks with Q.",
+    "missRope": "Aim at the gold binding beside the wheel.",
+    "mirror": "The Betrayal",
+    "scent": "Track Lyra’s scent in spirit form",
+    "tower": "Examine the broken tower",
+    "returnHall": "Return to the hall",
+    "bait": "Approach the Captain",
+    "evade": "Dodge the red strike · Shift",
+    "waitBlade": "Wait for the heavy swing",
+    "retryBlade": "The blade pulled free. Dodge the next swing.",
+    "falseGlass": "An empty reflection. Follow the gold scent in spirit form.",
+    "pendantGlass": "Set the pendant in the crescent frame",
+    "glassNote": "A red thread from my scarf is caught on the beast’s claw.",
+    "towerNote": "The broken bell. I remember that night.",
+    "ritual": "Captain · One bears the shape. The other bears the curse. At last, you’re both here.",
+    "aimHilt": "Aim at the violet hilt. Hold J and release.",
+    "captain": "Bind the Captain’s sword arm",
+    "hilt": "Shatter the sword hilt",
+    "guardian": "The Hollow Guardian",
+    "first": "Bind the first wrist",
+    "crystal1": "Break the first crystal",
+    "wave": "Dash through the wave as a wolf",
+    "second": "Bind the second wrist",
+    "crystal2": "Break the second crystal",
+    "answer": "Answer Lyra’s two whistles",
+    "ring": "Break the eclipse ring",
+    "escape": "Escape",
+    "arch": "Reach the last arch",
+    "rescue": "Pull Lyra up",
+    "ridge": "Sit beside Lyra",
+    "complete": "Two Short Whistles",
+    "CS09Note": "I destroyed the village. Lyra took the curse to save me.",
+    "CS05Note": "Spirit Shift and Root Bind unlocked.",
+    "CS07Note": "Lyra bears the mark of the eclipse.",
+    "CS11Note": "Two short whistles. Stay in control.",
+    "CS04Note": "The gray wolf brought me Lyra’s pendant.",
+    "CS14Note": "We escaped together.",
+    "glass": "Examine the claw in the mirror",
+    "CS13Note": "We will tell the village together.",
+    "wolfNote": "The wolf is free.",
+    "credits": "Credits"
+  },
+  "actions": {
+    "Lance": "Hold J",
+    "Hold": "Hold E",
+    "Dash": "Shift",
+    "Wolf": "E",
+    "Fight": "J"
+  },
+  "lyra": "Lyra",
+  "units": {
+    "fps": " FPS",
+    "draw": " draws",
+    "tris": " triangles",
+    "sec": "s",
+    "meters": " m"
+  },
+  "findLyra": "Find Lyra. Search your house.",
+  "locked": "Locked. The gate key is in the kitchen.",
+  "alley": "Don’t hurt them. Roll with Shift and shoot the hanging knot.",
+  "dodge": "Shift · Roll past the villagers.",
+  "cartDown": "Stand clear of the rolling cart.",
+  "scenes": {
+    "CS01": {
+      "title": "The Awakening",
+      "lines": [
+        "Lyra · Zafu! Wake up!",
+        "Zafu · Lyra? Where are you?"
+      ],
+      "caption": "[A heartbeat slows.]"
+    },
+    "CS02": {
+      "title": "The Burning Village",
+      "lines": [
+        "Villager · Lock it. Don’t let him back in."
+      ],
+      "caption": "[A bolt slides shut.]"
+    },
+    "CS03": {
+      "title": "Something Is Watching",
+      "lines": [
+        "Zafu · She was walking beside you."
+      ],
+      "caption": "[A branch snaps behind you.]"
+    },
+    "CS04": {
+      "title": "The Wolf’s Gift",
+      "lines": [
+        "Lyra · If you find my brother, bring him to me."
+      ],
+      "caption": "[Lyra’s voice echoes from the pendant.]"
+    },
+    "CS05": {
+      "title": "First Transformation",
+      "lines": [
+        "Zafu · I’ve done this before."
+      ],
+      "caption": "[Stone clicks into place.]"
+    },
+    "CS06": {
+      "title": "Finding Lyra",
+      "lines": [
+        "Lyra · Zafu?",
+        "Zafu · How did you know it was me?",
+        "Lyra · I know your eyes."
+      ],
+      "caption": "[Chains fall to the floor.]"
+    },
+    "CS07": {
+      "title": "The Hidden Curse",
+      "lines": [
+        "Zafu · Who brought you here?",
+        "Lyra · Later. Whatever happens, don’t look in the mirror."
+      ],
+      "caption": "[A low pulse.]"
+    },
+    "CS08": {
+      "title": "The Betrayal",
+      "lines": [
+        "Captain · You still think I took her?",
+        "Lyra · Please. Don’t make him watch."
+      ],
+      "caption": "[Glass hums.]"
+    },
+    "CS09": {
+      "title": "The Forgotten Night",
+      "lines": [
+        "Captain · I opened the cage. You tore through the village.",
+        "Zafu · Those tracks… they were mine.",
+        "Lyra · Take it out of him. Give it to me.",
+        "Captain · Then give me your hand."
+      ],
+      "caption": "[The bell cracks.]"
+    },
+    "CS10": {
+      "title": "Guardian Awakens",
+      "lines": [
+        "Lyra · Its hands, Zafu!"
+      ],
+      "caption": "[Two heavy impacts, left and right.]"
+    },
+    "CS11": {
+      "title": "The Beast Within",
+      "lines": [
+        "Lyra · Listen to me. Two short ones, remember?"
+      ],
+      "caption": "[Lyra whistles twice. Zafu answers.]"
+    },
+    "CS12": {
+      "title": "The Final Escape",
+      "lines": [
+        "Zafu · This time, take my hand."
+      ],
+      "caption": "[Stone falls into the ravine.]"
+    },
+    "CS13": {
+      "title": "A New Dawn",
+      "lines": [
+        "Zafu · I have to tell them what I did.",
+        "Lyra · We’ll tell them together."
+      ],
+      "caption": "[Two short whistles.]"
+    },
+    "CS14": {
+      "title": "The Last Blink",
+      "lines": [],
+      "caption": "[A quiet growl. Silence.]"
+    }
+  },
+  "escapeRun": "Sprint through the arch · C",
+  "escapeJump": "Sprint and jump on the gold arrows · C + Space",
+  "escapeRetry": "Back at the arch · Jump from the gold arrows",
+  "escapeExit": "Lead Lyra through the dawn arch",
+  "escapeHold": "Keep going!",
+  "journalTitle": "Field journal",
+  "seek": "Move to the gold marker",
+  "stay": "Hold E",
+  "chapters": "Seven chapters · Aetheria",
+  "thanks": "Two Short Whistles",
+  "unavailable": "Audio unavailable · captions on",
+  "creditValues": [
+    "Zafu Games",
+    "OpenAI ImageGen",
+    "Three.js",
+    "af_heart · am_michael",
+    "Kenney · Nature, Castle & Graveyard Kits",
+    "Poly Haven · CC0 village models and materials",
+    "Fission9, Joseph Sardin, Nox_Sound, teadrinker, Anya_Media & Bansemer"
+  ]
+}

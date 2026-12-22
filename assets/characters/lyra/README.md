@@ -1,0 +1,17 @@
+# Lyra
+
+[Indeks karakter](../README.md) · [Naskah pembuka](../../../docs/storyboard/gerhana/opening-film.md)
+
+Adik Zafu. Kalung bulan sabit dirancang sebagai properti terpisah.
+
+Referensi Tripo V1 · [Depan](../tripo-v1/lyra/lyra-front.png) · [Menghadap kiri](../tripo-v1/lyra/lyra-left.png) · [Menghadap kanan](../tripo-v1/lyra/lyra-right.png) · [Belakang](../tripo-v1/lyra/lyra-back.png)
+
+**[Master Lyra V1](hasil/lyra-v01.glb)** · Ekspor Tripo yang diberikan pemilik proyek, nama asli `BiBOKXenxXSTR7VfNRO5.glb`. Ukuran 11.703.296 byte, satu mesh, tanpa skin dan klip animasi. Master tetap utuh. Game memuat turunannya.
+
+SHA-256 · `31abe07f5922a8a741efd0881245e9c6257d2cf026d924a4fa8d80b1f973f9ea`
+
+## Runtime 4D
+
+[Lyra V1 untuk game](runtime/lyra-v01.glb) · 1.105.936 byte, 19.466 segitiga, 11 tulang. SHA-256 05F954EFA5E24CAB01761CF69CFED2B0152AAD4DCFAA95E31C6C0AC79BCACA71.
+
+Jalankan `python scripts/lyra-rig/build.py` dari root dengan Python, Pillow dan NumPy. [Generator](../../../scripts/lyra-rig/build.py) mengubah arah depan menjadi +Z, memperkecil albedo ke maksimum 1536 piksel, melepas peta normal dan metalik, lalu membuat bobot tulang dari koordinat mesh. [Penjara](../../../story/prison.js) menjalankan gerak prosedural dan memasang liontin serta tanda secara terpisah. Belum ada rig ekspresi wajah. [Catatan desain](../../../docs/karakter/lyra.md).

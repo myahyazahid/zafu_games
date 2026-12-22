@@ -1,0 +1,23 @@
+CS01-15  /  The missing seconds  /  01:10–01:15 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Hold a fixed close view of the latch. A heavy impact drives the door outward away from the camera. The latch snaps back and shudders. Dust falls through the thin light. Let the latch swing twice. Cut the image to pure black for the last second in the edit. Never show who caused the impact. No abduction, beast, new character or wrist mark.
+
+Performance timing from clip start. 0.00–1.45s Lyra (continuing) “Zafu! Wake up!”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Lyra’s call ends over the impact. One bell stroke cuts off mid-note. Silence before dawn.
+
+Cut
+
+Hard cut from black to the turning wheel. Echo the earlier rolling cup in the circular motion.

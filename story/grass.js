@@ -39,6 +39,7 @@ export function makeGrass(scene,ground,path,wave){
     vec3 tip=mix(vec3(.122,.411,.204),vec3(.77,.82,.28),sun);
     tint=mix(mix(base,mid,y),tip,y*y*y)*(.77+.42*traits.w);
     tint=mix(tint,vec3(.22,.36,.115),smoothstep(9.,28.,d)*.6);
+    tint*=vec3(.78,.84,.92);
     #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
      vDirectionalShadowCoord[0]=directionalShadowMatrix[0]*vec4(v,1.);
     #endif
@@ -68,6 +69,7 @@ export function makeGrass(scene,ground,path,wave){
    const x=cx+(rnd()-.5)*size,z=cz+(rnd()-.5)*size
    const radius=Math.hypot(x+50,z-6)
    if(forest?(radius>16||z<-8):(z>58||z<-11))continue
+   if(z>22&&Math.abs(x)<10)continue
    const edge=forest?Math.min(radius-1.12,z<6?Math.abs(x+50-.75*Math.sin((4-z)*.65))+.32:99):path(x,z)
    const amount=smooth(edge+.16*Math.sin(x*4+z*3),forest?.92:.75,forest?1.85:1.65)
    if(amount<rnd()*.93&&rnd()>.022)continue
@@ -142,7 +144,7 @@ export function makeGrass(scene,ground,path,wave){
    for(const {mesh,cx,cz,forest,total} of tiles){
     const d=Math.hypot(cx-cam.position.x,cz-cam.position.z)
     mesh.visible=(!forest||wave.value>0)&&d<(low?23:34)
-    if(mesh.visible)mesh.geometry.instanceCount=Math.floor(total*(low?.53:1)*(1-.94*smooth(d,5,low?20:27)))
+    if(mesh.visible)mesh.geometry.instanceCount=Math.floor(total*(low?.45:.76)*(1-.94*smooth(d,5,low?20:27)))
    }
   }
  }

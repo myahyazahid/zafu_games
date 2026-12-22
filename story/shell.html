@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zafu: Wild Odyssey</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
 <style>/*STYLE*/</style></head><body>
-<canvas id="game" tabindex="-1" aria-label="Emerald Plains"></canvas>
+<canvas id="game" tabindex="-1" aria-label="{{access}}"></canvas>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="lotus" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M20 33Q5 21 20 4Q35 21 20 33ZM20 33Q4 34 3 15Q18 16 20 33ZM20 33Q36 34 37 15Q22 16 20 33Z"/><path d="M20 28L17 20L20 13L23 20Z" fill="currentColor"/></g></symbol>
 <symbol id="sun" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="20" cy="20" r="10"/><path d="M20 1L23 17L39 20L23 23L20 39L17 23L1 20L17 17Z" fill="currentColor"/><path d="M9 9L31 31M31 9L9 31"/></g></symbol>
 <symbol id="shard" viewBox="0 0 40 40"><path d="M20 2L32 17L20 38L8 17ZM20 2L16 17L20 38L24 17ZM8 17L20 20L32 17" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
 </defs></svg>
 <div id="hud" hidden>
-<div id="top"><div id="crest"><svg><use href="#lotus"/></svg></div><div><strong>Wildkeeper</strong> <span id="hpText"></span><div class="bar health"><i id="health"></i></div><div class="bar"><i id="stamina"></i></div><div class="bar mana"><i id="mana"></i></div></div></div>
-<div id="region"><small>◆　 A E T H E R I A 　◆</small><div>Emerald Plains</div></div>
-<div id="quest"><svg><use href="#lotus"/></svg><span><small>TUJUAN</small><br><span id="goal"></span></span></div>
-<div id="interact" hidden><kbd>F</kbd> Baca relief</div>
+<div id="top"><div id="crest"><svg><use href="#lotus"/></svg></div><div><strong>{{player}}</strong> <span id="hpText"></span><div class="bar health"><i id="health"></i></div><div class="bar"><i id="stamina"></i></div><div class="bar mana"><i id="mana"></i></div></div></div>
+<div id="region"><small>◆　 {{region}} 　◆</small><div></div></div>
+<div id="quest"><svg><use href="#lotus"/></svg><span><small>{{objective}}</small><br><span id="goal"></span></span></div>
+<div id="interact" hidden><kbd>F</kbd></div>
 <div id="powers" hidden></div><div id="aim"><i></i></div><div id="targets"></div>
 <div id="notice" role="status"></div>
-<div id="keys"><div><kbd>W A S D</kbd> Gerak　<kbd>C</kbd> Sprint　<kbd>Shift</kbd> Roll　<kbd>Spasi</kbd> Lompat</div><div><kbd>Mouse</kbd> Kamera　<kbd>H</kbd> Kontrol　<kbd>Esc</kbd> Jeda</div></div>
-<div id="spells"><div id="bloom"><svg><use href="#lotus"/></svg><span>Spirit Bloom<small>KLIK KIRI</small></span></div><div id="lance"><svg><use href="#sun"/></svg><span>Solar Lance<small>TAHAN & LEPAS</small></span></div></div>
+<div id="keys"><div><kbd>W A S D</kbd> {{move}}　<kbd>C</kbd> {{sprint}}　<kbd>Shift</kbd> {{roll}}　<kbd>{{space}}</kbd> {{leap}}</div><div><kbd>{{mouse}}</kbd> {{camera}}　<kbd>H</kbd> {{guide}}　<kbd>Esc</kbd> {{stop}}</div></div>
+<div id="spells"><div id="bloom"><svg><use href="#lotus"/></svg><span>{{bloom}}<small>{{click}}</small></span></div><div id="lance"><svg><use href="#sun"/></svg><span>{{lance}}<small>{{charge}}</small></span></div></div>
 <div id="cast" hidden><span></span><div class="bar"><i></i></div></div><div id="fps" hidden></div>
 </div>
 <main id="cover">
@@ -24,7 +24,11 @@
 <div id="sparks" aria-hidden="true"></div>
 <div id="status" role="status"></div>
 </main>
-<script id="model" type="application/octet-stream">MODEL_DATA</script>
-<script>/*BUNDLE*/</script>
+<aside id="film" hidden>
+ <div id="picture"><div id="ink"></div><div id="ash"></div></div>
+ <div id="slate"></div><div id="subtitle" role="status"></div>
+ <div id="skip">{{skip}}<progress max="0.65" value="0"></progress></div>
+</aside>
+<script src="PLAYER_URL"></script><script src="RUNTIME_URL"></script>
 <!-- THREE_LICENSE -->
 </body></html>

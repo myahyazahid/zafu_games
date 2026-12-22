@@ -66,14 +66,14 @@ export function magic(scene,world){
   flash.position.copy(p);flash.color.setHex(gold);flash.intensity=power*1.6
   if(random()<.6)scatter(p,gold,1,.9)
  }
- function launch(src,dest,solar,damage,lock){
+ function launch(src,dest,solar,damage,lock,impact){
   const d=dest.clone().sub(src).normalize(),col=solar?gold:green
   const o=orb(col);o.position.copy(src);o.scale.setScalar(solar?1.7:damage===45?1.3:1);o.lookAt(dest)
   if(solar){
    mesh(o,stem,mat(0xffe79d),0,0,-1.1).rotation.x=Math.PI/2
    o.children.at(-1).scale.set(1,2.45,1)
   }
-  missiles.push({o,d,col,solar,damage,lock,age:0})
+  missiles.push({o,d,col,solar,damage,lock,impact,age:0})
   flash.color.setHex(col);flash.position.copy(src);flash.intensity=solar?6:3
   shock(src,col,solar?.68:.36);scatter(src,col,solar?26:12)
  }
@@ -133,11 +133,11 @@ export function magic(scene,world){
    const step=(m.solar?40:26)*dt,segment=new T.Line3(p.clone(),p.clone().addScaledVector(m.d,step))
    p.copy(segment.end);m.o.rotation.z+=dt*7
    scatter(p,m.col,m.solar?5:2,.64)
-   if(!forest.canSee(segment.start,p)||forest.shot(segment,m)){
+   if(m.impact?.(segment)||!forest.canSee(segment.start,p)||forest.shot(segment,m)){
     remove(m.o);missiles.splice(j,1);continue
    }
    const target=forest.active&&targets.find(t=>t.hp>0&&segment.closestPointToPoint(spot(t),true,new V()).distanceTo(spot(t))<.87)
-   if(target||m.age>1.65||p.y<world.ground(p.x,p.z)||p.z<-13.8){
+   if(target||m.age>1.65||p.y<world.ground(p.x,p.z)||p.z< -13.8&&!m.impact){
     remove(m.o);missiles.splice(j,1)
     if(target){
      const c=spot(target);target.hit=1

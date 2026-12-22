@@ -8,8 +8,8 @@
 }
 #cover:before,#cover:after,#view,#sparks{content:"";position:absolute;inset:0}
 #cover:before{
- background-image:url(data:image/png;base64,ARTWORK);
- background-size:200% 200%;
+ background-image:url(data:image/webp;base64,ARTWORK);
+ background-size:cover;
  width:max(100vw,177.78vh);height:max(100vh,56.25vw);
  left:61%;top:50%;transform:translate(-61%,-50%) scale(1.01);
  z-index:-3

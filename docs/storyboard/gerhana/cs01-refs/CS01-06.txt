@@ -1,0 +1,23 @@
+CS01-06  /  The crescent  /  00:23–00:28 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Keep Lyra’s mouth in the upper frame for her teasing reply. As she leans forward, she lets the pendant swing once and catches a glint of sunset. Rack focus from the silver crescent to a lantern rising under the village gate. End with her smile fading as she notices the figure. The crescent stays on its blue cord. No magic or visible wrist mark.
+
+Performance timing from clip start. 0.25–2.40s Lyra “Of course you did, big brother.”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+A last soft jingle on the necklace, followed by an approaching hoof on stone.
+
+Cut
+
+Cut from the distant lantern to the Captain lifting it.

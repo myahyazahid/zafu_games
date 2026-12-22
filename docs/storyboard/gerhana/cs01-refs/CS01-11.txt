@@ -1,0 +1,23 @@
+CS01-11  /  Something under the skin  /  00:49–00:54 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Hold low at tabletop level. The faint violet line on the right hand pulses once. Zafu’s fingers stiffen and jerk sideways. One knuckle catches the rim of the cup. The cup tips off the table under gravity and drops out of frame. Hold briefly on the empty space. One subtle pulse only. The cup stays intact. No new fingers, lightning or transformation.
+
+Performance timing from clip start. 3.60–4.50s Lyra “Zafu?”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Lyra speaks off camera. Drop the music under the impact and begin a low ringing tone.
+
+Cut
+
+Cut on the impact to the cup already on the floor.

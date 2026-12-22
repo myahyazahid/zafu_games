@@ -2,3 +2,15 @@
 *.log
 __pycache__/
 *.pyc
+
+# Audio pribadi di luar proyek
+/output/shopee-batal/
+/output/shopee-batal-natural/
+
+# Salinan lokal lama. Versi terkelola ada di subfolder output/.
+/output/Zafu-116-PNG.zip
+/output/Zafu-Tripo-3.5.zip
+/output/Zafu-Tripo-v1.zip
+/output/Zafu-Guardian-A.zip
+/output/Zafu-Pilihan-Aset.html
+/output/ai-jam-6-theme.png

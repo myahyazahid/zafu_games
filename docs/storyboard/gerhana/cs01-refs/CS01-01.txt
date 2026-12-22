@@ -1,0 +1,23 @@
+CS01-01  /  A tower in the water  /  00:00–00:04 · 4 s · 96 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 4 seconds. Begin on the intact bell tower reflected in a puddle. Track at axle height as the wheel travels screen right. The rim rolls clockwise into the water, compresses the mud, then throws one small fan of droplets across the reflection. Keep the hub fixed to the axle. Let the reflection settle just as the wheel clears it. Keep the tower upside down in the reflection. No riders or modern tires.
+
+No dialogue in this shot.
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Wet tire, creaking wood, slow paired hoofbeats. Fade up from black within the first eight frames.
+
+Cut
+
+Cut on the splash to the cart in profile.

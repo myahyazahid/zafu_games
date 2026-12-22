@@ -47,7 +47,9 @@ function surface(noise,kind,wave){
     float moss=smoothstep(.62,.82,up*.65+grain*.54+speck*.24);
     vec3 green=mix(vec3(.044,.132,.066),vec3(.34,.51,.092),smoothstep(.1,.88,grain*.55+speck*.45));
     vec3 stone=mix(slate,green,moss);
-    diffuseColor.rgb=mix(slate*vec3(.45,.27,.55),stone,alive)*(.86+.17*seam);
+    vec3 shale=mix(slate*vec3(.24,.26,.4),green*.64,moss*.74);
+    diffuseColor.rgb=mix(shale,stone,alive)*(.35+.75*seam+.55*speck);
+    diffuseColor.rgb+=vec3(.21,.14,.085)*smoothstep(.9,.99,plane)*grain;
    `:`
     float light=smoothstep(-.85,.95,slope+.54*(grain-.5));
     diffuseColor.rgb*=mix(vec3(.29,.42,.51),vec3(1.24,1.15,.91),light)*(.62+grain*.54+speck*.32);
@@ -112,7 +114,7 @@ export function landscape(scene,wave){
    crown(end.x,end.y,end.z,s*(.76+.37*random()),pink,forest)
   }
  }
- function finish(){
+ function finish(layer=scene){
   const g=new T.IcosahedronGeometry(1,2),p=g.attributes.position
   for(let i=0;i<p.count;i++){
    const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
@@ -133,7 +135,7 @@ export function landscape(scene,wave){
   const cards=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshLambertMaterial({map:leafSpray(random),alphaTest:.43,side:T.DoubleSide}),sprays.length)
   for(const mesh of [rocks,leaves,cards]){
    mesh.receiveShadow=true;mesh.castShadow=mesh!==cards
-   mesh.frustumCulled=false;scene.add(mesh)
+   mesh.frustumCulled=false;layer.add(mesh)
   }
   crowns.forEach((c,i)=>leaves.setColorAt(i,c.hue))
   sprays.forEach((c,i)=>cards.setColorAt(i,c.col))

@@ -1,4 +1,23 @@
-# Aset lingkungan Zafu · Tahap 3.5
+# Zafu environment assets
+
+## The Silent Village · Stage 4A
+
+The village uses eight models and five texture sets under [Poly Haven's CC0 asset license](https://polyhaven.com/license). The local files are optimized derivatives of the 1K downloads. Each source file was checked against its published checksum. The models retain their geometry, UVs and materials in self-contained GLBs with JPEG maps at 512 or 256 pixels. The surfaces use 768 px WebP color and 512 px OpenGL normal maps. The game embeds them for offline use.
+
+| Source | Artist | Use |
+| --- | --- | --- |
+| [Large Castle Door](https://polyhaven.com/a/large_castle_door) | Tina | Gate frame and swinging doors |
+| [Wine Barrel](https://polyhaven.com/a/wine_barrel_01), [Wooden Crate](https://polyhaven.com/a/wooden_crate_01) | James Ray Cock | Cart cargo and street props |
+| [Wooden Lantern](https://polyhaven.com/a/wooden_lantern_01), [Wooden Bucket](https://polyhaven.com/a/wooden_bucket_01) | James Ray Cock | Threshold, gate and kitchen |
+| [Wooden Table](https://polyhaven.com/a/WoodenTable_01) | Ethan Place | Key table |
+| [Ceramic Pot](https://polyhaven.com/a/ceramic_pot) | Aron Łyczek | Shelf and fallen pot |
+| [Ceramic Vase](https://polyhaven.com/a/ceramic_vase_04) | James Ray Cock | Kitchen shelves |
+| [Medieval Wood](https://polyhaven.com/a/medieval_wood), [Medieval Blocks](https://polyhaven.com/a/medieval_blocks_05) | Rob Tuytel | Timber, shutters, stonework and rubble |
+| [Plaster Stone Wall](https://polyhaven.com/a/plaster_stone_wall_02) | Charlotte Baglioni | Cottage walls |
+| [Grassy Cobblestone](https://polyhaven.com/a/grassy_cobblestone) | Charlotte Baglioni and Dario Barresi | Village road |
+| [Roof Tiles](https://polyhaven.com/a/roof_tiles) | Stephan Seeliger | Roofs and awnings |
+
+## Kenney · Stage 3.5
 
 17 GLB pilihan dari Kenney. Lisensi CC0 disertakan di setiap folder. Arsip sumber di tmp/cc0 hanya untuk pemeriksaan ulang. Build membaca langsung berkas pilihan di sini. Tiga model pohon Nature Kit tersimpan sebagai alternatif. Pohon utama sekarang dibuat di [landscape.js](../../story/landscape.js).
 

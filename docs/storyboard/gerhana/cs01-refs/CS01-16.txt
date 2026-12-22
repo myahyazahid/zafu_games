@@ -1,0 +1,23 @@
+CS01-16  /  The loose wheel  /  01:15–01:19 · 4 s · 96 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 4 seconds. Begin with the raised wheel turning on a fixed axle. Let friction slow its rotation. Track a few inches along the ground to reveal the split medicine crate and a bottle in the mud. Thin smoke moves across the blurred distance. Keep the overturned wagon still. No horse, riders or motion of the cart body. The wheel is already airborne.
+
+No dialogue in this shot.
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Repeat the axle sound from shot 01 without the horse or bells.
+
+Cut
+
+Cut from the sinking wheel creak to Zafu’s first intake of breath.

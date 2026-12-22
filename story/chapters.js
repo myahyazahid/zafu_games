@@ -1,57 +1,308 @@
-// Each step lists the currently valid landmarks. The plains use a two-bit mask.
-const point=(x,z,label,key='F')=>({x,z,label,key})
-export const memory=point(5,43,'Dengarkan kenangan')
-export const chapters={
- village:['Desa Sunyi',[0,53,0],[
-  [point(0,46,'Ambil benih di sumur')],[point(-4,39,'Hidupkan kincir')]]],
- plains:['Emerald Plains',[0,35,0],[
-  [point(-6,29,'Bebaskan mata air kebun'),point(6,22,'Bebaskan mata air batu')]]],
- ruins:['Ancient Ruins',[0,5,0],[
-  [point(0,-12,'Baca relief')],[point(-3,-6,'Selaraskan batu daun')],
-  [point(0,0,'Selaraskan batu telapak')],[point(3,6,'Selaraskan batu pohon')]]],
- forest:['Whispering Forest',[-34,16,-Math.PI/2],[
-  [point(-34,16,'Ikuti daun ke barat','WASD')]]],
- altar:['Jembatan Akar',[-37,-13,Math.PI/2],[
-  [point(-32,-13,'Lompat dari jejak cakar','Spasi')],
-  [point(-21,-13,'Tumbuhkan teras sulur')]]],
- sanctuary:['Forgotten Sanctuary',[0,-17,0],[
-  [point(-2,-18,'Putar cermin barat')],[point(2,-21,'Putar cermin timur')],
-  [point(0,-24,'Bebaskan Penjaga Ambang')]]],
- arena:['Ancient Guardian',[0,-27,0],[
-  [point(-7,-39,'Bebaskan tangan kiri')],[point(7,-39,'Bebaskan tangan kanan')],
-  [point(0,-49,'Sentuh pipi Guardian')]]],
- rebirth:['World Rebirth',[0,49,0],[[point(-3,46,'Tanam benih di sumur')]]],
- complete:['Aetheria',[0,49,0],[]]
+import en from './en.json'
+export const route={
+ "village": [
+  {
+   "code": "CS01"
+  },
+  {
+   "code": "door",
+   "x": 0,
+   "z": 46,
+   "key": "F"
+  },
+  {
+   "code": "CS02"
+  },
+  {
+   "code": "key",
+   "x": -4,
+   "z": 40,
+   "key": "F"
+  },
+  {
+   "code": "cart",
+   "x": 0,
+   "z": 33,
+   "key": "J"
+  },
+  {
+   "code": "gate",
+   "x": 0,
+   "z": 24,
+   "key": "F"
+  }
+ ],
+ "forest": [
+  {
+   "code": "tracks",
+   "x": 0,
+   "z": 16,
+   "key": "F"
+  },
+  {
+   "code": "CS03"
+  },
+  {
+   "code": "wolf",
+   "x": -34,
+   "z": 16,
+   "key": "Fight"
+  },
+  {
+   "code": "pendant",
+   "x": -50,
+   "z": 8,
+   "key": "F"
+  },
+  {
+   "code": "CS04"
+  }
+ ],
+ "ruins": [
+  {
+   "code": "doorway",
+   "x": -46,
+   "z": 11,
+   "key": "F"
+  },
+  {
+   "code": "cage",
+   "x": -44,
+   "z": 14,
+   "key": "F"
+  },
+  {
+   "code": "moon",
+   "x": -47,
+   "z": 16,
+   "key": "F"
+  },
+  {
+   "code": "claw",
+   "x": -50,
+   "z": 13,
+   "key": "F"
+  },
+  {
+   "code": "eye",
+   "x": -50,
+   "z": 8,
+   "key": "F"
+  },
+  {
+   "code": "CS05"
+  },
+  {
+   "code": "leap",
+   "x": -32,
+   "z": -13,
+   "key": "Space"
+  }
+ ],
+ "prison": [
+  {
+   "code": "gap",
+   "x": -21,
+   "z": -13,
+   "key": "Wolf"
+  },
+  {
+   "code": "cell",
+   "x": -16,
+   "z": -12,
+   "key": "F"
+  },
+  {
+   "code": "CS06"
+  },
+  {
+   "code": "gift",
+   "x": -12,
+   "z": -9,
+   "key": "F"
+  },
+  {
+   "code": "CS07"
+  },
+  {
+   "code": "bind",
+   "x": -7,
+   "z": -9,
+   "key": "Q"
+  },
+  {
+   "code": "rope",
+   "x": 0,
+   "z": -9,
+   "key": "J"
+  }
+ ],
+ "mirror": [
+  {
+   "code": "CS08"
+  },
+  {
+   "code": "scent",
+   "x": 0,
+   "z": -16,
+   "key": "Wolf"
+  },
+  {
+   "code": "glass",
+   "x": -2,
+   "z": -19,
+   "key": "F"
+  },
+  {
+   "code": "tower",
+   "x": 2,
+   "z": -22,
+   "key": "F"
+  },
+  {
+   "code": "CS09"
+  },
+  {
+   "code": "captain",
+   "x": 0,
+   "z": -24,
+   "key": "Q"
+  },
+  {
+   "code": "hilt",
+   "x": 0,
+   "z": -24,
+   "key": "Lance"
+  }
+ ],
+ "guardian": [
+  {
+   "code": "CS10"
+  },
+  {
+   "code": "first",
+   "x": -7,
+   "z": -39,
+   "key": "Q"
+  },
+  {
+   "code": "crystal1",
+   "x": -7,
+   "z": -39,
+   "key": "Lance"
+  },
+  {
+   "code": "wave",
+   "x": 0,
+   "z": -42,
+   "key": "Dash"
+  },
+  {
+   "code": "second",
+   "x": 7,
+   "z": -39,
+   "key": "Q"
+  },
+  {
+   "code": "crystal2",
+   "x": 7,
+   "z": -39,
+   "key": "Lance"
+  },
+  {
+   "code": "CS11"
+  },
+  {
+   "code": "answer",
+   "x": 7,
+   "z": -39,
+   "key": "Hold"
+  },
+  {
+   "code": "ring",
+   "x": 0,
+   "z": -49,
+   "key": "Lance"
+  }
+ ],
+ "escape": [
+  {
+   "code": "CS12"
+  },
+  {
+   "code": "arch",
+   "x": 0,
+   "z": 21,
+   "key": "F"
+  },
+  {
+   "code": "rescue",
+   "x": 0,
+   "z": 33,
+   "key": "F"
+  },
+  {
+   "code": "ridge",
+   "x": 0,
+   "z": 51,
+   "key": "F"
+  },
+  {
+   "code": "CS13"
+  },
+  {
+   "code": "CS14"
+  }
+ ],
+ "complete": []
 }
-export const order=Object.keys(chapters)
+export const order=Object.keys(route)
 export const index=id=>order.indexOf(id)
-export function checkpoint(id='village',step=0,remembered=false){
- return {version:2,id,step,remembered}
+export const current=s=>route[s.id][s.step]
+export const sceneOf=s=>current(s)?.code.startsWith('CS')?current(s).code:null
+const all=Object.values(route).flat()
+const starts={village:[0,53,0],forest:[0,24,0],ruins:[-50,8,Math.PI],prison:[-24,-13,Math.PI/2],
+ mirror:[0,-9,0],guardian:[0,-27,0],escape:[0,16,Math.PI],complete:[0,51,0]}
+export function anchor(s){
+ const p=route[s.id].slice(0,s.step).reverse().find(p=>p.key)
+ if(current(s)?.code==='wolf')return [-34,16,-Math.PI/2]
+ if(!p)return starts[s.id]
+ if(p.code==='wolf')return [-50,8,Math.PI]
+ if(s.id==='ruins'&&s.flags.includes('CS05'))return [-37,-13,Math.PI/2]
+ const next=current(s)
+ return [p.x,p.z,next?.key?Math.atan2(next.x-p.x,p.z-next.z):starts[s.id][2]]
 }
-export function decode(raw,legacy){
+// A save is a canonical prefix of the ordered actions. No independent ability bits.
+export function checkpoint(id='village',step=0){
+ const n=all.indexOf(route[id][step])
+ const flags=all.slice(0,n<0?all.length:n).map(p=>p.code)
+ const has=k=>flags.includes(k)
+ const s={version:3,id,step,flags,seen:flags.filter(k=>k.startsWith('CS')),
+  pendant:has('gift')?'lyra':has('pendant')?'zafu':'wolf',
+  ally:has('ridge')?'ridge':has('rescue')?'safe':has('arch')?'arch':has('ring')?'escape':has('hilt')?'altar':has('rope')?'hall':has('bind')?'winch':has('cell')?'cell':null,
+  completed:has('ridge')}
+ s.anchor=anchor(s)
+ return s
+}
+export function decode(raw){
  const d=JSON.parse(raw)
- if(legacy&&d?.version===1&&['gate','altar','arena'].includes(d.id))
-  return d.id==='gate'?checkpoint('ruins',1):checkpoint(d.id)
- if(!legacy&&d?.version===2&&index(d.id)>=0&&typeof d.remembered==='boolean'&&
-   Number.isInteger(d.step)&&d.step>=0&&d.step<(d.id==='plains'?3:chapters[d.id][2].length||1))
-  return checkpoint(d.id,d.step,d.remembered)
- throw Error('Invalid story checkpoint')
+ if(d?.version===3&&index(d.id)>=0&&Number.isInteger(d.step)&&d.step>=0&&d.step<(route[d.id].length||1)){
+  const expected=checkpoint(d.id,d.step)
+  if(d.id==='guardian'&&d.step>=2&&d.wrist!==undefined){
+   if(![-1,1].includes(d.wrist))throw Error('Invalid wrist')
+   expected.wrist=d.wrist
+  }
+  if(Object.keys(expected).every(k=>JSON.stringify(d[k])===JSON.stringify(expected[k])))return expected
+ }
+ throw Error('Invalid checkpoint')
 }
-export function targets({id,step}){
- const rows=chapters[id][2]
- return id==='plains'?rows[0].filter((_,i)=>!(step&(1<<i))):rows[step]||[]
-}
-export function advance(state,target){
- if(!targets(state).includes(target))return false
- const {id}=state,rows=chapters[id][2]
- const step=id==='plains'?state.step|(1<<rows[0].indexOf(target)):state.step+1
- if(step===(id==='plains'?3:rows.length)){
-  state.id=order[index(id)+1]
-  state.step=0
- }else state.step=step
+export function advance(s,code){
+ if(!current(s)||current(s).code!==code)return false
+ Object.assign(s,s.step+1<route[s.id].length?checkpoint(s.id,s.step+1):checkpoint(order[index(s.id)+1]))
+ if(s.id!=='guardian')delete s.wrist
  return true
 }
-
+export const notes=s=>s.flags.map(k=>en.events[k+'Note']).filter(Boolean)
 // Anonymous playtest log. A bounded history also works when storage is unavailable.
 export function journal(){
  let rows=[],start=0,attempt=0,id,paused,active=0,scene=0,idle=0
@@ -59,7 +310,7 @@ export function journal(){
  function log(event,detail=''){
   rows.push({id,event,detail,ms:now()-start,active,scene,idle})
   if(rows.length>400)rows.shift()
-  try{localStorage.setItem('zafu.playtest.v2',JSON.stringify(rows))}catch{}
+  try{localStorage.setItem('zafu.playtest.v3',JSON.stringify(rows))}catch{}
  }
  return {
   enter(next,fresh=false){

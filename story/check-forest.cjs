@@ -7,14 +7,14 @@ window.fixture={
   await boot(()=>{})
   renderer.setAnimationLoop(null)
   canvas.requestPointerLock=()=>{}
-  reset(checkpoint('forest'));saveProgress();pos.set(0,8,-10.5);yaw=-Math.PI+.08;playNow()
+  reset(checkpoint('forest',2));saveProgress();pos.set(0,8,-10.5);yaw=-Math.PI+.08;playNow()
  },
  step(seconds){
   for(let i=0;i<Math.round(seconds*60)&&mode==='play';i++)tick(1/60)
  },
- render(){renderer.render(scene,cam)},
- get state(){return {hp:forest.hp,active:forest.active,free:forest.free,restored:forest.restored,shape:forest.shape,progress:forest.progress,mode,
-  crossed,arena,falls,stamina,opening,air:!!flight,paw:atPaw(),bodies:+rig.visible + +forest.spirit.root.visible,
+ render(){drawScene()},
+ get state(){return {pendant:run.pendant,chains:forest.chains.filter(c=>c.line.visible).length,hp:forest.hp,active:forest.active,free:forest.free,restored:forest.restored,shape:forest.shape,progress:forest.progress,mode,
+  crossed,chapter:run.id,falls,stamina,opening,air:!!flight,paw:atPaw(),bodies:+rig.visible + +forest.spirit.root.visible,
   pos:pos.toArray(),wolf:forest.wp.toArray(),knots:fx.targets.map(t=>t.hp),open:fx.targets.map(available),goal:$('#goal').textContent}},
  place(x,z,angle){
   pos.set(x,5,z);yaw=angle;pitch=.14;speed=0;moving.set(0,0,0);this.step(.05)
@@ -49,7 +49,7 @@ const assert=require('node:assert/strict')
 ;(async()=>{
  const shell=process.env.LOCALAPPDATA+'/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
  const executablePath=process.env.BROWSER_EXE||(require('node:fs').existsSync(shell)?shell:'C:/Program Files/Google/Chrome/Application/chrome.exe')
- const b=await chromium.launch({headless:true,executablePath,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+ const b=await chromium.launch(process.env.ZAFU_GPU==='1'?{headless:true,channel:'chrome',args:['--enable-gpu','--use-angle=d3d11']}:{headless:true,executablePath,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
  try{
  const p=await b.newPage({viewport:{width:1280,height:720},offline:true})
  const errors=[]
@@ -58,7 +58,7 @@ const assert=require('node:assert/strict')
  p.setDefaultTimeout(60000)
  const click=id=>console.log(id)||p.locator('[data-id='+id+']').first().click()
  fs.mkdirSync(path.dirname(fixture),{recursive:true})
- fs.writeFileSync(fixture,await build(testCode))
+ fs.writeFileSync(fixture,(await build(testCode)).replace('<head>','<head><base href="'+pathToFileURL(path.resolve('release')+path.sep).href+'">'))
  await p.setViewportSize({width:960,height:540})
  await p.goto(pathToFileURL(fixture).href)
  await p.evaluate(()=>fixture.init())
@@ -72,6 +72,9 @@ const assert=require('node:assert/strict')
  await p.keyboard.down('w');await step(7.55);await p.keyboard.up('w')
  await p.keyboard.down('d');await step(9.45);await p.keyboard.up('d')
  const entry=await state()
+ assert.equal(entry.chains,3)
+ await p.keyboard.press('e');await p.keyboard.press('q');await step(.12)
+ assert(!(await state()).shape&&!(await state()).restored)
  assert(entry.active&&entry.open.filter(Boolean).length<3)
  await place(-35,16,-Math.PI/2);await shot('entry')
  await p.evaluate(()=>fixture.blocked())
@@ -87,23 +90,31 @@ const assert=require('node:assert/strict')
   await place(x,z,a)
   await p.evaluate(i=>fixture.combo(i),i)
   const s=await state()
-  assert.equal(s.knots[i],0)
+  assert.equal(s.knots[i],0,JSON.stringify(s))
   if(i!==1)await step(.9)
  }
  assert((await state()).free)
+ assert.equal((await state()).chains,0)
+ assert.equal((await state()).pendant,'wolf')
  await step(.35);await shot('free')
  const hp=(await state()).hp
  await step(5)
  assert.equal((await state()).hp,hp)
  await place(-50,7.8,0);await step(3)
  await shot('altar')
- await p.keyboard.down('f');await step(.6);await p.keyboard.up('f');await step(.1)
- assert.equal((await state()).progress,0)
- await p.keyboard.down('f');await step(.55);await p.keyboard.press('Escape')
- await p.keyboard.up('f');await click('resume');await step(.65)
- assert(!(await state()).restored)
- await p.keyboard.down('f');await step(1.1);await p.keyboard.up('f')
- await step(3);assert((await state()).restored)
+ await p.keyboard.press('f');await step(.1)
+ const skip=async()=>{await p.keyboard.down('Space');await step(.8);await p.keyboard.up('Space')}
+ await skip()
+ assert.equal((await state()).chapter,'ruins')
+ await p.keyboard.press('f');await p.keyboard.press('e');await p.keyboard.press('q');await step(.12)
+ const gift=await state()
+ assert(gift.pendant==='zafu'&&!gift.restored&&!gift.shape&&gift.hp===hp)
+ for(const [x,z] of [[-46,11],[-44,14],[-47,16],[-50,13],[-50,8]]){
+  await place(x,z,0);await p.keyboard.press('f');await step(.1)
+ }
+ await skip()
+ assert((await state()).restored&&(await state()).shape)
+ await p.keyboard.press('e');await step(.4)
  await shot('green')
  await p.keyboard.press('q');await step(.05)
  assert.equal((await state()).hp,Math.min(hp+25,100))
@@ -150,26 +161,12 @@ const assert=require('node:assert/strict')
  assert.deepEqual(landed.pos,[-24,7,-13])
  assert(landed.crossed&&landed.shape&&landed.bodies===1)
  await shot('landing')
- await p.keyboard.press('e');await step(.4)
- await walk('w',.84);await p.keyboard.press('f');await step(.2)
- await walk('w',1.32);await walk('d',1.05);await walk('w',4.35)
- await p.evaluate(()=>fixture.north())
- await shot('open')
- await walk('w',5)
- assert(!(await state()).arena)
- assert((await state()).pos[2]>=-25)
- for(const [x,z] of [[-2,-18],[2,-21],[0,-24]]){
-  await place(x,z,0);await p.keyboard.press('f');await step(.15)
- }
- await walk('w',1)
- assert((await state()).arena,JSON.stringify(await state()))
- await shot('arena')
- await p.reload()
- await click('resume');await click('intro')
+ assert.equal((await state()).chapter,'prison')
+ await p.reload();await click('resume');await click('intro')
  await p.waitForSelector('#powers')
  const resumed=await state()
- assert(resumed.restored&&resumed.arena&&resumed.crossed&&!resumed.shape&&resumed.hp===100&&resumed.opening===1)
- assert.deepEqual(resumed.pos,[0,9,-27])
+ assert(resumed.restored&&resumed.crossed&&!resumed.shape&&resumed.hp===100&&resumed.opening===0)
+ assert.deepEqual(resumed.pos,[-24,7,-13])
  assert.deepEqual(errors,[])
  console.log('Forest and bridge U04 OK')
  }finally{await b.close()}

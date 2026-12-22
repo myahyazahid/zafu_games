@@ -69,6 +69,7 @@ export function makeBridge(scene,ground,add,branch,flush,box,ico,cyl){
   const z=-14.5+i
   add(box,0x998672,-15,ground(-15,z)-.21,z,5,.4,1.04)
  }
+ flush()
  for(let i=0;i<32;i++){
   const a=i*Math.PI/16,x=Math.sin(a)*15.8,z=-42+Math.cos(a)*15.8
   if(z>-28&&Math.abs(x)<4)continue
@@ -78,7 +79,7 @@ export function makeBridge(scene,ground,add,branch,flush,box,ico,cyl){
    add(cyl,0xe3bb78,x,13,z,1,.32,1)
   }
  }
- flush()
+ const arena=flush()
  function vines(x,z,width){
   for(let i=0;i<12;i++){
    const point=j=>new V(x+Math.sin(i)*.3,5+j*.68,z+j*.44+(i/11-.5)*width)
@@ -119,11 +120,12 @@ export function makeBridge(scene,ground,add,branch,flush,box,ico,cyl){
   }
  }
  const leaves=flush()
- return {update(restored,crossed,help){
+ return {update(restored,crossed,help,prison=false,guardian=false){
+  arena.visible=!guardian
   wall.visible=restored;thorns.visible=!restored
   prints.visible=ring.visible=restored&&!crossed
   ring.scale.setScalar(help?2:1.22)
   landing.visible=restored
-  leaves.visible=crossed
+  leaves.visible=crossed&&!prison
  }}
 }

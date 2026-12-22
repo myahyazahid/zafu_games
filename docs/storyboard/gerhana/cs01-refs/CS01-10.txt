@@ -1,0 +1,23 @@
+CS01-10  /  The larger half  /  00:44–00:49 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Start on the two-shot with the candle prominent on the right and pull focus toward the two siblings. Lyra finishes breaking the pastry along its seam. She slides the larger half toward Zafu. He recognizes the joke and smiles. His right hand starts to move across the table toward it. Only the pastry in Lyra’s hands moves. Keep the extra pie on its plate, the single cup upright and the right hand bare.
+
+No dialogue in this shot.
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Quiet room tone, pastry crust cracking, plate sliding on wood.
+
+Cut
+
+Cut on the reach. Keep the cup upright.

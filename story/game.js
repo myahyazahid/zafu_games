@@ -1,4 +1,15 @@
-import {chapters,index,targets,checkpoint,advance,memory,journal} from './chapters.js'
+import {makeEscape} from './escape.js'
+import {makeGuardian} from './guardian.js'
+import {mirrorHall} from './mirror.js'
+import {makePrison} from './prison.js'
+import {sanctuary,order as glyphs} from './ruins.js'
+import {forestStory} from './forest-story.js'
+import {inflateSync} from 'three/addons/libs/fflate.module.js'
+import {bytesOf} from './bytes.js'
+import {lens} from './village-lens.js'
+import {current,sceneOf,checkpoint,advance,journal} from './chapters.js'
+import en from './en.json'
+import {cinema,loadPack} from './cinema.js'
 import {landmarks} from './landmarks.js'
 import {makeAudio} from './sound.js'
 const audio=makeAudio()
@@ -6,7 +17,7 @@ import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {makeWorld} from './world.js'
 import {onRoute} from './bridge.js'
-let crossed=false,opening=0,falls=0,flight=null,arena=false
+let breaking=0,crossed=false,opening=0,falls=0,flight=null
 const atPaw=()=>forest.restored&&!crossed&&Math.hypot(pos.x+32,pos.z+13)<=(falls>=2?2:1.22)
 import {magic} from './magic.js'
 const $=s=>document.querySelector(s), V=T.Vector3, {clamp,damp}=T.MathUtils
@@ -14,11 +25,13 @@ const canvas=$('#game'),cover=$('#cover'),hud=$('#hud')
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(51,1,.05,185)
 const clock=new T.Clock(),keys=new Set(),actions={},events={}
 import {makeForest,altar} from './forest.js'
-let forest,watchWolf=null
-let renderer,world,fx,rig,mixer,shadow,hands,active='',task=null,mode='start',yaw=0,pitch=.125,zoom=4.2
+let memoryReturn=false,ritual=0
+let guardian,hall,prison,ruins,woodsStory,forest,watchWolf=null
+let present,renderer,world,fx,rig,mixer,shadow,hands,active='',task=null,mode='start',yaw=0,pitch=.125,zoom=4.2
 let time=0,stamina=100,mana=100,rest=0,speed=0,moving=new V(),drag=false,lock=null,target=null,down=null
 
-let quality=0,low=false,reduced=false,sound=true,elapsed=0,frames=0,slow=0,noticeTime=0,gateAge=-1
+let limitAutoPixels=false,lateFrames=0
+let quality=0,low=false,reduced=false,sound=true,elapsed=0,frames=0,slow=0,noticeTime=0
 const pos=new V(0,6,53),forward=()=>new V(Math.sin(yaw),0,-Math.cos(yaw)),right=()=>new V(Math.cos(yaw),0,Math.sin(yaw))
 const tap=()=>keys.has('KeyC'),alt=()=>keys.has('AltLeft')||keys.has('AltRight')||keys.has('KeyX')
 function message(text,duration=1.7){$('#notice').textContent=text;noticeTime=duration;$('#notice').style.opacity=1}
@@ -53,7 +66,9 @@ function resize(){
  if(!renderer)return
  const w=innerWidth,h=innerHeight
  cam.aspect=w/h;cam.updateProjectionMatrix()
- renderer.setPixelRatio(Math.min(devicePixelRatio,Math.sqrt((reduced?518400:low?921600:2073600)/(w*h))))
+ // Keep the HUD at display resolution. High remains a manual override.
+ const budget=reduced?518400:(low||(!quality&&limitAutoPixels))?921600:2073600
+ renderer.setPixelRatio(Math.min(devicePixelRatio,Math.sqrt(budget/(w*h))))
  renderer.setSize(w,h,false);world?.quality(low)
 }
 function change(n,fade=.15,start=0){
@@ -100,6 +115,7 @@ function locomotion(){
  }
 }
 function begin(n){
+ if(pulling||dropTime)return
  if(task||flight||forest.shift||forest.progress||mode!=='play')return
  if(n==='JumpLand'&&forest.shape&&atPaw()){
   noticeTime=0
@@ -108,10 +124,12 @@ function begin(n){
   cue('leap');fx.scatter(pos,0xffda77,26,2)
   return
  }
- if(n==='DodgeRoll'&&stamina<20){message('Stamina belum cukup');return}
- if(n==='SolarLance'&&mana<20){message('Mana belum cukup');return}
+ if(ritual||memoryReturn||guardian?.phase==='release')return
+ if(n==='DodgeRoll'&&stamina<20){message(en.stamina);return}
+ if(n==='SolarLance'&&mana<20){message(en.mana);return}
  task={n,k:0,queue:1,shot:0,released:false,dir:getDir()}
  if(task.dir.lengthSq()===0)task.dir.set(Math.sin(rig.rotation.y),0,Math.cos(rig.rotation.y))
+
  if(n==='DodgeRoll'){stamina-=20;rest=.5;cue('roll')}
  if(n==='JumpLand'){
   task.k=speed>1.3?.045:0
@@ -152,17 +170,63 @@ function crossingStep(dt){
   if(f.jump){
    crossed=true;cue('land');audio.chime()
    fx.scatter(pos,0xfff2a2,42,2)
-   reach(targets(run)[0]);message('Kembali ke manusia di teras sulur',3)
+   reach('leap');message(en.human,3)
   }else{
    falls++;metrics.failed()
    pos.set(crossed?-23:-33,7,-13)
    yaw=Math.PI/2;pitch=.32;keys.clear()
-   message(crossed?'Kembali ke pijakan aman':forest.shape?'Spasi di lingkaran emas':'Tekan E di jejak cakar',3)
+   message(crossed?en.safe:forest.shape?en.jump:en.spirit,3)
   }
   lastFlower.copy(pos);flight=null;shadow.visible=true
   shadow.position.copy(pos);shadow.position.y+=.05
  }
  rig.position.copy(pos)
+}
+let escapeSet,pulling=0,dropTime=0,atRidge=false
+function escapeDeck(){return run.id==='escape'&&!atRidge}
+function escapeMove(dt){
+ const fade=dawnFade
+ fade.style.opacity=atRidge?Math.max(0,Number(fade.style.opacity)-dt*2.2):T.MathUtils.smoothstep(pos.z,38,39.85)
+ if(dropTime){
+  escapeSet.travel(pos,time,0,false,0)
+  dropTime+=dt
+  rig.position.y=pos.y-10*dropTime*dropTime
+  shadow.visible=false
+  if(dropTime>.7){
+   dropTime=0;metrics.failed();keys.clear();speed=0;moving.set(0,0,0)
+   pos.set(0,world.ground(0,21),21);rig.position.copy(pos)
+   shadow.visible=true;yaw=Math.PI;pitch=.19
+   message(en.escapeRetry,2)
+  }
+  return
+ }
+ if(pulling){
+  pulling+=dt;mix(dt)
+  escapeSet.travel(pos,time,0,false,pulling)
+  escapeSet.pullView(pulling,cam,rig)
+  if(pulling>2.45){
+   pulling=0;hud.classList.remove('inspection');shadow.visible=true
+   pos.set(.45,world.ground(0,33),33);rig.position.copy(pos)
+   reach('rescue');keys.clear();yaw=Math.PI;pitch=.19
+  }
+  return
+ }
+ move(dt)
+ if(!atRidge){
+  if(pos.z>=21&&current(run)?.code==='arch')reach('arch')
+  const airborne=task?.n==='JumpLand'&&task.k>=events.JumpLand[0].time&&task.k<events.JumpLand[2].time
+  if(pos.z>25&&pos.z<27.2&&!airborne){
+   dropTime=.001;keys.clear();if(task)finish()
+   audio.play('land',.7);return
+  }
+  escapeSet.travel(pos,time,Math.min(1,speed/4),run.flags.includes('rescue'),0)
+  if(pos.z>=40&&run.flags.includes('rescue')){
+   atRidge=true;fade.style.opacity=1;keys.clear();speed=0;moving.set(0,0,0)
+   pos.set(0,world.ground(0,54.5),54.5);rig.position.copy(pos);rig.rotation.y=Math.PI
+   yaw=0;pitch=.17;message(en.events.ridge,2)
+  }
+ }else escapeSet.companion(-1.15,51.1,time,0,0,0,Math.PI)
+ camera(dt)
 }
 function move(dt){
  if(flight){crossingStep(dt);return}
@@ -191,7 +255,14 @@ function move(dt){
   const radius=ob.r+(forest.shape?.12:0)
   if(d<radius&&d>.0001){pos.x=ob.x+x/d*radius;pos.z=ob.z+z/d*radius}
  }
- if(forest.restored&&run.id!=='rebirth'){
+ if(run.id==='escape'){
+  if(atRidge){
+   pos.x=clamp(pos.x,-2.9,2.9);pos.z=clamp(pos.z,50,56)
+  }else{
+   pos.x=clamp(pos.x,-2.1,2.1)
+   pos.z=clamp(pos.z,run.flags.includes('rescue')?30:run.flags.includes('arch')?20:15,run.flags.includes('rescue')?40.5:33.38)
+  }
+ }else if(forest.restored){
   if(!onRoute(pos.x,oldZ,crossed,opening===1))pos.x=oldX
   if(!onRoute(pos.x,pos.z,crossed,opening===1))pos.z=oldZ
   if(pos.x>-31&&pos.x<-25){
@@ -200,15 +271,19 @@ function move(dt){
    flight={from:pos.clone(),elapsed:0,jump:false}
    crossingStep(dt);return
   }
-  if(run.id==='sanctuary')pos.z=Math.max(-25,pos.z)
+  prison.limit(pos,oldX,oldZ,run,forest.shape)
+  if(run.id==='mirror'){pos.z=clamp(pos.z,-24.12,-14.8);pos.x=clamp(pos.x,-2.6,2.6)}
+  if(run.id==='guardian'){pos.z=clamp(pos.z,-38,-27);pos.x=clamp(pos.x,-10,10)}
  }else{
-  forest.limit(pos,run.id==='forest',oldX)
-  if(run.id==='village')pos.z=Math.max(36,pos.z)
-  if(run.id==='plains')pos.z=Math.max(12,pos.z)
+  forest.limit(pos,run.flags.includes('tracks')&&run.id!=='escape',oldX)
+  woodsStory.limit(pos,oldX,oldZ)
+  ruins.limit(pos,oldX,oldZ)
+  if(pos.z>20&&['village','forest'].includes(run.id))world.village.limit(pos,oldX,oldZ,run.id==='village')
+
  }
- if(pos.x<=-34&&!forest.active&&!forest.free)forest.begin()
+ if(pos.x<=-34&&current(run)?.code==='wolf'&&!forest.active&&!forest.free)forest.begin()
  pos.y=world.ground(pos.x,pos.z)
- if(!air&&lastFlower.distanceTo(pos)>.95){
+ if(run.id!=='prison'&&run.id!=='mirror'&&run.id!=='guardian'&&run.id!=='escape'&&pos.z<22&&!air&&lastFlower.distanceTo(pos)>.95){
   const p=pos.clone().addScaledVector(moving,-.56)
   p.x+=Math.sin(time*8)*.18
   p.y=world.ground(p.x,p.z)+.025
@@ -230,10 +305,36 @@ function fire(solar,idx=0){
  const left=hands[0].getWorldPosition(new V()),rightHand=hands[1].getWorldPosition(new V())
  const start=solar||idx===3?left.lerp(rightHand,.5):idx===1?left:rightHand
  const dst=target?fx.spot(target):new V(0,0,.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(35).add(cam.position)
- fx.launch(start,dst,solar,solar?120:[15,15,25,45][idx],target)
+ const marked=current(run)
+ const boss=run.id==='guardian'?guardian.shot(cam,solar,marked?.code):null
+ const hilt=solar&&marked?.code==='hilt'&&nearby(marked)&&hall.aimed(cam)
+ if(marked?.code==='hilt'&&!hilt)message(en.events.aimHilt)
+ const cut=marked?.code==='rope'&&prison.ready&&pos.x>=-2.38&&prison.aimed(cam)
+ if(marked?.code==='rope'&&!cut)message(prison.ready?en.events.missRope:en.events.waitRope)
+ const rope=marked?.code==='cart'&&nearby(marked)&&world.village.aim(cam)
+ fx.launch(start,boss?.point|| (hilt?hall.hilt:cut?prison.knot:rope?world.village.knot:dst),solar,solar?120:[15,15,25,45][idx],target,boss?.impact||(hilt?breakHilt:cut?cutBridge:rope?cutRope:null))
+ if(!boss&&marked?.code!=='hilt'&&marked?.code!=='rope'&&marked?.code!=='cart'&&nearby(marked)&&(marked.key==='J'||solar&&marked.key==='Lance')){
+  fx.scatter(new V(marked.x,world.ground(marked.x,marked.z)+1,marked.z),0xffe595,45,3)
+  reach(marked.code)
+ }
  if(solar)audio.cancel()
  cue(solar?'lance':'bloom'+(idx+1))
  if(solar)mana=Math.max(0,mana-20)
+}
+function breakHilt(segment){
+ if(ritual||current(run)?.code!=='hilt'||segment.closestPointToPoint(hall.hilt,true,new V()).distanceTo(hall.hilt)>.61)return false
+ fx.scatter(hall.hilt,0xe27dff,82,5);audio.chime()
+ ritual=.001;hud.classList.add('inspection');film.ritualVoice();message(en.events.ritual,7.6);keys.clear();down=null;speed=0;return true
+}
+function cutBridge(segment){
+ if(breaking||current(run)?.code!=='rope'||!prison.ready||pos.x< -2.38||segment.closestPointToPoint(prison.knot,true,new V()).distanceTo(prison.knot)>.46)return false
+ fx.scatter(prison.knot,0xffcd42,45,3);breaking=.001;keys.clear();down=null;speed=0;audio.play('land',.9);return true
+}
+function cutRope(segment){
+ const {knot}=world.village
+ if(current(run)?.code!=='cart'||segment.closestPointToPoint(knot,true,new V()).distanceTo(knot)>.29)return false
+ fx.scatter(knot,0xffcf66,38,2);cue('land');reach('cart');message(en.cartDown,2)
+ return true
 }
 function actionStep(dt){
  if(!task){mix(dt);return}
@@ -247,7 +348,7 @@ function actionStep(dt){
   const ratio=Math.min(1,a.k/1.2)
   $('#cast').hidden=a.shot>0
   $('#cast i').style.transform='scaleX('+ratio+')'
-  $('#cast span').textContent=ratio>=1?'Lepas untuk menembak':'Solar Lance · '+Math.floor(ratio*100)+'%'
+  $('#cast span').textContent=ratio>=1?en.release:en.lance+' · '+Math.floor(ratio*100)+'%'
   const focus=hands[0].getWorldPosition(new V()).lerp(hands[1].getWorldPosition(new V()),.5)
   fx.charge(focus,a.shot?0:ratio,time,pos)
   if(!a.shot&&a.k>=events.SolarLance[2].time){fire(true);a.shot++}
@@ -255,7 +356,7 @@ function actionStep(dt){
   const schedule=events.SpiritBloom
   if(a.shot<a.queue&&a.k>=schedule[a.shot].time){
    fire(false,a.shot);a.shot++
-   $('#cast').hidden=false;$('#cast span').textContent='Spirit Bloom · '+a.shot+' / 4'
+   $('#cast').hidden=false;$('#cast span').textContent=en.bloom+' · '+a.shot+' / 4'
    $('#cast i').style.transform='scaleX('+(a.shot/4)+')'
   }
   if(a.shot===a.queue&&a.shot<4&&a.k>=schedule[a.shot].time-.12){finish();return}
@@ -287,12 +388,6 @@ function meetingView(){
  return {eye:focus.clone().add(new V(2*Math.sin(a),3,2*Math.cos(a))),focus}
 }
 function camera(dt){
- if(gateAge>=0&&gateAge<3.6){
-  const pan=T.MathUtils.smoothstep(gateAge,2,3.3)
-  cam.position.set(.1+2*pan,11.3,-6.1-4*pan)
-  cam.lookAt(-pan*10,11.45-5*pan,-14+30*pan)
-  return
- }
  if(!forest.sniff||getDir().lengthSq()||down!==null)watchWolf=null
  hud.classList.toggle('meeting',!!watchWolf)
  if(watchWolf){
@@ -305,7 +400,8 @@ function camera(dt){
   const delta=Math.atan2(d.x,-d.z)-yaw
   yaw+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*12))
  }else lock=null
- const f=forward(),aim=pos.clone().addScaledVector(right(),.49).setY(pos.y+1.155+jumpCamera)
+ const f=forward(),ridge=T.MathUtils.smoothstep(pos.z,48,53)*Math.max(0,-f.z)
+ const aim=pos.clone().addScaledVector(right(),.49-.47*ridge).setY(pos.y+1.155+jumpCamera+.47*ridge)
  const offset=f.clone().multiplyScalar(-Math.cos(pitch)).setY(Math.sin(pitch))
  let distance=zoom+(forest.shape?.85:0)
  for(const o of world.obstacles){
@@ -315,8 +411,18 @@ function camera(dt){
  }
  if(Math.abs(aim.x)<14&&offset.z<0&&aim.z>-13.45&&(!crossed||Math.abs(aim.x)>2.6))
   distance=Math.min(distance,(-13.45-aim.z)/offset.z)
+ if(run.id==='prison'&&current(run)?.code==='cell'&&pos.x>-18&&pos.z<-10.7){
+  cam.position.set(pos.x-.96,9.97,pos.z+2.73)
+  cam.lookAt(-16.1,8.84,-12.82);return
+ }
+ if(escapeDeck()){cam.position.copy(aim).addScaledVector(offset,distance);cam.lookAt(aim);return}
+ if(woodsStory)distance=woodsStory.cameraLimit(aim,offset,distance)
+ distance=world.village.cameraLimit(pos,aim,offset,distance)
  cam.position.copy(aim).addScaledVector(offset,distance);cam.position.y=Math.max(world.ground(cam.position.x,cam.position.z)+.32,cam.position.y)
- cam.lookAt(aim)
+ if(run.id==='guardian'&&pitch<-.22){
+  // Preserve the crosshair ray even when the camera hits the floor.
+  cam.lookAt(aim.lerp(cam.position.clone().addScaledVector(offset,-distance),T.MathUtils.smoothstep(-pitch,.22,.34)))
+ }else cam.lookAt(aim)
  if(forest.restored&&!crossed&&pos.x>-39&&pos.z<-10){
   const blend=T.MathUtils.smoothstep(pos.x,-39,-34)*(flight?.jump?1-T.MathUtils.smoothstep(pos.x,-28,-24):1)
   const center=pos.clone().setY(7.65).lerp(new V(-28,7.65,-13),.8)
@@ -331,7 +437,7 @@ function available(t){
 }
 function cycle(){
  const choices=fx.targets.filter(available)
- if(!choices.length){message('Dekati simpul atau pindah dari balik batu');return}
+ if(!choices.length){message(en.closer);return}
  lock=choices[(choices.indexOf(lock)+1)%choices.length]
  target=lock
 }
@@ -350,143 +456,241 @@ function aimAt(){
   if((cost<best||d<2.5)&&vec.dot(forward())>-.35){best=cost;target=t}
  }
  for(const t of fx.targets)t.el.classList.toggle('active',target===t)
- $('#aim').style.borderColor=target?'#ffdf89':'#fff9'
+ $('#aim').style.borderColor=target||run.id==='guardian'&&guardian.aim(cam)||current(run)?.code==='hilt'&&hall.aimed(cam)||current(run)?.code==='rope'&&prison.ready&&prison.aimed(cam)||current(run)?.code==='cart'&&nearby(current(run))&&world.village.aim(cam)?'#ffdf89':'#fff9'
 }
 const lastFlower=new V()
-const reading=()=>gateAge>=0&&gateAge<3.6
-let lastObjective=''
-let run=checkpoint(),marks,ending=0
 const metrics=journal()
-const hint=document.createElement('div')
-hint.id='trailHint'
-hud.append(hint)
+let run=checkpoint(),marks,film,hold=0
+const reading=()=>!!sceneOf(run)
 const distance=p=>Math.hypot(pos.x-p.x,pos.z-p.z)
-const atMemory=()=>run.id==='village'&&!run.remembered&&distance(memory)<2.3
-const nearest=()=>targets(run).sort((a,b)=>distance(a)-distance(b))[0]
+const nearby=p=>p&&distance(p)<=((p.code==='glass'||p.code==='tower')?1.52:['J','Lance'].includes(p.key)?5:2.5)
+const dawnFade=document.createElement('div')
+dawnFade.id='dawnFade';hud.append(dawnFade)
+const hint=document.createElement('div')
+hint.id='trailHint';hud.append(hint)
 function saveProgress(){
- const saved=menu.save(run)
- if(!saved)message('Titik aman hanya di tab ini',3)
- return saved
+ if(!menu.save(run))message(en.blocked,4)
 }
-function reach(point){
- const previous=run.id
- if(!advance(run,point))return
+function sceneStart(){
+ const id=sceneOf(run)
+ if(!id||film.active||task||flight)return
+ keys.clear();down=null;speed=0;hold=0;hud.hidden=true
+ metrics.log('scene',id)
+ film.start(id)
+}
+function reach(code){
+ const prev=run.id
+ if(!advance(run,code))return
  metrics.progress()
- arena=run.id==='arena'
- if(previous!==run.id){
-  metrics.enter(run.id)
-  message('◆  '+chapters[run.id][0],2)
+ if(run.id!==prev)metrics.enter(run.id)
+ saveProgress()
+ if(code==='doorway')loadPack('ruins').catch(()=>{})
+ if(code==='cage'){
+  ruins.read();message(en.events.cageNote,3.1);film.labVoice()
  }
- audio.chime()
- return saveProgress()
+ if(code==='captain')loadPack('guardian').catch(()=>{})
+ if(code==='hilt'){loadPack('guardian').catch(()=>{});hud.classList.add('guardian');guardian.reset(run);pos.set(0,world.ground(0,-27),-27);rig.position.copy(pos);yaw=0;pitch=-.195;camera(0);hall.update(run)}
+ if(code==='CS08'){
+  pos.set(0,8,-15.7);rig.position.copy(pos);shadow.visible=rig.visible=true;rig.rotation.y=Math.PI;yaw=0;pitch=.14
+ }
+ if(code==='scent')message(en.events.pendantGlass,2)
+ if(code==='glass'){hall.glance();message(en.events.glassNote,3)}
+ if(code==='CS09'){memoryReturn=true;yaw=0;pitch=.12;rig.rotation.y=Math.PI;pos.set(0,world.ground(0,-19.3),-19.3);rig.position.copy(pos)}
+ if(code==='CS05'){
+  loadPack('prison').catch(()=>{})
+  ruins.end();forest.restore();forest.shape=true
+  pos.set(-50,5,8);rig.rotation.y=Math.PI;speed=0
+  rig.position.copy(pos);shadow.visible=true;shadow.position.copy(pos);shadow.position.y+=.05
+  yaw=0;pitch=.19;message(en.events.CS05Note,4)
+ }
+ if(code==='gate'){audio.villageCall();message(en.events.gateNote,4)}
+ if(code==='leap'){audio.reply();loadPack('prison').catch(()=>{})}
+ if(code==='CS06'||code==='CS07'){
+  if(code==='CS06')pos.set(-14.92,world.ground(-14.92,-9.28),-9.28)
+  rig.position.copy(pos);rig.visible=shadow.visible=true
+  yaw=code==='CS06'?1.63:Math.PI/2;pitch=.18
+  if(code==='CS07')message(en.events.CS07Note,3)
+ }
+ if(code==='bind'){loadPack('mirror').catch(()=>{});yaw=Math.PI/2;pitch=.17}
+ if(code==='rope'){yaw=0;pitch=.12;opening=1;marks(null,time,run.ally,pos,true);world.gate.update(5,time,true,1)}
+ if(code==='CS02'){rig.visible=true;audio.breath();message(en.events.doorNote,3)}
+ if(code==='CS03'||code==='CS04'){
+  rig.visible=shadow.visible=true;rig.position.copy(pos)
+  shadow.position.set(pos.x,pos.y+.05,pos.z)
+  woodsStory.update(time,0,run,pos)
+  if(code==='CS03'){yaw=-Math.PI/2;message(en.events.tracksNote,3)}
+  else{yaw=Math.atan2(-46-pos.x,pos.z-11);message(en.events.CS04Note,3)}
+ }
+ if(code==='key')message(en.events.keyNote,2.4)
+ if(code==='CS11')loadPack('escape').catch(()=>{})
+ if(code==='CS10'||code==='CS11'){
+  if(code==='CS11')guardian.reset(run)
+  yaw=0;pitch=-.195;rig.rotation.y=Math.PI;rig.visible=shadow.visible=true;keys.clear()
+ }
+ if(code==='crystal1'){yaw=0;pitch=.085}
+ if(code==='wave'){yaw=0;pitch=-.19}
+ if(code==='answer'){yaw=Math.atan2(-pos.x-.49,pos.z+46);pitch=-.32}
+ if(code==='ring')reset(run)
+ if(code==='CS12'){yaw=Math.PI;pitch=.19;rig.visible=shadow.visible=true;rig.rotation.y=0}
+ if(code==='ridge'){speed=0;change('Idle',.15)}
+ if(run.id==='complete'){
+  metrics.log('credits');pause();menu.ending();return
+ }
+ if(reading())sceneStart()
+ else{
+  hud.hidden=false
+ if(code==='CS01'){rig.visible=shadow.visible=true;world.village.memory(time,false);message(en.findLyra,3)}
+  if(code==='CS09')message(en.events.CS09Note,4)
+  if(code==='CS11')message(en.held,3)
+ }
 }
 function objective(){
- const {id,step}=run
- const points=[...targets(run)]
- const p=nearest()
- const prompt=$('#interact')
- const atAltar=id==='forest'&&forest.free&&pos.distanceTo(altar)<=2.35
- const local=atMemory()?memory:p
- const ready=local?.key==='F'&&distance(local)<=2.35
- const visible=!task&&!flight&&!reading()&&!ending&&(atAltar||ready)
+ const p=current(run)
+ if(!p?.key)return
+ if(run.id==='escape'){
+  const help=p.code==='arch'?en.escapeRun:p.code==='rescue'&&pos.z<27.2?en.escapeJump:p.code==='ridge'&&!atRidge?en.escapeExit:en.events[p.code]
+  $('#goal').textContent=help;$('#region div').textContent=en.events.escape
+  const prompt=$('#interact')
+  prompt.hidden=pulling||dropTime||task||p.code==='arch'||!nearby(p)||p.code==='ridge'&&!atRidge
+  prompt.textContent='F · '+en.events[p.code];hint.hidden=true
+  marks(null,time,run.ally,pos,true);return
+ }
+ if(run.id==='guardian'){
+  const [goal,line]=guardian.guide(forest,pos)
+  $('#interact').hidden=true
+  if($('#goal').textContent!==goal)$('#goal').textContent=goal
+  $('#region div').textContent=en.events.guardian
+  hint.hidden=false;hint.textContent=line
+  marks(null,time,run.ally,pos,true)
+  return
+ }
+ const fighting=forest.active
  const count=fx.targets.filter(t=>!t.hp).length
- const state=[id,step,visible,atAltar,local?.label,count,forest.active,forest.shape,forest.free,atPaw(),pos.x<-16,!!flight].join()
- if(!run.remembered&&id==='village')points.push(memory)
- marks(points,time,id!=='village')
- if(state!==lastObjective){
-  lastObjective=state
-  hud.classList.toggle('forest',pos.x<-16)
-  $('#region div').textContent=chapters[id][0]
-  let goal=p?.label||'Air kembali ke desa'
-  if(id==='plains')goal='Bebaskan mata air · '+(step?1:0)+' / 2'
-  if(id==='forest'){
-   if(forest.free)goal='Pulihkan altar hutan'
-   else if(forest.active)goal='Pecahkan simpul di akar · '+count+' / 3'
-  }
-  if(id==='altar'&&!step)goal=flight?'Menyeberangi jembatan':atPaw()?
-   forest.shape?'Spasi · Lompat dari jejak cakar':'E · Ubah wujud di jejak cakar':
-   pos.z<-8?'Ikuti jejak cakar ke timur':'Ikuti jejak cakar ke utara'
-  $('#goal').textContent=goal
-  prompt.hidden=!visible
-  if(visible)prompt.innerHTML=atAltar?'<kbd>F</kbd> Tahan untuk memulihkan altar<progress max="1" value="0"></progress>':
-   forest.shape?'<kbd>E</kbd> Kembali menjadi manusia':'<kbd>F</kbd> '+local.label
+ const wolf=p.code==='leap'||['Wolf','Dash','Space'].includes(p.key)
+ let key=en.actions[p.key]||p.key
+ if(forest.shape!==wolf&&!fighting)key=en.actions.Wolf
+ let label=en.events[p.code]
+ let guide=p.code==='scent'?{x:-2,z:-19}:p
+ if(p.code==='captain'&&hall.phase!=='stuck'){
+  label=hall.phase==='wind'?en.events.evade:pos.z> -20.7?en.events.bait:en.events.waitBlade
  }
- let guide=p,key=forest.shape?'E → F':'F'
- if(id==='forest'){
-  if(forest.free){guide=altar;key='Tahan F'}
-  else if(forest.active){
-   guide=fx.targets.find(t=>t.hp&&available(t))?.group.position||fx.targets.find(t=>t.hp)?.group.position
-   key='Cari sudut terbuka · J'
-  }else if(pos.x>=-13.5&&Math.abs(pos.z-16)>3)guide={x:0,z:16}
-  if(!forest.active&&!forest.free)key='WASD'
+ if(memoryReturn){label=en.events.returnHall;key='F'}
+ if(p.code==='hilt')label=en.events.aimHilt
+ if(p.code==='glass')label=en.events.pendantGlass
+ if(p.code==='rope'){
+  if(!prison.ready)label=en.events.waitRope
+  else if(pos.x>=-2.38)guide=prison.knot
  }
- if(id==='altar'&&!step){
-  if(pos.z>-11)guide={x:-50,z:-13}
-  key=forest.shape?'Spasi':'E → Spasi'
+ if(fighting){
+  label=en.knots+' · '+count+' / 3'
+  guide=fx.targets.find(t=>t.hp&&available(t))?.group.position||fx.targets.find(t=>t.hp)?.group.position||p
  }
- if(id==='sanctuary'&&pos.x<-16)guide={x:-15,z:-13}
- else if(id==='sanctuary'&&pos.x<-12&&pos.z<-10)guide={x:-15,z:-9.5}
- else if(id==='sanctuary'&&Math.abs(pos.x)>2.6)guide={x:0,z:-9.5}
- hint.hidden=!guide||reading()||!!flight||!!ending||!!watchWolf
- if(!hint.hidden){
-  const offset=Math.atan2(guide.x-pos.x,pos.z-guide.z)-yaw
-  const arrow='↑↗→↘↓↙←↖'[(Math.round(offset*4/Math.PI)%8+8)%8]
-  const label=arrow+'  '+Math.round(distance(guide))+' m'+(metrics.hint?'  ·  '+(metrics.hint===2?key:'Ikuti arah tanda'):'')
-  if(hint.textContent!==label)hint.textContent=label
-  hint.classList.toggle('lit',metrics.hint>0)
+ if(p.code==='wolf'&&!fighting&&pos.x>-14&&Math.abs(pos.z-16)>3)guide={x:0,z:16}
+ if(p.code==='leap'&&pos.z>-11)guide={x:-50,z:-13}
+ if(p.code==='leap'&&atPaw())label=forest.shape?en.jump:en.spirit
+ if(p.code==='answer')label=en.held+'  '+(hold>.3?'◆':'◇')+' '+(hold>.9?'◆':'◇')
+ const prompt=$('#interact')
+ prompt.hidden=p.code==='scent'&&forest.shape||p.code==='captain'&&hall.phase!=='stuck'||p.code==='rope'&&(!prison.ready||pos.x< -2.38)||!!task||!!flight||fighting||!nearby(p)||forest.shift>0
+ if(memoryReturn)prompt.hidden=false
+ if(!prompt.hidden){
+  const desc=p.code==='leap'&&atPaw()?label:forest.shape!==wolf?(wolf?en.spirit:en.human):key+' · '+label
+  if(prompt.textContent!==desc)prompt.textContent=desc
  }
+ if($('#goal').textContent!==label)$('#goal').textContent=label
+ const region=en.events[run.id]
+ if($('#region div').textContent!==region)$('#region div').textContent=region
+ hud.classList.toggle('forest',pos.x<-16)
+ marks(p,time,run.ally,pos,run.id==='mirror')
+ hint.hidden=!!flight||!!watchWolf||memoryReturn||p.code==='captain'||p.code==='hilt'
+ const offset=Math.atan2(guide.x-pos.x,pos.z-guide.z)-yaw
+ const arrow='↑↗→↘↓↙←↖'[(Math.round(offset*4/Math.PI)%8+8)%8]
+ const line=arrow+'  '+Math.round(distance(guide))+en.units.meters+(metrics.hint?'  ·  '+(metrics.hint===2?key:en.hint):'')
+ if(hint.textContent!==line)hint.textContent=line
+ hint.classList.toggle('lit',metrics.hint>0)
 }
 function interact(){
- if(task||flight||down!==null||forest.shift||reading()||ending)return
- if(atMemory()){
-  run.remembered=true;metrics.log('optional','sumur');saveProgress()
-  message('“Saat kincir berputar, air akan menemukan jalan pulang.”',4);return
+ const p=current(run)
+ if(!p||task||flight||down!==null||forest.shift||ritual)return
+ if(memoryReturn){memoryReturn=false;message(en.events.bait);return}
+ if(run.id==='village'&&pos.z<26&&p.code!=='gate'){message(run.flags.includes('key')?en.alley:en.locked);return}
+ if(glyphs.includes(p.code)&&!nearby(p)){message(en.alignHint,2);return}
+ if(hall.inspecting&&run.id==='mirror')return
+ if(p.code==='glass'||p.code==='tower'){
+  if(distance(p)>1.52){message(en.events.falseGlass);return}
  }
- const p=nearest()
- if(!p||p.key!=='F'||distance(p)>2.35)return
- if(forest.shape){message('Tekan E untuk kembali menjadi manusia');return}
- if(run.id==='ruins'&&!run.step){
-  gateAge=0;keys.clear();speed=0;rig.rotation.y=Math.PI;metrics.log('scene','relief')
+ if(p.key!=='F'||!nearby(p))return
+ if(run.id==='escape'){
+  if(pulling||dropTime||p.code==='arch'||p.code==='ridge'&&!atRidge)return
+  if(p.code==='rescue'){
+   pulling=.001;noticeTime=0;$('#notice').style.opacity=0;keys.clear();speed=0;moving.set(0,0,0);shadow.visible=false
+   pos.set(1.7,world.ground(0,33),33);change('Idle',.1)
+   hud.classList.add('inspection');audio.chime();return
+  }
  }
- reach(p)
- if(run.id==='rebirth'){
-  reset(run)
-  ending=3;metrics.log('scene','pulang')
-  message('Kembali ke sumur · Spasi untuk lewati',3)
- }else if(run.id==='complete'){
-  metrics.log('credits');pause();menu.ending()
- }
+ if(p.code==='gate'&&(!run.flags.includes('key')||world.village.roll<1)){message(en.cartDown);return}
+ if(forest.shape){message(en.human);return}
+ if(p.code!=='gate')audio.chime()
+ reach(p.code)
 }
 function journey(dt){
- if(gateAge>=0){
-  const before=gateAge
-  gateAge+=dt
-  if(before<2&&gateAge>=2){
-   audio.growl()
-   message('Tiga batu menunggu · Spasi untuk lewati',3.5)
-  }
-  if(before<3.6&&gateAge>=3.6){
-   metrics.log('scene-end','relief');yaw=-Math.PI+.08;pitch=.16;rig.rotation.y=0
-   keys.clear()
-  }
+ woodsStory.update(time,dt,run,pos)
+ ruins.update(run,pos,time,dt)
+ world.flowers.visible=false
+ if(run.flags.includes('rope'))opening=Math.min(1,opening+dt*.8)
+ world.gate.update(run.id==='village'?-1:5,time,forest.restored,opening)
+ world.bridge.update(forest.restored,crossed,falls>=2,run.id==='prison'||run.id==='mirror'||run.id==='guardian',run.id==='guardian')
+ prison.update(run,pos,time,dt,()=>{
+  if(pos.x>=-2.38&&menu.prefs.motion){yaw=Math.atan2(prison.knot.x-pos.x-.49,pos.z-prison.knot.z);pitch=-.053}
+  film.cutVoice();message(en.events.cutRope,3)
+ },()=>{
+  metrics.failed();reset(checkpoint('prison',5));playNow();message(en.events.retryBind,3)
+ })
+ const p=current(run)
+ if(!escapeDeck())world.village.update(dt,time,pos,run,p?.code,task?.n==='DodgeRoll',message,audio)
+ hall.update(run,p?.code,pos,time,dt,forest,task,audio,message)
+ if(run.id==='guardian'){
+  if(window.zafuPacks.guardian?.actor)guardian.tick(dt,time,run,p?.code,pos,forest,task,keys.has('KeyE'))
+  if(run.id!=='guardian')return
+  objective();return
  }
- hud.classList.toggle("reading",reading())
- world.flowers.visible=gateAge<0
- if(index(run.id)>=index('sanctuary'))opening=Math.min(1,opening+dt*.8)
- world.gate.update(gateAge,time,forest.restored,opening)
- world.bridge.update(forest.restored,crossed,falls>=2)
+ if(p?.key==='Wolf'&&(p.code!=='gap'||pos.x>=-21.45)&&forest.shape&&!forest.shift&&!flight){
+  if(p.code==='scent'?Math.hypot(pos.x+2,pos.z+19)<1.3:nearby(p))reach(p.code)
+ }
+ if(p?.key==='Hold'&&keys.has('KeyE')&&!forest.shape&&!task&&nearby(p)){
+  const before=hold
+  hold+=dt
+  if((before<.3&&hold>=.3)||(before<.9&&hold>=.9))audio.whistle()
+  if(hold>=1.2){hold=0;reach(p.code)}
+ }else hold=0
  objective()
 }
 function ability(code){
- if(!forest.restored||task||flight||down!==null||forest.shift||forest.progress)return
+ if(run.id==='escape'||guardian?.phase==='release'||ritual||memoryReturn||breaking||!forest.restored||task||flight||down!==null||forest.shift||forest.progress)return
+ const point=current(run)
+ if(run.id==='guardian'){
+  if(point?.code==='answer'||point?.code==='ring')return
+  if(code==='KeyQ'){
+   if(!guardian.bind(run,pos,forest,point.code))message(forest.cooldown?'Roots are recovering':'Wait for the wrist to land and move closer',1.5)
+   return
+  }
+ }
+ if(code==='KeyE'&&point?.key==='Hold'&&!forest.shape)return
+ if(code==='KeyQ'&&!forest.shape&&point?.key==='Q'&&nearby(point)){
+  if(point.code==='captain'){
+   if(!hall.bind()){message(en.events.waitBlade);return}
+   yaw=Math.atan2(hall.hilt.x-pos.x-.49,pos.z-hall.hilt.z);pitch=.036
+  }
+  fx.shock(pos.clone().setY(pos.y+.12),0x97ffad,2,true);audio.chime()
+  reach(point.code);return
+ }
  if(code==='KeyE'){
   noticeTime=0
   if(!forest.shape&&world.obstacles.some(o=>Math.hypot(o.x-pos.x,o.z-pos.z)<o.r+.12)){
-   message('Cari ruang untuk berubah');return
+   message(en.noSpace);return
   }
   forest.shift=.3;fx.scatter(pos.clone().setY(pos.y+.7),0xb0ffc4,60,3)
   audio.play('roll',.45)
- }else if(forest.shape)message('Tekan E untuk kembali ke wujud manusia')
+ }else if(forest.shape)message(en.human)
  else if(!forest.cooldown&&forest.hp<100){
   forest.hp=Math.min(100,forest.hp+25);forest.cooldown=12
   fx.shock(pos.clone().setY(pos.y+.12),0x97ffad,2,true);audio.chime()
@@ -506,79 +710,77 @@ function encounter(dt){
  const hand=hands[0].getWorldPosition(new V())
  forest.step(dt,time,pos,immune,hand)
  if(!forest.hp){
+  if(run.id==='guardian')menu.save(checkpoint('guardian',1))
   metrics.failed();pause();menu.lost();return
  }
- if(forest.free&&!forest.restored&&keys.has('KeyF')&&!task&&down===null&&pos.distanceTo(altar)<=2.35){
-  forest.progress+=dt
-  if(forest.progress>=1&&forest.restore()){
-   const saved=reach(targets(run)[0])
-   message(saved?'Hutan pulih · Titik aman tersimpan':'Hutan pulih · Tersimpan di sesi ini',3)
-  }
- }else forest.progress=0
- const bar=$('#interact progress')
- if(bar)bar.value=forest.progress
  if(forest.shift){
   const before=forest.shift
   forest.shift=Math.max(0,before-dt)
   if(before>.15&&forest.shift<=.15)forest.shape=!forest.shape
  }
- rig.visible=!forest.shape
+ rig.visible=!forest.shape&&!ruins.inspecting&&!(run.id==='mirror'&&hall.inspecting)
  const spirit=forest.spirit
  spirit.root.visible=forest.shape
  if(forest.shape){
   spirit.root.position.copy(pos);spirit.root.rotation.y=rig.rotation.y
   spirit.pose(time,Math.min(1,speed/5),0,flight?.jump?Math.sin(Math.PI*flight.elapsed/.94):jumpCamera*4,0,0)
  }
- $('#spells').hidden=forest.shape
- $('#powers').hidden=!forest.restored
- const powers=forest.shape?'E  ·  Manusia     Shift  ·  Melesat':'E  ·  Spirit Wolf     Q  ·  '+(forest.cooldown?Math.ceil(forest.cooldown)+' dtk':'Akar +25 HP')
+ $('#spells').hidden=forest.shape||run.id==='escape'
+ $('#powers').hidden=!forest.restored||run.id==='escape'
+ const powers=forest.shape?en.wolfPowers:en.powers+(forest.cooldown?' '+Math.ceil(forest.cooldown)+en.units.sec:'')
  if($('#powers').textContent!==powers)$('#powers').textContent=powers
  $('#health').style.transform='scaleX('+forest.hp/100+')'
- if($('#hpText').textContent!==forest.hp+' HP')$('#hpText').textContent=forest.hp+' HP'
+ if($('#hpText').textContent!==forest.hp+en.hp)$('#hpText').textContent=forest.hp+en.hp
  objective()
 }
 function reset(saved){
  run=saved?{...saved}:checkpoint()
- const {id,step}=run
- arena=id==='arena'
- crossed=index(id)>=index('sanctuary')||id==='altar'&&step===1
- opening=index(id)>=index('sanctuary')?1:0
- falls=0;flight=watchWolf=null;ending=0;shadow.visible=true;lastObjective=''
- audio.stop();jumpCamera=0;keys.clear();fx.reset();forest.reset(index(id)>=index('altar'))
- const [x,z,angle]=id==='altar'&&step?[-24,-13,Math.PI/2]:
-  id==='ruins'&&step?[0,-10.5,-Math.PI+.08]:chapters[id][1]
+ if(run.flags.includes('CS05'))loadPack('prison').catch(()=>{})
+ hud.classList.toggle('guardian',run.id==='guardian')
+ dawnFade.style.opacity=0;pulling=dropTime=0;atRidge=run.id==='escape'&&run.flags.includes('ridge')
+ if(run.id==='escape')loadPack('escape').catch(()=>{})
+ guardian.reset(run)
+ if(run.id==='guardian')loadPack('guardian').catch(()=>{})
+ if(run.id==='mirror')loadPack('mirror').catch(()=>{})
+ if(run.id==='ruins')loadPack('ruins').catch(()=>{})
+ const has=k=>run.flags.includes(k)
+ world.village.reset(run.flags)
+ crossed=has('leap');opening=has('rope')?1:0
+ hud.classList.remove('inspection');memoryReturn=false;ritual=breaking=0;falls=0;flight=watchWolf=null;hold=0;shadow.visible=true
+ rig.visible=true;film.cancel();audio.stop();jumpCamera=0;keys.clear();fx.reset();forest.reset(has('wolf'),has('CS05'))
+ const [x,z,angle]=run.id==='guardian'?[0,run.step<2?-28:-34,0]:run.id==='mirror'&&run.step===1?[0,-15.7,0]:run.id==='mirror'&&run.step===6?[-.96,-22.53,0]:run.anchor
  pos.set(x,world.ground(x,z),z)
- yaw=angle;pitch=id==='altar'?.32:.16;zoom=4.2
+ yaw=angle;pitch=run.id==='escape'?.19:run.id==='guardian'?-.195:run.id==='ruins'?.32:run.id==='mirror'&&run.step===6?.025:.16;zoom=4.2
  stamina=mana=100;speed=0;task=lock=target=down=null;rest=0
- gateAge=index(id)>index('ruins')||id==='ruins'&&step?5:-1
  moving.set(0,0,0);lastFlower.copy(pos);time=0
- rig.position.copy(pos);rig.rotation.y=saved?0:Math.PI
+ rig.position.copy(pos);rig.rotation.y=saved&&run.id!=='guardian'?0:Math.PI
  shadow.position.set(pos.x,pos.y+.05,pos.z)
  mixer.stopAllAction();active='';change('Idle',0);mixer.update(0)
  $('#cast').hidden=true
- fx.flower(pos.clone().add(new V(.34,.04,.32)))
+ if(pos.z<22&&run.id!=='escape'&&run.id!=='forest'&&run.id!=='prison'&&run.id!=='mirror'&&run.id!=='guardian')fx.flower(pos.clone().add(new V(.34,.04,.32)))
  journey(0)
- message('◆  '+chapters[id][0],2)
+ if(run.id==='escape'){$('#notice').style.opacity=0;noticeTime=0}
+ else message('◆  '+en.events[run.id],2)
 }
 function playNow(){
  metrics.resume();menu.hide()
- mode='play';cover.hidden=true;hud.hidden=false
+ mode='play';cover.hidden=true;hud.hidden=reading();film.resume()
  canvas.focus()
  try{audio.unlock(menu.prefs.ambience/100,menu.prefs.volume/100)}
- catch{sound=false;message('Audio tidak tersedia')}
- try{canvas.requestPointerLock?.()?.catch(()=>message('Seret tombol tengah untuk memutar kamera',3))}catch{message('Seret tombol tengah untuk memutar kamera',3)}
+ catch{sound=false;message(en.audio)}
+ try{canvas.requestPointerLock?.()?.catch(()=>message(en.drag,3))}catch{message(en.drag,3)}
  clock.getDelta()
 }
 function pause(){
  if(mode!=='play')return
- metrics.pause();forest.progress=0;audio.pause();mode='pause';keys.clear();down=null;drag=false
+ film.pause();hold=0;metrics.pause();forest.progress=0;audio.pause();mode='pause';keys.clear();down=null;drag=false
  if(task?.n==='SolarLance'&&!task.shot)finish()
  document.exitPointerLock?.();hud.hidden=true;cover.hidden=false
  menu.pause()
 }
 function press(){
- if(ending||flight||reading()||mode!=='play'||down!==null||forest.shift||forest.progress)return
- if(forest.shape){message('Tekan E untuk kembali ke wujud manusia');return}
+ if(run.id==='escape'||guardian?.phase==='release'||ritual||memoryReturn||breaking||flight||reading()||mode!=='play'||down!==null||forest.shift||forest.progress)return
+ if(forest.shape){message(en.human);return}
  if(task?.n==='SpiritBloom'){task.queue=Math.min(4,task.queue+1);return}
  if(task)return
  down=time
@@ -586,7 +788,7 @@ function press(){
 function release(){
  if(mode!=='play')return
  if(task?.n==='SolarLance'){
-  if(task.k<1.2&&!task.shot){finish();message('Tahan sampai muatan penuh',1.25)}
+  if(task.k<1.2&&!task.shot){finish();message(en.hold,1.25)}
   else task.released=true
  }else if(down!==null&&!task)begin('SpiritBloom')
  down=null
@@ -595,7 +797,7 @@ function rotate(x,y){
  if(mode!=='play'||reading())return
  if(Math.abs(x)+Math.abs(y)>1){lock=null;watchWolf=false}
  const scale=menu.prefs.sensitivity/50
- yaw+=x*.0033*scale;pitch=clamp(pitch+y*.003*scale,-.24,1.04)
+ yaw+=x*.0033*scale;pitch=clamp(pitch+y*.003*scale,run.id==='guardian'?-1.18:-.24,1.04)
 }
 function inputs(){
  window.addEventListener('resize',resize)
@@ -604,18 +806,19 @@ function inputs(){
   if(e.ctrlKey||e.metaKey)return
   if(e.code==='Tab'&&document.activeElement===canvas&&lock){e.preventDefault();if(!e.repeat)cycle();return}
   if(['Space','AltLeft','AltRight','ShiftLeft','ShiftRight'].includes(e.code))e.preventDefault()
-  if(!e.repeat&&e.code==='Space'&&(ending||reading()||watchWolf)){
-   metrics.log('skip',ending?'pulang':reading()?'relief':'wolf')
-   if(reading())gateAge=3.599
-   ending=0;watchWolf=null;noticeTime=0;return
+  if(e.repeat)return
+  if(reading()){
+   if(e.code==='Escape')pause()
+   if(e.code==='Space'&&film.active)keys.add(e.code)
+   if(e.code==='KeyR')film.retry()
+   return
   }
-  if(ending&&e.code!=='Escape')return
-  if(e.repeat||reading()&&!['Escape','KeyH'].includes(e.code))return
   keys.add(e.code)
   switch(e.code){
    case 'KeyH':pause();menu.show('guide');break
    case 'Escape':pause();break
    case 'KeyG':$('#fps').hidden=!$('#fps').hidden;break
+   case 'KeyR':if(run.id==='ruins'&&Math.hypot(pos.x+44,pos.z-14)<3)message(en.record,6);break
    case 'Space':begin('JumpLand');break
    case 'ShiftLeft':case 'ShiftRight':begin('DodgeRoll');break
    case 'KeyF':interact();break
@@ -628,7 +831,7 @@ function inputs(){
  window.addEventListener('mouseup',e=>{if(e.button===0)release();if(e.button===1)drag=false})
  canvas.addEventListener('contextmenu',e=>e.preventDefault())
  document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas||drag)rotate(e.movementX,e.movementY)})
- document.addEventListener('pointerlockerror',()=>message('Gunakan tombol panah untuk kamera',4))
+ document.addEventListener('pointerlockerror',()=>message(en.arrows,4))
  document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&mode==='play')pause()})
  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom+e.deltaY*.0025,2.3,6.8)},{passive:false})
  window.addEventListener('blur',pause)
@@ -639,15 +842,90 @@ function tick(dt){
  if(mode==='start'){
   mixer.update(dt);camera(dt)
  }else{
+  if(ritual){
+   ritual+=dt;actionStep(dt);fx.update(dt,time,forest)
+   prison.ignite(ritual)
+   hall.ending(ritual,cam,menu.prefs.motion)
+   if(ritual>=7.5){hud.classList.remove('inspection');ritual=0;keys.clear();noticeTime=0;reach('hilt')}
+   return
+  }
+  if(breaking){
+   breaking+=dt
+   mixer.update(dt);actionStep(dt);fx.update(dt,time,forest)
+   prison.collapse(breaking,cam,menu.prefs.motion)
+   if(breaking>=1.42){breaking=0;keys.clear();reach('rope')}
+   return
+  }
+  if(reading()&&!task){
+   sceneStart()
+   film.tick(dt,keys.has('Space'))
+   audio.music(dt,menu.prefs.music)
+   mixer.update(dt);camera(dt)
+   if(['CS03','CS04'].includes(sceneOf(run))){
+    woodsStory.film(sceneOf(run),film.time,cam,rig,hands[0],menu.prefs.motion)
+    shadow.visible=rig.visible
+    shadow.position.set(rig.position.x,rig.position.y+.05,rig.position.z)
+    forest.shadow.position.copy(forest.wp);forest.shadow.position.y+=.035
+   }
+   if(run.id==='escape'&&reading()){
+    prison.update(run,pos,time,dt,()=>{},()=>{})
+    if(sceneOf(run)==='CS12')escapeSet.opening(film.time,cam,rig,shadow,menu.prefs.motion)
+    else {
+     shadow.visible=false
+     world.village.memory(time,false)
+     escapeSet.ending(film.time,cam,rig,forest,menu.prefs.motion)
+    }
+   }
+   if(run.id==='guardian'&&reading()){
+    prison.update(run,pos,time,dt,()=>{},()=>{})
+    world.bridge.update(true,true,false,true,true)
+    guardian.film(sceneOf(run),film.time,cam,rig,menu.prefs.motion);shadow.visible=false
+   }
+   if(sceneOf(run)==='CS08'){
+    prison.update(run,pos,time,dt,()=>{},()=>{})
+    hall.update(run,'CS08',pos,time,dt,forest,task,audio,message)
+    hall.film(film.time,cam,rig,menu.prefs.motion);shadow.visible=false
+   }
+   if(['CS06','CS07'].includes(sceneOf(run))){
+    prison.film(sceneOf(run),film.time,cam,rig,menu.prefs.motion)
+    shadow.visible=false
+   }
+   if(sceneOf(run)==='CS05')ruins.transform(film.time,cam,rig,shadow,menu.prefs.motion)
+   if(sceneOf(run)==='CS02'){
+    rig.visible=false
+    world.village.inspect(cam,film.time,menu.prefs.motion)
+   }
+   const intact=sceneOf(run)==='CS01'&&film.time<3
+   if(sceneOf(run)==='CS01'){
+    world.village.memory(time,intact)
+    rig.visible=shadow.visible=!intact
+   }
+   if(intact){
+    const u=menu.prefs.motion?film.time:1
+    cam.position.set(-1.84+.32*u,10.2-.22*u,44.1-.85*u)
+    cam.lookAt(2.4,14.95,27)
+   }else if(sceneOf(run)==='CS01'&&menu.prefs.motion){
+    const u=1-T.MathUtils.smoothstep(film.time,11,20)
+    cam.position.x+=u*3;cam.position.y+=u*3
+    cam.lookAt(pos.x,pos.y+1.2,pos.z-1.2)
+   }
+   world.update(time,cam,pos,intact,run.id==='prison'||run.id==='mirror'||run.id==='guardian',run.id==='mirror'||run.id==='guardian')
+   return
+  }
   journey(dt)
-  if(ending){ending=Math.max(0,ending-dt);camera(dt);cam.position.y+=ending*.85;cam.lookAt(pos.x,pos.y+1,pos.z);return}
   rotate((+keys.has('ArrowRight')-keys.has('ArrowLeft'))*dt*530,(+keys.has('ArrowDown')-keys.has('ArrowUp'))*dt*310)
-  if(!reading())move(dt);camera(dt);aimAt()
+  if(run.id==='escape')escapeMove(dt)
+  else if(!reading()&&!memoryReturn&&guardian.phase!=='release')move(dt)
+  if(run.id!=='escape'){
+   camera(dt);ruins.inspectCamera(cam,menu.prefs.motion);if(run.id==='mirror')hall.camera(cam)
+   aimAt()
+  }
+  hud.classList.toggle('inspection',!!pulling||ruins.inspecting||run.id==='mirror'&&hall.inspecting)
   if(down!==null&&!task&&time-down>=.25){
-   if(mana<20){down=null;message('Mana belum cukup')}
+   if(mana<20){down=null;message(en.mana)}
    else {begin('SolarLance');task.k=.25;actions.SolarLance.time=.25;cue('gather')}
   }
-  actionStep(dt)
+  if(!pulling)actionStep(dt)
   audio.music(dt,menu.prefs.music)
   audio.meadow(dt,pos,yaw,world.trees,!forest.restored||!!task)
   $('#stamina').style.transform='scaleX('+stamina/100+')';$('#mana').style.transform='scaleX('+mana/100+')'
@@ -659,37 +937,63 @@ function tick(dt){
  const before=wasBound&&fx.targets.reduce((sum,t)=>sum+t.hp,0)
  fx.update(dt,time,forest)
  if(wasBound&&fx.targets.reduce((sum,t)=>sum+t.hp,0)<before)metrics.progress()
- if(wasBound&&forest.free){metrics.log('scene','wolf');watchWolf=meetingView();lock=target=null}
+ if(wasBound&&forest.free){reach('wolf');watchWolf=meetingView();lock=target=null}
  if(mode==='play')encounter(dt)
- world.update(time,cam,pos)
+ world.update(time,cam,pos,false,run.id==='prison'||run.id==='mirror'||run.id==='guardian',run.id==='mirror'||run.id==='guardian')
+}
+let staticTown=false
+function drawScene(){
+ if(escapeDeck()){escapeSet.render(renderer,cam,rig,shadow);return}
+ const inTown=pos.z>22&&Math.abs(pos.x)<16
+ forest.wolf.root.visible=!inTown||run.id==='escape'&&reading()
+ const fixed=inTown||(!forest.restored&&pos.z>=-8&&pos.z<=22)
+ if(fixed!==staticTown){
+  rig.traverse(o=>{if(o.isMesh)o.castShadow=!fixed})
+  staticTown=fixed
+ }
+ if((pos.z>=-8||run.id==='ruins')&&world.village&&(!reduced||limitAutoPixels))present()
+ else renderer.render(scene,cam)
 }
 function frame(){
  const raw=clock.getDelta()
  if(mode!=='play')return
- metrics.tick(raw,!!(reading()||ending||watchWolf))
+ metrics.tick(raw,!!(reading()||watchWolf))
  const dt=Math.min(raw,.23),steps=Math.max(1,Math.ceil(dt/.025))
- for(let s=0;s<steps&&mode==='play';s++)tick(dt/steps)
- renderer.render(scene,cam)
+ // Cinematics follow wall time so recorded speech stays synchronized on slow GPUs.
+ if(film.active)tick(raw)
+ else for(let s=0;s<steps&&mode==='play';s++)tick(dt/steps)
+ // Skip the 3D pass while the opening artwork covers the viewport.
+ if(film.active&&(sceneOf(run)==='CS01'&&film.time>=3&&film.time<12||sceneOf(run)==='CS14'||sceneOf(run)==='CS13'&&film.time>=11&&film.time<24))return
+ drawScene()
+ trackSpeed(raw)
+}
+function trackSpeed(raw){
  elapsed+=raw;frames++
+ if(raw>.042)lateFrames++
  if(elapsed>=1){
   const fps=Math.round(frames/elapsed)
   if(!quality&&!reduced&&time>2){
-   slow=fps<(low?25:39)?slow+1:0
+   // Two sustained windows. A smooth average may still hide frequent long frames.
+   slow=(fps<(low?30:39)||lateFrames>frames*.05)?slow+1:0
    if(slow>=2){reduced=low;low=true;slow=0;resize()}
   }
-  $('#fps').textContent=fps+' FPS · '+(low?'Rendah':'Tinggi')+' · '+active+' · '+renderer.info.render.calls+' draw · '+renderer.info.render.triangles+' tris'
-  elapsed=frames=0
+  $('#fps').textContent=fps+en.units.fps+' · '+en.levels[low?1:2]+' · '+active+' · '+renderer.info.render.calls+en.units.draw+' · '+renderer.info.render.triangles+en.units.tris
+  elapsed=frames=lateFrames=0
  }
 }
 async function boot(progress){
  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})
+ const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info')
+ limitAutoPixels=!!info&&/Intel.*UHD/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
+ present=lens(renderer,scene,cam)
  renderer.shadowMap.enabled=true
  renderer.shadowMap.type=T.PCFSoftShadowMap
  progress(1)
- world=await makeWorld(scene);marks=landmarks(scene,world.ground);fx=magic(scene,world);forest=await makeForest(scene,world,fx,audio,message);resize()
- const blob=Uint8Array.from(atob($('#model').textContent.trim()),c=>c.charCodeAt(0))
+ const blob=inflateSync(bytesOf(window.zafuPlayer))
+ const [environment,gltf]=await Promise.all([makeWorld(scene),new GLTFLoader().parseAsync(blob.buffer,'')])
+ world=environment;marks=landmarks(scene,world.ground);fx=magic(scene,world);forest=await makeForest(scene,world,fx,audio,message);woodsStory=forestStory(scene,world,forest,audio);hall=mirrorHall(scene,world);guardian=makeGuardian(scene,world,fx,audio,n=>film.guardianVoice(n),reach,message,out=>prison.wristPosition(out));prison=makePrison(scene,world);escapeSet=makeEscape(world,prison);ruins=sanctuary(scene,world,forest);resize()
+ pos.y=world.ground(pos.x,pos.z)
  progress(2)
- const gltf=await new GLTFLoader().parseAsync(blob.buffer,'')
  rig=gltf.scene;scene.add(rig);rig.position.copy(pos)
  rig.rotation.y=Math.PI
  rig.traverse(o=>{
@@ -701,7 +1005,7 @@ async function boot(progress){
   }
  })
  hands=['HandL','HandR'].map(n=>rig.getObjectByName(n))
- if(!hands.every(Boolean))throw Error('Kontrol tangan tidak ditemukan.')
+ if(!hands.every(Boolean))throw Error(en.invalidRig)
  mixer=new T.AnimationMixer(rig)
  for(const [i,clip] of gltf.animations.entries()){
   const a=actions[clip.name]=mixer.clipAction(clip),meta=gltf.parser.json.animations[i].extras
@@ -709,7 +1013,7 @@ async function boot(progress){
   if(!meta.loop){a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true}
  }
  change('Idle',0);shadow=world.shadow(pos.x,pos.z,1.58,.68)
- progress(3);tick(0);renderer.render(scene,cam)
+ progress(3);tick(0)
  inputs()
  renderer.setAnimationLoop(frame)
  progress(4)
@@ -718,17 +1022,24 @@ async function boot(progress){
 import {createMenu} from './menu.js'
 const menu=createMenu({
  boot,
- start(saved,intro){
+ start(saved){
   metrics.enter(saved?.id||'village',mode!=='pause'||!saved)
-  if(intro)metrics.log('intro',intro)
-  reset(saved);saveProgress();playNow();if(!saved)audio.seed()
+  reset(saved);saveProgress();playNow();sceneStart()
  },
  resume:playNow,
  graphics(value){
   quality=value
   low=value===1
   reduced=false
-  slow=0
+  elapsed=frames=lateFrames=slow=0
   resize()
  }
 })
+
+film=cinema(menu.prefs,audio,(id,skipped)=>{
+ if(sceneOf(run)!==id)return
+ metrics.log(skipped?'skip':'scene-end',id)
+ keys.clear();down=null;noticeTime=0;speed=0;hold=0
+ reach(id)
+})
+loadPack('village').catch(()=>{})

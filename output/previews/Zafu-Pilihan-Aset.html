@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zafu · Pilihan aset</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1300px;background:#152627;color:#f5ecd8;font:16px/1.45 system-ui}h1,h2{font:normal clamp(30px,4vw,58px) Georgia;margin:12px 0}h2{font-size:26px}small,a,b{color:#efc286}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}article,header{background:#203535;padding:20px;border:1px solid #415251;border-radius:12px}article{display:flex;flex-direction:column}p{color:#c5d1ca}article p{flex:1}button,input{font:inherit;border:none;border-radius:6px;padding:9px;background:#385050;color:inherit;cursor:pointer}input{flex:1;min-width:0}header{position:sticky;top:0;display:flex;gap:8px;margin:22px 0;z-index:2}#copy,button[aria-pressed=true]{background:#efc286;color:#152627}article:has([aria-pressed=true]){border-color:#efc286}iframe{width:100%;height:clamp(260px,50vh,580px);border:0}dialog{width:min(920px,95vw);background:#152627;color:inherit;border:1px solid #efc286}dialog::backdrop{background:#000b}a{display:inline-block;margin:12px 0}article div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+<small>Z A F U　 /　 MORNING ON THE RIDGE</small><h1>Pilihan aset untuk bukit dan desa</h1>
+<p>K untuk kereta, P untuk pohon, B untuk batu, D untuk desa, L untuk lonceng. Pilih sebanyak yang kamu suka. Pratinjau perlu internet. Kalau model gagal dimuat, buka halaman kreatornya.</p>
+<header><input readonly placeholder="Belum ada pilihan" aria-label="Kode pilihan"><button id="copy">Salin pilihan</button></header>
+<section></section><p>Jumlah segitiga mengikuti halaman kreator. CC BY memerlukan kredit. Cek lisensi dan isi paket sebelum dipakai. Pilihan tersimpan di browser jika penyimpanan lokal tersedia.</p>
+<dialog><button id="close">Tutup ×</button>　<a target="_blank" rel="noopener">Halaman kreator ↗</a><div></div></dialog>
+<script>
+const data=[["K1","Wooden Cart","Pitchforkone","Prioritas untuk close-up roda. Tekstur kayu dibuat di Substance Painter.","https://sketchfab.com/3d-models/wooden-cart-e76d1adeea934f96bd4978e7ce57cc50","CC BY · 5.9k segitiga"],["K2","Stylized Wooden Cart","BartekHere","Lebih ringan untuk dipakai ulang di jalan desa. Ada beberapa tingkat detail.","https://sketchfab.com/3d-models/stylized-wooden-cart-0c91667c8aaa417b8fcb80621ef128cf","CC BY · 1.1k segitiga"],["P1","Stylized Hand Painted Tree","Satendra Saraswat","Coba satu di belakang Zafu untuk memecah pola pohon kerucut.","https://sketchfab.com/3d-models/stylized-hand-painted-tree-f4e3fe276aca48d09d312b6dae100bce","CC BY · 17.3k segitiga"],["P2","Stylized Pine Tree","Batuhan13","Pinus ringan untuk barisan jauh.","https://sketchfab.com/3d-models/stylized-pine-tree-tree-deadcadc915545a7b4701dbe6eb419e8","CC BY · 939 segitiga"],["P3","Stylized Nature MegaKit","Quaternius","Pilihan utama untuk variasi pohon, bunga, rumput dan batu. Cek isi versi gratis.","https://quaternius.com/packs/stylizednaturemegakit.html","CC0 · glTF / FBX / OBJ / Blend"],["B1","Stylized Mossy Rock","Cailbur3D","Batu berlumut di pinggir jalan dekat kamera.","https://sketchfab.com/3d-models/stylized-mossy-rock-ae8dafd77829436687e4a68f54d372c7","CC BY · 920 segitiga"],["B2","Stylized Rocks Asset Pack","Gebus","Lima bentuk untuk lereng dan tepi desa.","https://sketchfab.com/3d-models/stylized-rocks-asset-pack-480403c4689a425db3748baa88ad52c4","CC BY · 4.7k segitiga"],["D1","Stylized House","T4iri","Rumah untuk latar yang masih cukup dekat dengan kamera.","https://sketchfab.com/3d-models/stylized-house-49c45f28e8224cb0bb45f9e539c40f94","CC BY · 9.9k segitiga"],["D2","Stylized Medieval House","Pixman","Detail tinggi. Optimalkan dulu sebelum memperbanyak rumah.","https://sketchfab.com/3d-models/stylized-medieval-house-54fc5fdb22f8484c940335f99b3c5020","CC BY · 157.1k segitiga"],["D3","Medieval Village MegaKit","Quaternius","Bagian modular untuk variasi rumah dan menara patah. Cek isi versi gratis.","https://quaternius.com/packs/medievalvillagemegakit.html","CC0 · glTF / FBX / OBJ / Blend"],["L1","Bell","Arthur J","Lonceng emas dengan penyangga batu. Cek apakah bisa dipisahkan.","https://sketchfab.com/3d-models/bell-c128668eb18b439ba499ee96ea0a257d","CC BY · 1k segitiga"],["L2","Bell","Mr. Eye","Lonceng sekolah bergaya lama untuk rangka menara buatan sendiri.","https://sketchfab.com/3d-models/bell-087122bc1c7f4b8998b58b650605a67c","CC BY · 3.5k segitiga"]]
+const $=s=>document.querySelector(s),modal=$('dialog'),field=$('input')
+let picks=new Set()
+try{picks=new Set(JSON.parse(localStorage.zafuRidgeChoices))}catch{}
+function sync(){
+ field.value=[...picks].join(', ')
+ $('#copy').textContent='Salin pilihan'
+ try{localStorage.zafuRidgeChoices=JSON.stringify([...picks])}catch{}
+}
+for(const [id,name,author,desc,url,info] of data){
+ const card=document.createElement('article')
+ card.innerHTML='<b>'+id+'　·　'+author+'</b><h2>'+name+'</h2><small>'+info+'</small><p>'+desc+'</p><div><button>Pilih</button>'+(url.includes('sketchfab')?'<button class="view">Lihat 3D</button>':'')+'<a target="_blank" rel="noopener" href="'+url+'">Lihat sumber ↗</a></div>'
+ const btn=card.querySelector('button')
+ function mark(){btn.setAttribute('aria-pressed',picks.has(id));btn.textContent=picks.has(id)?'✓ Dipilih':'Pilih'}
+ mark();btn.onclick=()=>{if(picks.has(id))picks.delete(id);else picks.add(id);mark();sync()}
+ const view=card.querySelector('.view')
+ if(view)view.onclick=()=>{
+ const f=document.createElement('iframe');f.title=name;f.allowFullscreen=true;f.src='https://sketchfab.com/models/'+url.slice(-32)+'/embed'
+ $('dialog a').href=url;$('dialog div').replaceChildren(f);modal.showModal()
+ }
+ $('section').append(card)
+}
+$('#close').onclick=()=>modal.close()
+modal.onclose=()=>$('dialog div').replaceChildren()
+$('#copy').onclick=async()=>{if(!field.value)return;field.select();try{await navigator.clipboard.writeText(field.value);$('#copy').textContent='Tersalin'}catch{$('#copy').textContent='Ctrl + C'}}
+sync()
+</script></html>

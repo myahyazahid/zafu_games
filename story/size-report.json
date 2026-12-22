@@ -1,0 +1,64 @@
+{
+  "totals": {
+    "extracted": 15803324,
+    "startup": 10598047,
+    "zip": 10069405
+  },
+  "directories": {
+    "shared": 10275611,
+    "chapters": 5410341,
+    "index.html": 117372
+  },
+  "files": [
+    {
+      "file": "chapters/village-035ed715f77b5d.js",
+      "initial": true,
+      "bytes": 205064
+    },
+    {
+      "file": "chapters/forest-21da554a6b70e7.js",
+      "initial": false,
+      "bytes": 173866
+    },
+    {
+      "file": "chapters/ruins-e8a5fae5609f8e.js",
+      "initial": false,
+      "bytes": 146297
+    },
+    {
+      "file": "chapters/prison-d83234954d7c8e.js",
+      "initial": false,
+      "bytes": 1730004
+    },
+    {
+      "file": "chapters/mirror-af85a29d08aee1.js",
+      "initial": false,
+      "bytes": 454016
+    },
+    {
+      "file": "chapters/guardian-4502417d1e92ea.js",
+      "initial": false,
+      "bytes": 2389669
+    },
+    {
+      "file": "chapters/escape-6f0b8c9f51d4bd.js",
+      "initial": false,
+      "bytes": 311425
+    },
+    {
+      "file": "shared/player-4af2d0b1d6cfcc.js",
+      "initial": true,
+      "bytes": 2567688
+    },
+    {
+      "file": "shared/runtime-b60211d1ad5592.js",
+      "initial": true,
+      "bytes": 7707923
+    },
+    {
+      "file": "index.html",
+      "initial": true,
+      "bytes": 117372
+    }
+  ]
+}

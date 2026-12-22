@@ -1,12 +1,16 @@
+import {pines} from './pines.js'
 import {landscape} from './landscape.js'
 import {makeGrass} from './grass.js'
 import {makeGate} from './gate.js'
 import {makeBridge} from './bridge.js'
 import {scenery} from './scenery.js'
+import {makeVillage} from './village.js'
+import {villageAssets} from './village-assets.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 export async function makeWorld(scene) {
+ const assets=villageAssets()
  let seed=5823
  const rng=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  const rand=(a,b)=>a+(b-a)*rng(),pick=a=>a[Math.floor(rng()*a.length)]
@@ -61,9 +65,9 @@ export async function makeWorld(scene) {
  scene.background=new C(0xbbe9ee)
  scene.fog=new T.FogExp2(0xc8e0ed,.0125)
  const sky=new T.Mesh(new T.SphereGeometry(174,40,20),new T.ShaderMaterial({
-  side:T.BackSide,depthWrite:false,uniforms:{t:{value:0}},
+  side:T.BackSide,depthWrite:false,uniforms:{t:{value:0},dawn:{value:0}},
   vertexShader:`varying vec3 ray;void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`varying vec3 ray; uniform float t;
+  fragmentShader:`varying vec3 ray; uniform float t,dawn;
   float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
   void main(){vec3 v=normalize(ray);float h=max(0.,v.y);
@@ -73,22 +77,47 @@ export async function makeWorld(scene) {
    c=mix(c,vec3(1.,.975,.9),smoothstep(.49,.69,f)*smoothstep(.01,.14,h)*.94);
    float l=max(dot(v,normalize(vec3(-.48,.38,-1.))),0.);
    c+=vec3(1.,.75,.38)*(.48*pow(l,12.)+1.3*pow(l,92.)+3.*pow(l,1100.));
+   c=mix(c,mix(vec3(1.,.52,.29),vec3(.20,.22,.39),smoothstep(0.,.32,h))+.12*f,dawn*.78);
+   float breakLight=max(0.,dot(v,normalize(vec3(.21,.14,-1.))));
+   c+=dawn*vec3(1.,.51,.19)*(.76*pow(breakLight,44.)+2.4*pow(breakLight,490.));
    gl_FragColor=vec4(c,1.);
    #include <colorspace_fragment>
   }`
  }))
- scene.add(sky)
+ sky.renderOrder=1000;scene.add(sky)
  const sun=new T.DirectionalLight(0xffefce,2.62)
  sun.castShadow=true;sun.shadow.mapSize.set(1536,1536)
  Object.assign(sun.shadow.camera,{left:-23,right:23,bottom:-23,top:23,near:.5,far:95})
  sun.shadow.camera.updateProjectionMatrix()
  sun.shadow.normalBias=.034;sun.shadow.bias=-.00032;sun.shadow.radius=2
  scene.add(sun.target)
- function sunlight(player){
+ // Village structures share a fixed shadow map. Invalidate only for moving architecture.
+ let villageShadow=''
+ function sunlight(player,intact){
+  const inTown=player.z>22&&Math.abs(player.x)<16
+  const woods=!inTown&&player.z>=-8&&player.z<=22&&wave.value<0
+  sun.shadow.autoUpdate=!inTown&&!woods
+  if(woods){
+   const x=player.x<-32?-49:player.x<-12?-23:0
+   const stamp=['woods',x,sun.shadow.mapSize.x,village.open].join('/')
+   if(stamp!==villageShadow||!sun.shadow.map)sun.shadow.needsUpdate=true
+   villageShadow=stamp
+   sun.target.position.set(x,5,10);sun.position.set(x-24,41,-6)
+   return
+  }
+  if(inTown){
+   const stamp=[intact,village.open,village.roll,sun.shadow.mapSize.x].join('/')
+   if(stamp!==villageShadow||!sun.shadow.map)sun.shadow.needsUpdate=true
+   villageShadow=stamp
+   sun.target.position.set(0,6,39);sun.position.set(-24,42,23)
+   return
+  }
+  villageShadow=''
   const x=Math.round(player.x*2)/2,z=Math.round(player.z*2)/2
   sun.target.position.set(x,6,z);sun.position.set(x-24,42,z-16)
  }
- scene.add(sun,new T.HemisphereLight(0xd1eaff,0xacc5bf,1.52))
+ const fill=new T.HemisphereLight(0xd1eaff,0xacc5bf,1.52)
+ scene.add(sun,fill)
  const rim=new T.DirectionalLight(0xfff3d0,.82);rim.position.set(3,6,-9);scene.add(rim)
  // Floating mesas, the World Tree and the distant mountain chain
  function island(x,y,z,r,variant=0){
@@ -124,11 +153,11 @@ export async function makeWorld(scene) {
   if(j%3===0)bare(x,y,z,r*.22)
   else for(let k=-1;k<=1;k++)add(box,0xb6a18d,x+k*r*.46,y+1,z,r*.24,rand(3,14),r*.25)
  }
- flush()
+ const islands=flush()
  const smooth=T.MathUtils.smoothstep
  const ground=(x,z)=>{
   if(z<-18)return 8+smooth(-z,18,26)
-  const plain=4+2*smooth(z,16,53)+4*smooth(16-z,0,28)
+  const plain=4+2*smooth(z,16,53)+4*smooth(16-z,0,28)+1.65*smooth(z,46,54)
   if(z<-8&&x<-12)return T.MathUtils.lerp(plain,x<-28?5+2*smooth(-z,8,11):7,smooth(-x,12,20))
   return T.MathUtils.lerp(plain,5,smooth(-x,15,33))
  }
@@ -149,6 +178,11 @@ export async function makeWorld(scene) {
   if(z<-17)q.lerp(new C(0xb29976),.85)
   q.lerp(new C(0xad805e),smooth(2.4-path(x,z)+rand(-.3,.3),0,1.6))
   if(x<-16)q.lerp(new C(0x554457),smooth(-x,16,37)*(.88+.1*Math.cos(z+x)))
+  if(z>21){
+   const soot=.5+.26*Math.cos(2*x+z)+.17*Math.sin(3.8*z-x*.42)
+   q.lerp(new C(path(x,z)<2.2?0x87614a:0x655051),smooth(z,21,26)*.92)
+   q.multiplyScalar(1-soot*.5*smooth(z,21,26))
+  }
   q.lerp(new C(0x60505a),Math.min(1,drop))
   q.multiplyScalar(rand(.87,1.04));color.push(q.r,q.g,q.b)
  }
@@ -163,7 +197,7 @@ const floor=new T.MeshLambertMaterial({vertexColors:true})
    if(position.x < -32. && r<wave) vColor=mix(vec3(.018,.105,.055),vec3(.123,.256,.061),.5+.25*sin(position.x)+.25*cos(position.z*1.7));
   `)
  }
- const terrain=new T.Mesh(plane,floor);terrain.receiveShadow=true;scene.add(terrain)
+ const terrain=new T.Mesh(plane,floor);terrain.renderOrder=-2;terrain.receiveShadow=true;scene.add(terrain)
  function shadow(x,z,size,opacity=.29){
   const m=new T.Mesh(new T.PlaneGeometry(size,size),new T.MeshBasicMaterial({map:shade,transparent:true,depthWrite:false,opacity,color:0x0c3446}))
   m.rotation.x=-Math.PI/2;m.position.set(x,.012,z);scene.add(m);return m
@@ -179,12 +213,12 @@ const floor=new T.MeshLambertMaterial({vertexColors:true})
    if(side<0&&(Math.abs(z-16)<5||z<-7))continue
    land.rock(x,ground(x,z)-.48,z,rand(.6,1.8),rand(.5,1.9),1.3)
   }
-  for(const z of [-7,3,10,24,31,42,51,56]){
+  for(const z of [-7,3,10,56]){
    const x=side*rand(8,12),y=ground(x,z)
    land.tree(x,y,z,rand(1.36,1.94),z===42||z===10||z===56,false,branch)
    trees.push({x,z});obstacles.push({x,z,r:1.1})
   }
-  for(const z of [-14,-5,15,36,49]){
+  for(const z of [-14,-5,15]){
    const x=side*(z===-14?4.1:rand(4.8,6.7)),y=ground(x,z),h=z===-14?6.2:rand(1.4,4.7)
    if(side<0&&z===15)continue
    obstacles.push({x,z,r:1.28})
@@ -198,9 +232,9 @@ const floor=new T.MeshLambertMaterial({vertexColors:true})
  }
  for(let i=0;i<180;i++){
   const z=rand(-12,55),x=rand(-2,2)
-  if(path(x,z)<1.5)add(cyl,pick([0xcab28c,0xc7a780,0xd3b995]),x,ground(x,z),z,.35,.035,.24,0,z)
+  if(z<22&&path(x,z)<1.5)add(cyl,pick([0xcab28c,0xc7a780,0xd3b995]),x,ground(x,z),z,.35,.035,.24,0,z)
  }
- flush()
+ const outerPath=flush()
  add(box,0x65525a,0,10.9,-14.9,8,6,1.6)
  add(cyl,0x65525a,0,13.8,-14.9,3.9,1.6,3.9,Math.PI/2)
  for(let i=0;i<48;i++){
@@ -220,7 +254,7 @@ const floor=new T.MeshLambertMaterial({vertexColors:true})
   add(box,0x968372,side*10,10,-14.9,11,5.4,2.3)
   for(let i=0;i<9;i++)add(ico,pick(stones),side*(5+i*1.27),12.6,-14.9,1.45,rand(.7,2),1.3)
  }
- flush()
+ const ramparts=flush()
  // Whispering Forest. Leave a clear entrance on the eastern edge.
  const blockers=[]
 
@@ -245,7 +279,12 @@ const floor=new T.MeshLambertMaterial({vertexColors:true})
    const a=j*tau/9,dx=Math.sin(a),dz=Math.cos(a)
    const knee=new V(x+dx*.9,5+rand(.45,1.45),z+dz*.9)
    branch(new V(x+dx*2,5,z+dz*2),knee,.24,0x341d37)
-   branch(knee,new V(x+dx*.62,6.36,z+dz*.62),.16,0x512754,.08)
+   const point=new V(x+dx*.62,6.36,z+dz*.62)
+   branch(knee,point,.16,0x512754,.08)
+   for(let k=0;k<4;k++){
+    const bud=knee.clone().lerp(point,k*.22)
+    branch(bud,bud.clone().add(new V(dx*.23,.29+.09*k,dz*.23)),.09,0xa25694,.018)
+   }
   }
  }
  for(let j=0;j<34;j++){
@@ -257,8 +296,11 @@ const floor=new T.MeshLambertMaterial({vertexColors:true})
   if((x>-43&&z>10)||(z<0&&Math.abs(x+50)<3))continue
   add(ico,pick([0x58445c,0x342b46,0x70616b]),x,5,z,.54,rand(.24,.76),.5)
  }
- flush()
- const grove=land.finish()
+ const forestLayer=new T.Group()
+ forestLayer.add(flush())
+ scene.add(forestLayer)
+ const grove=land.finish(forestLayer)
+ const woods=new T.Group();forestLayer.add(woods);pines(woods,ground,blockers,shade)
  function restore(radius){
   if(radius===wave.value)return
   wave.value=radius;grove.restore(radius)
@@ -278,8 +320,31 @@ const floor=new T.MeshLambertMaterial({vertexColors:true})
   }
  }
  scene.add(flowers)
- const grass=makeGrass(scene,ground,path,wave)
- await scenery(scene,ground,shade,trees,land.stone)
+ const grass=makeGrass(forestLayer,ground,path,wave)
+ const [kit]=await Promise.all([assets,scenery(forestLayer,ground,shade,trees,land.stone)])
+ // Plane rows run from z=-62 to z=64. Keep the forest restoration shader intact.
+ const start=(22+62)*2*176*6
+ plane.addGroup(0,start,0);plane.addGroup(start,plane.index.count-start,1)
+ for(let i=0;i<pos.count;i++)if(pos.getZ(i)>=22){
+  plane.attributes.uv.setXY(i,pos.getX(i)/4.3,pos.getZ(i)/4.3)
+  const tint=plane.attributes.color
+  tint.setXYZ(i,.43+2.6*tint.getX(i),.39+3.2*tint.getY(i),.36+4*tint.getZ(i))
+ }
+ terrain.material=[floor,kit.materials.road]
+ // World-space ground grain reuses existing village stone. Preserve the restoration wave.
+ floor.map=kit.materials.stone.map
+ for(let i=0;i<pos.count;i++)if(pos.getZ(i)<22)plane.attributes.uv.setXY(i,pos.getX(i)/5,pos.getZ(i)/5)
+ const baseCompile=floor.onBeforeCompile
+ floor.onBeforeCompile=shader=>{
+  baseCompile(shader)
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+   vec2 forestUV=vMapUv+vec2(sin(vMapUv.y*4.2),cos(vMapUv.x*3.1))*.084;
+   vec3 grain=texture2D(map,forestUV).rgb;
+   vec3 grit=texture2D(map,forestUV*5.5+vMapUv.yx*1.84).rgb;
+   diffuseColor.rgb*=vec3(.46,.53,.64)+grain*1.25+grit*1.73;
+  `)
+ }
+ const village=await makeVillage(scene,ground,shade,{add,branch,flush,box,ico,cyl},kit)
  const dust=new T.BufferGeometry(),dustPos=[]
  for(let i=0;i<280;i++)dustPos.push(rand(-16,16),rand(5,11),rand(-14,58))
  dust.setAttribute('position',new T.Float32BufferAttribute(dustPos,3))
@@ -293,6 +358,40 @@ const floor=new T.MeshLambertMaterial({vertexColors:true})
   }
   grove.quality(low);grass.quality(low);dust.setDrawRange(0,low?95:280)
  }
- return {bridge,blockers,restore,flowers,ground,gate,shade,shadow,obstacles,trees,quality,
- update(t,cam,player){sunlight(player);sky.position.copy(cam.position);sky.material.uniforms.t.value=t;grass.update(t,cam,player);sparks.position.x=Math.sin(t*.3);sparks.position.y=.15*Math.sin(t)}}
+ return {ashlar:kit.materials.stone.map,village,bridge,blockers,restore,flowers,ground,gate,shade,shadow,obstacles,trees,quality,
+ update(t,cam,player,intact=false,prison=false,mirror=false){
+  islands.visible=!(mirror&&player.z<=-26)
+  ramparts.visible=!mirror
+  const dawn=smooth(player.z,20,32)
+  sky.material.uniforms.dawn.value=dawn
+  scene.fog.density=.0125+(intact?.006:.009)*dawn
+  sun.color.setHex(0xffefce).lerp(new C(intact?0xffb25d:0xffc496),dawn)
+  sun.intensity=2.62+dawn*(intact?1.1:.39)
+  fill.intensity=1.52-dawn*(intact?.11:.42);rim.intensity=.82-.39*dawn
+  scene.fog.color.setRGB(.58+(intact?.16:-.35)*dawn,.745-(intact?.36:.45)*dawn,.847-(intact?.59:.42)*dawn)
+  const dusk=(1-smooth(player.z,17,23))*smooth(player.z,-15,-6)
+  woods.visible=dusk>0
+  scene.fog.density+=dusk*.023
+  scene.fog.color.lerp(new C(0x88adc5),dusk)
+  fill.intensity-=.69*dusk
+  fill.color.setHex(0xd1eaff).lerp(new C(0x88c4ff),dusk)
+  sun.color.lerp(new C(0xffc78b),dusk)
+  sun.intensity+=.64*dusk
+  if(player.x<-17&&player.z<-6){
+   const mist=smooth(-player.z,6,12)*smooth(-player.x,17,24)
+   scene.fog.color.lerp(new C(0x7193ac),mist)
+   scene.fog.density+=.034*mist
+   fill.intensity-=.58*mist
+   scene.fog.color.lerp(new C(0x58768b),mist*.59)
+   sun.color.lerp(new C(0xffbd79),mist)
+  }
+  sunlight(player,intact);sky.position.copy(cam.position);sky.material.uniforms.t.value=t
+  forestLayer.visible=!prison&&(player.z<26||village.open>0||Math.abs(player.x)>7)
+  terrain.visible=outerPath.visible=!prison
+  if(prison){scene.fog.color.setHex(0x586786);scene.fog.density=.047}
+  if(mirror&&player.z<=-26){scene.fog.color.setHex(0x432d68);scene.fog.density=.016;sun.color.setHex(0xffd2ae);fill.color.setHex(0xafa6ff)}
+  plane.setDrawRange(forestLayer.visible?0:start,Infinity)
+  if(forestLayer.visible)grass.update(t,cam,player)
+  sparks.position.x=Math.sin(t*.3);sparks.position.y=.15*Math.sin(t)
+ }}
 }

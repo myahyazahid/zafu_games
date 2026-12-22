@@ -1,0 +1,23 @@
+CS01-05  /  Two short notes  /  00:18–00:23 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Track Lyra’s profile in a smooth medium close-up. She purses her lips twice in quick succession, points toward the correct road, then lowers her hand. Zafu answers with two short whistles, draws the reins toward the right branch and gives her a sheepish grin. He delivers one brief line at the end. Point with one hand only. The horse turns gradually. No bells over the whistle.
+
+Performance timing from clip start. 3.30–4.50s Zafu “I knew that.”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Two clear whistles, a half-beat gap, then the same two notes in a lower register. Reuse this interval in the finale.
+
+Cut
+
+Cut as Lyra leans forward to reply.

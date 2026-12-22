@@ -5,7 +5,7 @@
 
 **Release goal.** A free, single-player third-person dark fantasy adventure for desktop browsers. Target a 20–30 minute first run. The player hunts a beast, learns to take its shape and finally recognizes what happened the night the village burned.
 
-**Status.** This is the design for the next build. The [current prototype](../story/index.html) still follows the village well and seed story. Its movement, combat, wolf encounter, bridge, save system and HUD are starting points. Its eight chapters, temporary interactions, Indonesian copy and single-file packaging do not count as delivered v0.4 content. The new concept art is for review. No recorded voices or finished cinematics are implied.
+**Status.** See [current implementation and gaps](STATUS.md), the [playable story build](../story/release/index.html) and [milestone evidence](TAHAPAN.md). The requirements below describe the intended release. The 27-minute target still needs playtesting.
 
 ## Narrative and player contract
 

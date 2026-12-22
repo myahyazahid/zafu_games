@@ -1,12 +1,14 @@
+import {bytesOf} from './bytes.js'
 // Offline stereo samples are bundled at build time.
 import packed from './sounds.bank'
 import {makeNature} from '../prototype/nature.js'
 export function makeAudio(){
- let context,master,nature
+ let musicBus,context,master,nature,volumeLevel=1,ducked=false
  const buffers={},playing=new Set()
  let charge=null
  function unlock(ambience,volume){
-  if(context){master.gain.value=volume;nature.enable(ambience);context.resume().catch(()=>{});return}
+  volumeLevel=volume;volume*=ducked?.22:1
+  if(context){master.gain.value=volume;musicBus.gain.value=ducked?.22:1;nature.enable(ambience);context.resume().catch(()=>{});return}
   if(!window.AudioContext)return
   context=new AudioContext()
   master=context.createGain()
@@ -16,10 +18,11 @@ export function makeAudio(){
   const limiter=context.createDynamicsCompressor()
   limiter.threshold.value=-9;limiter.knee.value=7;limiter.ratio.value=5
   limiter.attack.value=.003;limiter.release.value=.13
+  musicBus=context.createGain();musicBus.connect(limiter)
   master.connect(limiter).connect(context.destination)
   context.resume().catch(()=>{})
   for(const [id,b64] of Object.entries(packed)){
-   const data=Uint8Array.from(atob(b64),c=>c.charCodeAt(0))
+   const data=bytesOf(b64)
    context.decodeAudioData(data.buffer).then(buffer=>buffers[id]=buffer)
     .catch(e=>console.warn('Audio '+id,e))
   }
@@ -43,7 +46,7 @@ export function makeAudio(){
   src.start()
  }
  let beat=0,delay=1.8
- function tone(freq,gain,duration,wait=0,type='sine',end=freq){
+ function tone(freq,gain,duration,wait=0,type='sine',end=freq,bus=master){
   if(!master)return
   const src=context.createOscillator(),vol=context.createGain(),t=context.currentTime+wait
   src.type=type
@@ -52,7 +55,7 @@ export function makeAudio(){
   vol.gain.setValueAtTime(.0001,t)
   vol.gain.exponentialRampToValueAtTime(gain,t+.025)
   vol.gain.exponentialRampToValueAtTime(.0001,t+duration)
-  src.connect(vol).connect(master)
+  src.connect(vol).connect(bus)
   const sound={src,vol}
   playing.add(sound)
   src.onended=()=>{playing.delete(sound);src.disconnect();vol.disconnect()}
@@ -64,9 +67,9 @@ export function makeAudio(){
   const notes=[293.66,440,587.33,0,659.26,587.33,0,0,246.94,369.99,493.88,0,440,0,0,0,196,293.66,440,493.88,587.33,0,0,0,220,329.63,440,0,369.99,293.66,0,0]
   const note=notes[beat]
   if(note&&level){
-   tone(note,.002*level,2.8,0,'triangle')
-   tone(note*2,.0006*level,1.2)
-   if(beat%8===0)tone(note/2,.0015*level,5)
+   tone(note,.002*level,2.8,0,'triangle',note,musicBus)
+   tone(note*2,.0006*level,1.2,0,'sine',note*2,musicBus)
+   if(beat%8===0)tone(note/2,.0015*level,5,0,'sine',note/2,musicBus)
   }
   beat=(beat+1)%notes.length;delay+=.72
  }
@@ -76,7 +79,15 @@ export function makeAudio(){
   s.vol.gain.setTargetAtTime(.0001,now,.013);s.src.stop(now+.08)
  }
  return {unlock,play,music,
+  duck(on){ducked=on;if(musicBus)musicBus.gain.setTargetAtTime(on?.22:1,context.currentTime,.07);if(master)master.gain.setTargetAtTime(volumeLevel*(on?.22:1),context.currentTime,.07)},
   seed(){beat=0;delay=2.6;[587,740,880].forEach((n,i)=>tone(n,.12,2,.34*i))},
+  heartbeat(){tone(78,.38,.35,0,'sine',42);tone(65,.25,.3,.22,'sine',38)},
+  reply(){for(const d of [0,.3,1.05])tone(d>1?870:1180,.15,d>1?.12:.23,d,'sine',d>1?1040:1440)},
+  whistle(){tone(1180,.14,.22,0,'sine',1440)},
+  villageCall(){
+   for(const n of [196,392,590,823])tone(n,.085,2.5)
+   for(const delay of [.91,1.36])tone(1180,.14,.22,delay,'sine',1440)
+  },
   chime(){for(const n of [392,784,1184,1850])tone(n,.1,2.2)},
   breath(){
    if(!master)return

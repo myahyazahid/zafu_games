@@ -1,0 +1,10 @@
+const fs=require('fs'),z=require('zlib'),esbuild=require('../prototype/node_modules/esbuild')
+process.chdir(__dirname)
+const pack=f=>z.deflateSync(fs.readFileSync(f),{level:9}).toString('base64')
+const player=pack('../prototype/player.glb'),spire=pack('crown.glb')
+const js=esbuild.buildSync({absWorkingDir:__dirname,entryPoints:['main.js'],loader:{'.webp':'dataurl'},nodePaths:[require('path').resolve('../prototype/node_modules')],bundle:true,format:'iife',minify:true,write:false}).outputFiles[0].text
+const html=fs.readFileSync('shell.html','utf8').replace('/*JS*/',()=>js.replace(/<\/script/gi,'<\\/script')).replace('PLAYER_DATA',()=>player).replace('SPIRE_DATA',()=>spire).replace('LICENSE_TEXT',()=>fs.readFileSync('../prototype/node_modules/three/LICENSE','utf8'))
+const bytes=Buffer.byteLength(html)
+console.log({bytes,player:player.length,spire:spire.length,code:Buffer.byteLength(js)})
+if(bytes>=10000000)throw Error('Size limit')
+fs.writeFileSync('../output/Zafu-Cinematic-V2.html',html)

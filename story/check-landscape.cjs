@@ -9,11 +9,11 @@ window.preview=async()=>{
  await boot(()=>{})
  renderer.setAnimationLoop(null)
  canvas.requestPointerLock=()=>{}
- reset(false);playNow()
+ reset(checkpoint("village",1));playNow()
 }
 window.shot=(woods,lite)=>{
  low=lite;resize()
- reset(woods?checkpoint('altar'):false)
+ reset(woods?checkpoint('ruins',6):checkpoint('village',1))
  pos.set(woods?-50:0,woods?5:6,woods?11:53)
  yaw=0;pitch=.13;time=3;noticeTime=-1
  tick(0)
@@ -23,7 +23,7 @@ window.shot=(woods,lite)=>{
 }`
 ;(async()=>{
  fs.mkdirSync(path.dirname(fixture),{recursive:true})
- fs.writeFileSync(fixture,await build(testCode))
+ fs.writeFileSync(fixture,(await build(testCode)).replace('<head>','<head><base href="'+pathToFileURL(path.resolve('release')+path.sep).href+'">'))
  const shell=process.env.LOCALAPPDATA+'/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
  const executablePath=process.env.BROWSER_EXE||(fs.existsSync(shell)?shell:'C:/Program Files/Google/Chrome/Application/chrome.exe')
  const browser=await chromium.launch({headless:true,executablePath,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})

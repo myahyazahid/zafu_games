@@ -1,10 +1,11 @@
+import {bytesOf} from './bytes.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
 import data from 'wolf-model'
 
 export async function loadWolf(){
- const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
+ const bytes=bytesOf(data)
  return (await new GLTFLoader().parseAsync(bytes.buffer,'')).scene
 }
 
@@ -15,6 +16,10 @@ function coat(mesh,spirit,curse){
  mesh.material=mat
  mat.customProgramCacheKey=()=>spirit?'ivory':'slate'
  mat.onBeforeCompile=s=>{
+  if(spirit)s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
+   float edge=1.-max(0.,dot(normal,normalize(vViewPosition)));
+   outgoingLight+=vec3(.09,.18,.16)*diffuseColor.rgb+vec3(.08,.87,.66)*edge*edge;
+   #include <opaque_fragment>`)
   s.uniforms.curse=curse
   s.vertexShader='varying vec3 rest;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrest=position;')
   s.fragmentShader='varying vec3 rest; uniform float curse;\n'+s.fragmentShader.replace('#include <map_fragment>',`

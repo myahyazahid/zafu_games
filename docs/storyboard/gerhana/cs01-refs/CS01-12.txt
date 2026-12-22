@@ -1,0 +1,23 @@
+CS01-12  /  Can you hear that?  /  00:54–01:00 · 6 s · 144 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 6 seconds. Start at floor height as the cup rolls in a tightening circle. Tilt up to Zafu gripping his wrist as he draws his shoulders away from the table. His eyes search the rafters as he asks a question. Lyra turns toward him and responds. Let the camera find her concerned expression. The same cup stays on the floor. Neither sibling touches it again.
+
+Performance timing from clip start. 1.15–2.80s Zafu “Can you hear that?” 3.60–4.65s Lyra “Hear what?”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Ceramic rattling, a growing high tone and uneven breathing. Keep the two lines separate.
+
+Cut
+
+Cut to Zafu’s eye level on Lyra’s last word.

@@ -1,4 +1,5 @@
-import {decode,chapters} from './chapters.js'
+import {decode,notes} from './chapters.js'
+import en from './en.json'
 const $=id=>document.getElementById(id)
 const crest=`<svg class="crest" viewBox="-80 -42 160 84" fill="none" stroke="currentColor" aria-hidden="true">
 <path d="M0 39Q-30 14 0-28Q30 14 0 39ZM0 39Q-28 36-36-8Q-8 0 0 39ZM0 39Q28 36 36-8Q8 0 0 39ZM0 39Q-34 42-56 11Q-22 12 0 39ZM0 39Q34 42 56 11Q22 12 0 39Z" stroke-width="1.7"/>
@@ -7,30 +8,25 @@ const crest=`<svg class="crest" viewBox="-80 -42 160 84" fill="none" stroke="cur
 const button=(id,text,cls='')=>`<button data-id="${id}" class="${cls}">${text}</button>`
 const main=(id,text)=>button(id,text,'primary')
 const panel=(title,body)=>`<section>${crest}<h2>${title}</h2>${body}</section>`
-const back=main('back','Kembali')
+const back=main('back',en.back)
 const lines=items=>items.map(([name,value])=>`<div class="row">${name}<b>${value}</b></div>`).join('')
-const controls=lines([
- ['Bergerak','W A S D'],['Jalan / sprint','X / C'],['Lompat / berguling','Spasi / Shift'],
- ['Kamera','Mouse / panah'],['Zoom','Roda mouse'],['Relief / altar','F / tahan F'],['Kunci / ganti simpul','Klik kanan / Tab'],
- ['Spirit Bloom','Klik kiri / J'],['Solar Lance','Tahan 1,2 dtk lalu lepas'],
- ['Wujud / melesat','E / Shift'],['Lompat roh','Spasi di jejak cakar'],['Akar pemulih','Q'],['Jeda / panduan','Esc / H']
-])
+const controls=lines(en.controls)
 const key='zafu.preferences.v1'
 export function createMenu(game){
  const cover=$('cover'),view=$('view')
  let page,origin='home',session=false,ready=false,checkpoint=false,invalid=false,restoring=false
- const prefs={music:28,volume:76,ambience:70,sensitivity:50,quality:0,subtitles:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches}
- const saveKey='zafu.story.v2'
- let legacy=false,introStart
+ const prefs={voice:88,captions:true,music:28,volume:76,ambience:70,sensitivity:50,quality:0,subtitles:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches}
+ const saveKey='zafu.story.v3'
+ let legacy=false
  try{
   let raw=localStorage.getItem(saveKey)
-  if(raw===null){raw=localStorage.getItem('zafu.story.v1');legacy=raw!==null}
+  if(raw===null)legacy=['v1','v2'].some(v=>localStorage.getItem('zafu.story.'+v)!==null)
   if(raw!==null){
-   try{checkpoint=decode(raw,legacy)}catch{invalid=true}
+   try{checkpoint=decode(raw)}catch{invalid=true}
   }
  }catch{warn()}
- if(invalid)$('status').textContent='Simpanan tidak dapat dibaca.'
- function warn(){ $('status').textContent='Penyimpanan diblokir · Progres hanya di tab ini.' }
+ if(invalid)$('status').textContent=en.corrupt
+ function warn(){ $('status').textContent=en.blocked }
  try{
   const data=JSON.parse(localStorage.getItem(key)||'{}')
   for(const k in prefs){
@@ -47,24 +43,24 @@ export function createMenu(game){
  }
  const slider=(id,label)=>`<label>${label}<input type="range" name="${id}" min="${id==='sensitivity'?5:0}" value="${prefs[id]}"><output>${prefs[id]}%</output></label>`
  const toggle=(id,label)=>`<label>${label}<input name="${id}" type="checkbox" ${prefs[id]?'checked':''}></label>`
- const full=()=>document.fullscreenElement?'Keluar layar penuh':'Layar penuh'
+ const full=()=>document.fullscreenElement?en.window:en.fullscreen
  const pages={
-  home:()=>`<div class="title">${crest}<h1>ZAFU</h1><div class="subtitle">WILD ODYSSEY</div>
-   <nav>${session||checkpoint&&checkpoint.id!=='complete'?main('resume','Lanjut')+button('new','Mulai Lagi'):main('new',invalid||checkpoint?'Mulai Lagi':'Main')}
-   ${button('settings','Pengaturan')}${button('guide','Panduan')}${button('credits','Kredit')}</nav></div>
-   <small class="version">V0.3　 ◆　 ${checkpoint?chapters[checkpoint.id][0]+(legacy?" · Simpanan lama":""):"PRATINJAU"}</small>
-   ${button('full','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>'+full()+'</span>','fullscreen')}`,
-  load:()=>panel('Menyiapkan Aetheria','<progress max="4" value="0"></progress><p role="status">0%</p><p>Delapan bab · Aetheria</p>'+main('intro','Masuk')),
-  error:()=>panel('Dunia gagal dimuat','<p>Pastikan WebGL 2 dan akselerasi grafis aktif di Chrome atau Edge.</p>'+main('retry','Coba Lagi')+button('home','Menu utama')),
-  intro:()=>button('enter','Lewati　→','skip')+`<div class="caption">${prefs.subtitles?'<p>“Kau masih hidup.”</p>':''}${main('enter','Ikuti benih')}</div>`,
-  lost:()=>panel('Tumbang','<p>Kembali ke tepi hutan dengan nyawa penuh.</p>'+main('retryForest','Ulangi')+button('home','Menu utama')),
-  pause:()=>panel('Jeda',`<p>${$('goal').textContent}</p>`+main('resume','Lanjut')+button('new','Mulai Lagi')+button('settings','Pengaturan')+button('guide','Panduan')+button('home','Menu utama')),
-  confirm:()=>panel('Mulai dari awal?','<p>Mulai delapan bab dari Desa Sunyi? Titik aman saat ini akan diganti.</p>'+main('back','Batal')+button('load','Mulai baru')),
-  guide:()=>panel('Panduan','<p>Ikuti kristal emas. Tekan F di dekatnya. Saat tersesat, ikuti panah. Di hutan, pecahkan tiga simpul ungu dan hindari garis merah.</p>'+controls+back),
-  credits:()=>panel('Kredit','<p>Desain dunia dan cerita<br><strong>Zafu Games</strong></p><p>Ilustrasi konsep<br><strong>OpenAI ImageGen</strong></p><p>Grafis 3D<br><strong>Three.js</strong></p><p>Model lingkungan · CC0<br><strong>Kenney · Nature Kit, Castle Kit, Graveyard Kit</strong></p><p>Rekaman suara · CC0<br><strong>Fission9, Joseph Sardin, Nox_Sound,<br>teadrinker, Anya_Media dan Bansemer</strong></p>'+back),
-  settings:()=>panel('Pengaturan',slider('volume','Volume utama')+slider('music','Musik')+slider('ambience','Suara alam')+slider('sensitivity','Sensitivitas mouse')+
-   '<label>Grafis<select name="quality">'+['Otomatis','Rendah','Tinggi'].map((q,i)=>`<option value="${i}" ${prefs.quality===i?'selected':''}>${q}</option>`).join('')+'</select></label>'+
-   toggle('subtitles','Teks dialog')+toggle('motion','Animasi menu')+button('full',full())+back)
+  home:()=>`<div class="title">${crest}<h1>${en.title.split(':')[0]}</h1><div class="subtitle">${en.title.split(': ')[1].toUpperCase()}</div>
+   <nav>${session||checkpoint&&checkpoint.id!=='complete'?main('resume',en.resume)+button('new',en.restart):main('new',en.start)}
+   ${button('settings',en.settings)}${button('guide',en.guide)}${button('credits',en.credits)}</nav></div>
+   <small class="version">${legacy?en.legacy:en.version+(checkpoint?' · '+en.events[checkpoint.id]:'')}</small>
+   ${button('full','<span>'+full()+'</span>','fullscreen')}`,
+  load:()=>panel(en.loading,'<progress max="4" value="0"></progress><p role="status">0%</p><p>'+en.chapters+'</p>'+main('intro',en.enter)),
+  error:()=>panel(en.error,'<p>'+en.webgl+'</p>'+main('retry',en.retry)+button('home',en.main)),
+  lost:()=>panel(en.lost,'<p>'+en.retryHint+'</p>'+main('retryForest',en.retry)+button('home',en.main)),
+  pause:()=>panel(en.pause,'<p>'+$('goal').textContent+'</p>'+main('resume',en.resume)+button('journal',en.journal)+button('new',en.restart)+button('settings',en.settings)+button('guide',en.guide)+button('home',en.main)),
+  journal:()=>panel(en.journalTitle,(checkpoint&&notes(checkpoint).map(n=>'<p>'+n+'</p>').join('')||'<p>'+en.empty+'</p>')+back),
+  confirm:()=>panel(en.confirm,'<p>'+(legacy?en.legacy:invalid?en.corrupt:en.replace)+'</p>'+main('back',en.cancel)+button('load',en.start)),
+  guide:()=>panel(en.guide,'<p>'+en.help+'</p>'+controls+back),
+  credits:()=>panel(en.credits,[en.team,en.art,en.graphics,en.voices,en.models,en.sounds].map((label,i)=>'<p>'+label+'<br><strong>'+en.creditValues[i]+'</strong></p>').join('')+back),
+  settings:()=>panel(en.settings,['volume','voice','music','ambience','sensitivity'].map(k=>slider(k,en[k])).join('')+
+   '<label>'+en.quality+'<select name="quality">'+en.levels.map((q,i)=>`<option value="${i}" ${prefs.quality===i?'selected':''}>${q}</option>`).join('')+'</select></label>'+
+   toggle('subtitles',en.subs)+toggle('captions',en.caps)+toggle('motion',en.motion)+button('full',full())+back)
  }
  function show(next){
   if(page==='pause'||page==='home')origin=page
@@ -92,12 +88,10 @@ export function createMenu(game){
   }catch(err){console.error(err);show('error')}
  }
  const actions={
-  new:()=>session||checkpoint||invalid?show('confirm'):load(),load:()=>load(),
-  intro(){if(restoring)actions.enter();else{introStart=performance.now();show('intro')}},
-  enter(btn){
+  new:()=>session||checkpoint||invalid||legacy?show('confirm'):load(),load:()=>load(),
+  intro(){
    if(!restoring){invalid=false;$('status').textContent=''}
-   session=true
-   game.start(restoring,restoring?null:{skipped:btn.classList.contains('skip'),ms:performance.now()-introStart})
+   session=true;game.start(restoring)
   },
   retryForest(){session=true;game.start(checkpoint)},
   resume:()=>session?game.resume():load(checkpoint),back:()=>show(origin),retry:()=>location.reload(),
@@ -105,7 +99,7 @@ export function createMenu(game){
    try{
     if(document.fullscreenElement)await document.exitFullscreen()
     else await document.documentElement.requestFullscreen()
-   }catch{$('status').textContent='Layar penuh tidak tersedia. Coba F11.'}
+   }catch{$('status').textContent=en.fsError}
   }
  }
  document.addEventListener('fullscreenchange',()=>{
@@ -128,8 +122,8 @@ export function createMenu(game){
   if(e.code==='Escape'){
    e.stopImmediatePropagation()
    if(page==='pause')game.resume()
-   else if(['settings','guide','credits','confirm'].includes(page))actions.back()
-   else if(page==='intro'||page==='load'&&ready)show(origin)
+   else if(['settings','guide','credits','confirm','journal'].includes(page))actions.back()
+   else if(page==='load'&&ready)show(origin)
   }
   if(['ArrowDown','ArrowUp'].includes(e.code)){
    e.preventDefault()
@@ -139,7 +133,7 @@ export function createMenu(game){
  })
  show('home')
  return {prefs,show,hide(){cover.hidden=true},ending(){
-  session=false;origin='home';show('credits')
+  session=false;show('credits');origin='home'
  },save(data){
   checkpoint={...data}
   try{

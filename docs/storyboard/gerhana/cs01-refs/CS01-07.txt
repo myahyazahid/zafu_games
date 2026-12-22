@@ -1,0 +1,23 @@
+CS01-07  /  A familiar face  /  00:28–00:33 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Begin wide at the gate. The Captain steps out one pace and lifts his lantern. The horse shortens its stride and stops. The cart settles, the reins slacken and Zafu nods in recognition. End with the Captain angling the light toward the medicine. Keep the Captain unmasked. The silver crest is visible. No overt threat.
+
+Performance timing from clip start. 2.90–5.00s Captain (continues over cut) “You made it back. How’s the hand?”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Hooves transition onto cobbles. The lantern chain clicks. Let the Captain begin speaking before the cut.
+
+Cut
+
+Cut on the lantern dip. Omit the dismount between shots.

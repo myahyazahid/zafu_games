@@ -1,0 +1,23 @@
+CS01-02  /  The last bend  /  00:04–00:09 · 5 s · 120 frames
+
+Video prompt
+
+One continuous 16:9 cinematic anime shot at natural speed. Use the attached image as the first frame. Preserve the drawing style, facial identity, costume details, light direction and spatial layout. Animate actual weight shifts and contact with objects. Keep mouths still unless a named speaker is visible. No generated soundtrack or baked-in captions. The English lines are performance cues for later dubbing.
+
+Action within 5 seconds. Track parallel to the cart at the horse’s walking pace. The horse shifts weight through a natural four-beat walk. Reins stay attached. The wagon rolls over a shallow rut, Lyra braces the crate and looks downhill. Let the pines pass faster than the distant rooftops. Settle on the bakery light as Lyra speaks. One horse only. Keep the tower intact and the town welcoming.
+
+Performance timing from clip start. 0.60–2.90s Lyra “See that light above the bakery?” 3.10–5.00s Zafu (continues over cut) “You can smell those pies from here, can’t you?”
+
+If the generated clip is longer, let the final pose breathe without starting another action.
+
+Negative prompt
+
+No internal cuts, still-image zoom, face morphing, new characters, duplicate limbs, flicker, costume changes, text, subtitles, logo, watermark, black bars, interface, or modern objects.
+
+Editorial audio
+
+Carry the same hoof rhythm. Add harness bells and one muted glass clink.
+
+Cut
+
+Cut closer on the direction of Lyra’s gaze.
