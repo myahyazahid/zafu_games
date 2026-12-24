@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zafu · Sound room</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:940px;padding:36px 20px;background:radial-gradient(ellipse at 90% 0,#183837,transparent 56%),#0b1217;color:#f5f3e5;font:16px system-ui}small{color:#f0c67c;letter-spacing:.18em;font-weight:600}h1,h2{font-family:Georgia;font-weight:400}h1{font-size:46px;margin:10px 0 24px}h2{margin:26px 0 12px}button,a,label.pick{cursor:pointer;text-decoration:none;background:#213737;border:1px solid #38554f;color:#acfae2;border-radius:8px;font:600 14px system-ui;padding:10px 14px}button:hover,a:hover,label.pick:hover,button.on{background:#a0f3d6;color:#102a27}button:focus-visible,a:focus-visible{outline:3px solid #f1c579}
+header,.row,.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{position:sticky;top:0;z-index:1;background:#152229;border:1px solid #40615b;padding:16px;border-radius:14px;box-shadow:0 12px 30px #0004}strong,.row span{flex:1;min-width:135px}strong{color:#aff6df}input{accent-color:#8ce3c7;width:105px;vertical-align:middle}#stop{color:#fac992;border-color:#926841;background:#352822}progress{width:100%;height:5px;accent-color:#ffda98}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}section button{text-align:left;background:#16262c;color:#eef6ee;padding:15px}section button:before{content:"▶";color:#eebd73;margin-right:10px}section button.on:before{color:#184840}p,label{color:#b2c6cc;font-size:14px;line-height:1.6}.row{padding:12px 0;border-bottom:1px solid #ffffff20}.row a{font-size:13px}#combo{background:#f2cc87;color:#322516}#local{margin-top:12px}#local button{overflow-wrap:anywhere}
+</style>
+<small>ZAFU　/　THE SILENT VILLAGE　·　V4</small><h1>Sound room</h1>
+<header><strong role="status" id="now">Ready to listen</strong><button id="combo">▶ Play combat</button><button id="stop">■ Stop</button><label>Volume <input id="vol" type="range" min="0" max="100" value="70"></label><progress id="meter" max="1" value="0"></progress></header>
+<h2>In-game sounds</h2><p>Play an isolated V4 effect or hear the full sequence with wind. Press Esc to stop.</p><section id="list"></section>
+<h2>External packs</h2><p>Demo links open the creator’s player in a separate tab. Volume and Stop above control only this page.</p>
+<div id="packs"></div>
+<h2>Listen to downloaded packs</h2><p>Choose a ZIP or audio files to add play buttons. Files stay on your device. Up to 100 MB per archive.</p>
+<button id="choose">＋ Open ZIP or audio</button><input hidden type="file" multiple id="files" accept=".zip,.mp3,.ogg,.wav,.m4a,.flac">
+<p id="note" role="status"></p><section id="local"></section>
+<script type="module">
+/*ENGINE*/
+const $=id=>document.getElementById(id)
+const packs=["https://hoveaudio.itch.io/sword-combat-sound-effects-pack-free-version","https://synthforge-sfx.itch.io/combat-impacts-sfx-free","https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound","https://skulitom.itch.io/sword-slash-pixel-fx","https://riclmbr.itch.io/bladed-weapons-sound-effects-pack-100-sword-katana-dagger-axe-spear-game-sfx"]
+const sc='https://soundcloud.com/user-296621534/'
+;['Hove Audio · Sword Combat','SynthForge · Combat & Impacts','Nox Sound · Essentials','Skulitom · Sword Slash','Riclmbr · Bladed Weapons (paid)'].forEach((name,i)=>{
+ const row=document.createElement('div');row.className='row'
+ const title=document.createElement('span');title.textContent=(i+1)+'　'+name;row.append(title)
+ function link(text,url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=text;a.onclick=stop;row.append(a)}
+ if(i===0)link('▶ YouTube','https://www.youtube.com/watch?v=_AuTZMDl-Hg')
+ if(i===2){link('▶ Steps',sc+'sets/footsteps-essentials');link('▶ Nature',sc+'nature-essentials-preview');link('▶ Voices',sc+'voices-essentials')}
+ link(i===3?'Sounds ZIP ↗':'Pack ↗',packs[i]);$('packs').append(row)
+})
+let ctx,source,gain,serial=0,raf
+function stop(){
+ serial++;cancelAnimationFrame(raf)
+ if(source){source.stop();source.disconnect();source=null}
+ document.querySelector('.on')?.classList.remove('on')
+ $('now').textContent='Ready to listen';$('meter').value=0
+}
+$('stop').onclick=stop
+document.onkeydown=e=>{if(e.key==='Escape')stop()}
+$('vol').oninput=()=>gain?.gain.setTargetAtTime($('vol').value/100,ctx.currentTime,.01)
+async function play(btn,title,make,next){
+ stop();const n=serial
+ try{
+  ctx??=new AudioContext()
+  if(!gain){gain=ctx.createGain();gain.connect(ctx.destination)}
+  gain.gain.value=$('vol').value/100
+  $('now').textContent='Loading…';await ctx.resume()
+  if(n!==serial)return
+  const buffer=await make()
+  if(n!==serial)return
+  source=ctx.createBufferSource();source.buffer=buffer;source.connect(gain)
+  const start=ctx.currentTime
+  source.onended=()=>{if(serial===n){stop();if(next)setTimeout(()=>{if(serial===n+1)next()},220)}}
+  source.start();btn.classList.add('on');$('now').textContent=title
+  function tick(){$('meter').value=(ctx.currentTime-start)/buffer.duration;raf=requestAnimationFrame(tick)}tick()
+ }catch(e){if(n===serial){stop();$('now').textContent='Cannot play this sound'}}
+}
+function button(group,title,make){
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>play(b,title,make);$(group).append(b)
+}
+function render(seq,seconds,wind=false){
+ const offline=new OfflineAudioContext(1,Math.ceil(seconds*44100),44100)
+ const cue=villageAudio(offline,wind)
+ for(const [name,t,heavy] of seq)cue(name,heavy,t+.01)
+ return offline.startRendering()
+}
+const combat=[['step',0],['step',.31],['step',.6],['fall',.94],['slam',1.67],['parry',1.69],['cut',2.34],['hit',2.51],['cut',2.78],['hit',2.96],['dash',3.44],['power',4],['cut',4.5,true],['break',4.78],['down',5.16]]
+$('combo').onclick=()=>play($('combo'),'Village ambush',()=>render(combat,6,true))
+for(const [title,key] of Object.entries({'Light slash':'cut','Heavy slash':'cut','Armor hit':'hit','Parry':'parry','Guard':'guard','Guard break':'break','Enemy swing':'tell','Overhead attack':'fall','Ground slam':'slam','Dodge':'dash','Jump':'jump','Take damage':'hurt','Knockdown':'down','Spirit power':'power','Footsteps':'step','Fire crackle':'crackle','Wind':'wind'})){
+ const seq=key==='wind'?[]:key==='step'||key==='crackle'?[0,.29,.62,.98].map(t=>[key,t]):[[key,0,title==='Heavy slash']]
+ button('list',title,()=>render(seq,key==='wind'?5:seq.length>1?1.6:1,key==='wind'))
+}
+$('choose').onclick=()=>$('files').click()
+$('files').onchange=async()=>{
+ stop();$('local').replaceChildren()
+ let count=0,skipped=0
+ const audio=/\.(mp3|ogg|wav|m4a|flac)$/i
+ function add(name,bytes){button('local',name,()=>ctx.decodeAudioData(bytes.slice().buffer));count++}
+ for(const file of $('files').files){
+  if(file.size>100e6){skipped++;continue}
+  try{
+   const data=new Uint8Array(await file.arrayBuffer())
+   if(audio.test(file.name))add(file.name,data)
+   else{
+    let total=0
+    const sounds=unzipSync(data,{filter:f=>{
+     if(!audio.test(f.name)||f.name.includes('__MACOSX'))return false
+     if(f.originalSize>25e6||total+f.originalSize>150e6){skipped++;return false}
+     total+=f.originalSize;return true
+    }})
+    for(const [path,bytes] of Object.entries(sounds))add(path.split('/').pop(),bytes)
+   }
+  }catch{skipped++}
+ }
+ $('note').textContent=count+' sounds loaded · '+skipped+' skipped'
+ $('files').value=''
+}
+</script></html>

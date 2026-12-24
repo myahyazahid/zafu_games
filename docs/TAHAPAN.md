@@ -1,16 +1,166 @@
-# ZAFU · Wild Odyssey — Production roadmap v0.4
+# ZAFU · Wild Odyssey · Production roadmap
 
-[PRD and test IDs](PRD.md) · [Visual review](storyboard/gerhana/index.html) · [English script](storyboard/gerhana/alur.md) · [Voice takes](storyboard/gerhana/voice.csv) · [Archived production record](TAHAPAN-v0.3.md)
+[Requirements](PRD.md) · [Review board](storyboard/gerhana/index.html) · [Action and dialogue](storyboard/gerhana/alur.md) · [Playable status](STATUS.md) · [Previous plan](tahapan-v04.md)
 
-## Handoff
+**[5B.2 playable separately](../output/builds/spirit-blade-v07.html).** Stage 4G remains the playable v0.4 baseline. Campaign conversion is pending. Keep the playable package, source artwork, recordings and old save data available for comparison. Test the new combat before converting any chapter.
 
-**[Current milestone and remaining work](STATUS.md)** · [Play the story build](../story/release/index.html) · [Build and test notes](../story/README.md) · [Package](../output/Zafu-v04.zip). Track the Stage 3.8 opening film separately from the playable village milestones below.
+## 5A — Spirit Blade prototype
 
-- [x] Keep the previous PRD, storyboard and roadmap available. Preserve the Indonesian review and its original art.
-- [x] Map seven chapters, 24 concept panels, 14 skippable scenes, 29 English voice takes and the 60 MB budget.
-- [x] Identify reusable prototypes from stages 0–3.6. These include locomotion, spells, gray and spirit wolves, knot combat, camera, bridge recovery, saves, chapter tracking and local timing.
-- [ ] Revalidate all reused systems against the new story. Old U-series tests and the temporary eight-chapter route are historical evidence only.
-- [ ] Produce, license and integrate the English voice tracks, subtitle timings, comic layers and real-time camera sequences.
+- [x] Record frame times, controls and camera behavior on the same laptop, resolution and quality settings used for each comparison. Capture a small group and one large sweeping enemy in an isolated test arena.
+- [x] Build advancing cuts, lift, aerial pursuit, one air dodge and plunge. Add parry, counter, dodge cancellation and camera recovery. Compare a hit, a miss and a wall collision at 30 and 60 FPS.
+- [x] Add Crescent Blade, Root Bind and Eclipse Awakening. Move targeting to Tab and retire conflicting prompts. Tune the proposed 70/30 sword and magic mix with recorded runs.
+- [x] Review C01–C03 and G12. A player must be able to read a sweep, clear it and land a counter under pressure. If the laptop regresses, reduce effects and retest before raising visual detail or rolling out combat.
+
+### Prototype evidence
+
+[Play the trial](../output/builds/spirit-blade-v03.html) · [Controls and reproduction](../story/README.md#stage-5a--spirit-blade)
+
+C01–C03 automated runs sampled input at 30 and 60 FPS against a 120 Hz simulation. The five contacts landed at 108, 383, 717, 1033 and 1442 ms of simulation time excluding impact stops. Tests cover misses, cancellation, target changes, rim contact, single-hit accounting, jumping a sweep, one air dodge, plunge, parry, perfect dodge, cooldowns and resource use. Both encounters were won without Awakening. A scripted mixed opener used eight cuts and three casts. This demonstrates affordability, not player preference.
+
+The Guardian accelerates at half health. A red sky, ember cracks, faster heartbeat and shorter tells announce the phase. The rim camera was widened after clipping the player. Nearby enemies fade between the lens and the actor. The offline smoke test covers launch, pause, resume, reduced motion, sound, quality and arena changes. Trial v03 uses a 20-joint Guardian V2, independent sentinel skeletons and both [licensed weapons](../assets/environment/spirit-blade/README.md). A 100-frame grip test verified all three weapon origins within 0.1 mm of GripR. The build is 9,412,335 bytes. Review the procedural sword poses, perceived difficulty and timing with players before campaign integration.
+
+[V2 and V3 motion comparison](../output/previews/spirit-blade-motion-v03.mp4) · 60 FPS scripted replay and half-speed repeat. V3 uses a hand-mounted sword, two-link arm and leg poses, attack-specific turns, continuous recovery into the next strike and a trail sampled at 120 Hz. The Guardian shifts weight before the swing and follows through with its wrist and torso. In the opening cut, peak hand displacement relative to the pelvis rose from 0.55 to 0.92 m. During the Guardian sweep the corresponding measure rose from 3.18 to 4.34 m. These are motion ranges, not quality scores.
+
+**G12 subset.** Chrome headless, ANGLE D3D11 Intel UHD, 300 measured animation frames per row after 60 warm-up frames, one pixel readback every tenth frame. The effects-off comparison omits motes, sparks and dynamic attack light at the same resolution. Auto switches to Economy after two slow windows. Timings are short browser samples. RTX 3050 Laptop, sustained thermal load and campaign locations remain unverified.
+
+| Resolution | Encounter | Effects | Mean FPS | p95 ms |
+| --- | --- | --- | ---: | ---: |
+| 1280 | Guardian | Lean | 143.5 | 7.3 |
+| 1280 | Guardian | Full | 144 | 7.2 |
+| 1280 | Three sentinels | Lean | 144 | 7.3 |
+| 1280 | Three sentinels | Full | 143.5 | 7.2 |
+| 1920 | Guardian | Lean | 114.3 | 21.1 |
+| 1920 | Guardian | Full | 118.4 | 20.9 |
+| 1920 | Three sentinels | Lean | 102.1 | 34.7 |
+| 1920 | Three sentinels | Full | 101.9 | 34.9 |
+
+## 5A.1 — Quaternius and Mixamo
+
+[Play V4](../output/builds/spirit-blade-v04.html) · [V3 and V4 replay](../output/previews/spirit-blade-motion-v04.mp4) · [Animation sources](../story/README.md#animation-sources)
+
+- [x] Fit sword strikes, guard, counter and hit reactions to the existing skeletons. Retain input buffering and the 120 Hz combat clock. The launch and plunge combine retimed sword actions with jump poses and gameplay movement.
+- [x] Give the Guardian a heavy sweep, cleave and second-phase jumping strike. Match the wrist to the attack lane and floor. The lowest sampled tip heights during the two cleaves were 0.219 and 0.200 m. Both dealt 19 damage. Opening hand travel relative to the hips measured 0.95 m for Zafu and 4.28 m for the Guardian sweep.
+- [x] Pass 30/60 FPS combat checks and offline input tests. The 9,600,763-byte HTML runs independently of 4G. The silent review shows the same five seconds at normal and half speed followed by a two-second V4 jump.
+
+Chrome headless on Intel UHD, same short test as 5A. An early 720p run dropped to about 21/15 FPS for duel/group. The cause is unknown. Repeated comparisons recovered. The final 1080p group still has uneven frame delivery. Prefer 720p with Auto on this laptop. Extended sessions, campaign scenes and RTX remain untested.
+
+| Resolution | Encounter | Lean FPS / p95 ms | Full FPS / p95 ms |
+| --- | --- | ---: | ---: |
+| 720p | Guardian | 142.6 / 7.2 | 142.6 / 7.3 |
+| 720p | Three sentinels | 120.4 / 14.0 | 132.9 / 7.3 |
+| 1080p | Guardian | 120.0 / 20.8 | 122.1 / 20.8 |
+| 1080p | Three sentinels | 101.7 / 34.8 | 103.1 / 34.7 |
+
+## 5B — Enemies and the wolf
+
+- [x] Schedule pursuit, flanks, tells and recovery. Test a melee threat plus a ranged threat with sound off. Provide safe recovery after a miss.
+- [x] Replace crystal objectives with the direct hunt. Animate pounce, double rake, charge, exhaustion and recognition. Test simultaneous final hits, loss, retry and companion recovery at a blocked doorway.
+- [x] Validate one bond, one pendant transfer and one Wolf Dash unlock in G02. Review companion follow-up timing before considering free transformation.
+
+### 5B trial results
+
+[Play The Cursed Hunt](../output/builds/spirit-blade-v05.html) · [Recorded run](../output/previews/wolf-combat-v05.mp4) · [Controls](../story/README.md#stage-5b--the-cursed-hunt)
+
+Standalone arena, 11,072,504 bytes. The Stalker closes from the side while the caster retreats and fires down a fixed lane. Both reuse the Guardian rig. The wolf uses its original skeleton with procedural shoulder, paw and neck poses. At zero curse it survives at one HP. Two whistles, a bow and one crescent transfer lead into the last fight. The companion can stagger or bring a target to one HP. Zafu lands the finisher. Free transformation remains deferred.
+
+The automated runs at 30 and 60 FPS finished with 88 HP in 19.34 and 18.91 simulation seconds. These are scripted timings for an isolated test. Defeat, fresh restart, a simultaneous lethal exchange, missed pounce recovery, a simulated blocked doorway, single pendant ownership, one unlock, synchronized strike and player-only finishing blow passed. The companion commits after 320 ms automatically or 340 ms with E. The final 5D route must supply real doorway collision and campaign persistence.
+
+Visual self-review at 720p against the silent combat brief scored 85/100 after one correction. Initial centered framing hid the wolf during the transfer and a side attack showed a rear warning. The offset view and directional warnings corrected both. Ranged silhouette and bright hit flashes still need polish. The new [wolf replay](../output/previews/wolf-combat-v05.mp4) uses scripted inputs with manual Tab targeting. The previous [floor cue version](../output/previews/cursed-hunt-v05.mp4) is archived. The Hunt now uses shoulder drop, a paw scrape and alternating swipes in place of red ground markers. Lunges commit to a heading, stop on hit and recover longer on misses. The wolf bounds sideways when crowded.
+
+| Full effects · Intel UHD Chrome | 720p FPS / p95 ms | 1080p FPS / p95 ms |
+| --- | ---: | ---: |
+| Ambush | 144 / 7.3 | 116.5 / 20.9 |
+| Wolf | 143.1 / 7.3 | 131.3 / 13.9 |
+| Companion | 144 / 7.3 | 120.7 / 20.9 |
+
+300 measured browser frames after 60 warm-up frames per phase. Performance tests replenish health to hold each scene. Use Auto at 720p on this laptop. Sustained load and the full forest are unverified.
+
+## 5B.1 — Wolf rig and combat
+
+[Play V6](../output/builds/spirit-blade-v06.html) · [Combat replay](../output/previews/wolf-combat-v06.mp4) · [Rebuild](../story/README.md#wolf-motion)
+
+- [x] Keep the existing Tripo mesh. Add spine, chest, shoulders and a limited jaw to the separate trial rig. Blend six Quaternius clips and three Soresa clips with runtime paw placement, recoil and alternating swipes.
+- [x] Close a widening gap with a lunge, drive forward into close attacks and recover sooner after a hit. Preserve the committed direction, a longer opening on a miss, free retreat and the recognition handoff. Scripted 30 and 60 FPS runs finished with 100 HP in 19.58 and 18.47 simulation seconds.
+- [x] Review front and side attacks at 720p. The first jump held the head too high. Lowered the muzzle and shoulders. Corrected a 0.138 m ankle clearance during recovery. With three attack patterns the lowest ankle returned to its standing height and reached 0.585 m above rest during the jump. This measures joints rather than mesh clipping. Closed muzzle geometry still limits jaw opening.
+- [x] Test offline controls and repeat the 5B Chrome Intel UHD benchmark with full effects. Short runs only, 300 measured frames per row. No campaign performance claim.
+
+| Encounter | 720p FPS / p95 ms | 1080p FPS / p95 ms |
+| --- | ---: | ---: |
+| Ambush | 144 / 7.3 | 116.1 / 21.0 |
+| Wolf | 144 / 7.3 | 130.6 / 13.9 |
+| Companion | 144.1 / 7.4 | 120 / 20.8 |
+
+The single HTML is 11,108,496 bytes. V5 and the 4G campaign remain available. The silent recording uses scripted controls with manual camera lock.
+
+## 5B.2 — Ash Sentinels
+
+[Play V7](../output/builds/spirit-blade-v07.html) · [Scripted replay](../output/previews/ash-sentinels-v07.mp4) · [Guard assets and license](../assets/characters/ash-guard/README.md)
+
+- [x] Replace miniature Guardians in Ash Sentinels and The Cursed Hunt with three KayKit skeletons. Use a sword, shield, axe and crossbow. Schedule a single committed attack while others circle or reload. Keep retreat free and ground warning decals out of these encounters.
+- [x] Blend movement, hits and falls, add pushback, tune the camera and check the six attacks. The initial crossbow faced sideways, the sweep passed early and death froze at victory. Corrected the grip axis, contact samples and recovery clock. The first ambush now waits for the collapse before the wolf appears.
+- [x] Prepare a [Captain motion template](../assets/characters/captain/README.md) with 65 bones and nine actions. Model fitting and tests of the skinned Captain still require the owner's Tripo GLB. Captain is absent from V7.
+- [x] Test 30 and 60 FPS. The three-enemy run ended with 64 HP in 8.13 and 8.11 simulation seconds. The hunt reached the companion finish in 20.62 and 20.57 seconds. These are scripted tests. The silent ten-second replay uses Tab and an initial delay. Old combat, grounded retreat, weapon sockets, offline controls and wolf recovery retested.
+
+Chrome headless on Intel UHD, 300 measured frames after 60 warm-up frames, full effects. Package size 12,046,236 bytes. The group used 31 draws in the last sample. Avoid interpreting averages as sustained rates. The 1080p tail is uneven. Prefer Economy at 720p on this device. Auto stayed at 1080p on a short normal run and dropped to 720p when test frames were deliberately delayed.
+
+| Encounter | 720p FPS / p95 ms | 1080p FPS / p95 ms |
+| --- | ---: | ---: |
+| Ash Sentinels | 135.4 / 13.8 | 83.4 / 41.7 |
+| Guardian | 110.5 / 20.9 | 89.8 / 41.7 |
+
+## 5C — Travel, saves and physical actions
+
+- [x] Block out all six approaches from the PRD. Hide adjoining arenas at walking, jump and aerial camera heights. Measure loading, retreat and memory reclamation in M01 before dressing the routes.
+- [x] Isolate saves from v1–v3. Restore safe grounded checkpoints and story flags, test unavailable storage and rehearse interrupted transitions in G10.
+- [x] Remove obsolete prompts, quest flags, hints and collision gates together. For both F actions, align the hands, play contact and release, then restore control. Run I01 before recording final cameras.
+
+[Playable 5C blockout](../output/builds/journey-v01.html) · [Captures](../output/previews/journey-v01.jpg) · [M01, I01 and G10 evidence and commands](../story/README.md#5c--the-crossing). Verified in isolation. Repeat with combat and final art in 5D.
+
+## 5D — Convert the campaign in order
+
+Build each chapter with its connecting route. Check its single objective, enemy pressure, recovery and exit before moving on. Time each first run against the [pacing table](PRD.md#first-run-pacing).
+
+| Test | Arena | Playable milestone |
+| --- | --- | --- |
+| G01 | [Village review build](../output/builds/silent-village-v01.html) · [G01 passed, pacing open](environment/silent-village-v01.md) | Survive the attack and take either exit. Remove the inspection and key chain. Preserve nonlethal routes. |
+| G02 | [Whispering Forest](../output/builds/whispering-forest-v01.html) · [Review ready, pacing open](environment/whispering-forest-v01.md) | Let the player track, duel and recognize the wolf in continuous play. |
+| G03 | [The Forbidden Ruins](../output/builds/forbidden-ruins-v01.html) / [Review ready, pacing open](environment/forbidden-ruins-v01.md) | Cross under fire with Wolf Dash. Remove the puzzle and record locks. |
+| G04 | Prison | Fight to Lyra and release her with one animated action. Keep the pendant consistent across the reunion. |
+| G05 | Betrayal | Reveal both truths and fight the Captain. Allow victory without a mandatory spell. |
+| G06 | Guardian | Keep direct damage viable. Reward wrist hits and give a second chance after a missed opening. |
+| G07 | Escape | Evade pursuers, pull Lyra up and reach the ridge. Check fall recovery and one completion event. |
+
+## 5E — Cinematic production and English audio
+
+- [ ] Lock an animatic against the 24 [review beats](storyboard/gerhana/index.html). Budget 190 seconds. Use continuous character motion, staged camera moves, synchronized sound and a playable handoff. The paintings are composition references only.
+- [ ] Reconcile the [23 proposed takes](storyboard/gerhana/voice-v05.csv) with the old recordings. Record changed lines after timing review. Check caption duration, silent playback, audio levels and speaker identity.
+- [ ] Verify G08–G09. Watch, skip, pause, lose focus and reload each film. Restore the same world state and objective in every case.
+
+| v0.4 material | v0.5 edit | Budget |
+| --- | --- | ---: |
+| 01 | CS01 · Recut the 90-second opening source | 60 s |
+| 02–05 | Stage the chase, recognition and route in play | Live |
+| 06–07 | CS02 · Reunion | 25 s |
+| 08–09 | CS03 · Betrayal | 45 s |
+| 10 | CS04 · Awakening | 20 s |
+| 11–12 | Keep the climax and escape under player control | Live |
+| 13–14 | CS05 · Ending | 40 s |
+
+## 6 — Verification and optimization
+
+- [ ] Repeat C01–C03, M01, I01 and G01–G10 on the integrated build. Log version, device, quality, inputs, expected and observed results and the evidence path.
+- [ ] G11–G12. Check ZIP and extracted builds against 60 MB each, initial payload against 15 MB and skipped cold start against 10 seconds at 20 Mbps. Measure frame times on both laptop targets. Record peak transition cost separately.
+- [ ] G13. Run five uncoached first plays. Require four unaided finishes and a 20–30 minute median for finishers. Track skips, retries and confusing prompts. Adjust encounters and travel before adding any objective.
+
+## 7 — Release review
+
+- [ ] G14. Verify the current jam requirements, embedding, focus, audio unlock, rights, credits, AI disclosure and changes from the baseline. Retest the exact final package.
+- [ ] Attach size, hardware and playtest results to the handoff. Obtain owner approval before publishing.
+
+## Historical evidence
+
+<details>
+<summary>v0.4 milestones through 4G. Test IDs and remaining work here refer to the previous design.</summary>
 
 ## Stage 3.7 — Campaign and delivery foundation · Complete
 
@@ -146,40 +296,4 @@ The entrance now remains visible on both sides. The shoulder and camera arm stop
 - Chrome 159, Intel UHD. Initial shared-GPU result 4.02–5.14 FPS. With contention cleared, the final two 8.5-second pans excluding two warm-up seconds reached 142.33 and 142.94 FPS at 720p. Auto at 1920 × 1080 retained internal 720p, 136.32 and 143.10 FPS, p95 7.4 and 7.3 ms. No frame over 50 ms in those final samples. These tests cover the bridge and rescue approach, not the full ridge or thermal endurance.
 - Cold startup to control with skip at 20 Mbps and 30 ms took 8.64 s. Initial 10,598,047 bytes, extracted 15,803,324, ZIP 10,069,405. All ten files matched. SHA-256 9CE8F03B294FD453D64DF556DB0AE0791F95B235418ECDBF91D6A723F57E4A67. Offline review verified 13 images, both views and slider.
 
-## Stage 5 — Cinematics and English audio
-
-Begin casting and rig tests while building 4A. Finish each scene with its chapter.
-
-- **3D** — block cameras with the actual gameplay rigs. Reuse the ridge for opening and closing. Test both sibling sightlines, the Captain’s sword and Guardian impact readability.
-- **Motion comic** — separate character, background, effects and masks for CS01, CS07, CS09, CS11, CS13 and CS14. Check silhouette continuity, reduced motion and handoff frames. Composite at runtime. Keep raw sheets outside the ZIP.
-- **Voice** — audition one English sample per speaking role. Lock pronunciation and voice IDs before rendering the 29 takes. Log rights and costs. Review consonants, emotion and names. Edit silence, normalize, compress and align subtitles. Store the whistle separately. Never voice the lab record, cues or speaker labels.
-- **Integration** — a scene manifest maps panel, trigger, clip, subtitle, duration, camera, preload and completion. CS09 shares 35 s across two panels. Test a missing clip, every skip and blur during playback. Complete G08–G09 with evidence.
-
-## Stage 6 — Optimization and verification
-
-| Shipped content | Total MB | Included in first load, MB |
-| --- | ---: | ---: |
-| HTML, code, UI, fonts and effects | 3 | 2 |
-| Zafu, both wolves and shared animation | 9 | 5 |
-| Lyra, Captain, villagers, cultists and Guardian | 12 | 2 |
-| Environment geometry, lighting and textures | 16 | 3 |
-| Layered motion comic art and masks | 6 | 1 |
-| English voice clips | 3 | 0.3 |
-| Music, ambience, whistles and effects | 6 | 1.2 |
-| Reserve for integration | 5 | 0.5 |
-| **Maximum** | **60** | **15** |
-
-Use decimal MB. Initial bytes are included in the package cap. Keep the 5 MB reserve unassigned. Report actual bytes alongside targets at each milestone. If over budget, deduplicate rigs and textures, trim unused audio, compress the largest assets and defer later chapters. Never solve an extracted-size overrun by changing ZIP compression alone.
-
-- [ ] G10–G11. Test legacy storage, restart, browser-only assets, failed lazy loads, a cold cache and the complete package. Require both ZIP and extracted sizes ≤60 MB and startup ≤15 MB.
-- [ ] G12. Record device, browser, resolution, preset, median FPS, p95 frame time and capture for each hardware scene. Headless rendering does not establish GPU performance.
-- [ ] G13. Observe five first-time players. Record chapter splits, scene time, retries, optional detours and skips. Ask when they recognized the tracks and why Lyra accepted the mark. Fix unclear clues before adjusting enemy health.
-- [ ] Repeat G01–G13 after final asset substitution. Attach build hash, test steps, expected result, actual result and evidence.
-
-## Stage 7 — Release review
-
-Planning targets carried forward from the project calendar, in WIB. Aim for the full route by 29 December 2026, integration and playtests on 30–31 December, a candidate by 2 January 2027 and review on 3 January. The recorded jam cutoff is 4 January 2027 at 11:00 WIB. Recheck the event page before submission. These dates are estimates. New rigs, voice licensing and companion behavior are schedule risks.
-
-If time is tight, cut optional lore, reuse layouts and simplify facial animation. Protect the mirror confession, the playable whistle response, the ending, all English accessibility cues and the budget. Do not label an unfinished encounter as complete.
-
-G14 requires a dated asset ledger, human and AI contributions, redistribution rights, credits and proof of new content. Keep a local release ZIP, screenshots, test log and size report. With owner authorization, test the itch.io draft embed and verify input, fullscreen, loading and audio before submission.
+</details>

@@ -36,3 +36,13 @@ Setelah posisi vertex yang berimpit disatukan dengan pembulatan enam desimal, se
 2. Pisahkan atau bangun ulang dua kristal, Hollow Core dan Eclipse Ring agar status serta efeknya dapat diatur sendiri. Cek siluet lingkaran dari samping dan pertemuannya dengan rambut.
 3. Uji kompresi tekstur terlebih dahulu. Normal map sendiri memakai 9.967.468 byte. Bandingkan detail wajah, tepi emas dan kristal terhadap render master pada jarak kamera duel.
 4. Ukur ukuran ekspor dan waktu muat. Sasaran 2–4 MB untuk GLB runtime masih berupa estimasi. Jangan sertakan master atau gambar referensi dalam paket game.
+
+## Guardian v02 · Referensi Tripo
+
+Konsep tubuh penuh dibuat dengan OpenAI ImageGen dari referensi depan v01. Nama sisi mengikuti arah wajah di gambar. Gunakan [depan](concepts-v2/guardian-v02-front.png), [kanan](concepts-v2/guardian-v02-right.png), [belakang](concepts-v2/guardian-v02-back.png) dan [kiri](concepts-v2/guardian-v02-left.png) untuk satu model tanpa senjata. GLB v01 tetap aktif. Rig v02 tersedia untuk arena 5A.
+
+### Master v02
+
+[GLB asli pengguna](hasil/guardian-v02.glb) dari Tripo, ekspor Wpwy3KloNXIuZSJGNu2a.glb. Ukuran 20.547.920 byte. glTF 2.0, KHR_mesh_quantization, 13.307 vertex, 19.846 segitiga, satu material dan tiga gambar tertanam. Belum ada skin atau animasi. Master sudah diterima. Build 4G tetap memakai V1. [Rig V2](runtime/guardian-rig-v02.glb) dipakai di arena 5A v02. [Script rig](../../../story/rig-guardian.py) memasang 20 tulang dan bobot kulit serta mengecilkan tekstur. [Gerakan](../../../story/blade-fighter.js) dihasilkan saat bermain. GLB tidak menyertakan klip animasi. [Pilihan senjata](../../../docs/karakter/guardian.md#senjata-guardian-v2).
+
+[Spirit Blade V4 poses](animations/guardian-combat-v04.bin) · [Sources and rebuild](../../../story/README.md#animation-sources). Used only in the standalone trial.

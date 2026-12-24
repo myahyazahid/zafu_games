@@ -51,3 +51,7 @@ Naskah saat ini langsung masuk CS11 setelah kristal kedua pecah. Uji fase dada d
 - [x] Lepaskan E di antara dua denyut. Ulangi hanya denyut, dengan kedua kristal tetap pecah.
 - [x] Mainkan tanpa suara. Bayangan tinju, celah gelombang, dua denyut dan sasaran terakhir harus terbaca.
 - [x] Bandingkan hasil menonton dan melewati CS10 serta CS11. Pastikan kontrol kembali dan transisi ke Escape hanya terjadi sekali.
+
+## Senjata Guardian V2
+
+Pilihan pengguna untuk [Guardian tubuh penuh](../../assets/characters/guardian/hasil/guardian-v02.glb) adalah [Magma-Forged Hook Sword](https://sketchfab.com/3d-models/free-magma-forged-hook-sword-fantasy-sword-3e6fba48a13e4bd9b3335bc6451d21a1) karya nodgerty di Sketchfab, sekitar 5.300 segitiga, CC Attribution. [Kedua pedang dan kredit](../../assets/environment/spirit-blade/README.md) sudah tersedia di arena uji 5A v02. Pedang Guardian mengikuti titik GripR.

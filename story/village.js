@@ -6,7 +6,7 @@ import en from './en.json'
 import {masonry} from './village-assets.js'
 
 // Village art is batched by moving part. Coordinates match the v3 save anchors.
-export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,cyl},{materials,place}){
+export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,cyl},{materials,place},yard=false,lookout=null){
  const V=T.Vector3,wood=0x75432c,char=0x392931,ash=0x69565a,iron=0x393440,brass=0xe6a441
  const root=new T.Group(),smith=relics()
  const {block,finish}=masonry(materials)
@@ -63,10 +63,10 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
  }
  function wall(x,z,w,d){walls.push([x-w/2-.29,x+w/2+.29,z-d/2-.29,z+d/2+.29])}
  // Burned timber houses with exposed trusses, shattered windows and chimneys.
- const district=await town(root,ground,shade,materials,wall)
+ const district=await town(root,ground,shade,materials,wall,yard)
  const fires=[]
  for(const side of [-1,1])for(const [i,z] of [28,35,42,49].entries()){
-  const x=side*(i===2?10:8.8),y=ground(x,z),h=4.95+.27*Math.cos(z)
+  const x=side*(yard&&side<0&&i<2?13:i===2?10:8.8),y=ground(x,z),h=4.95+.27*Math.cos(z)
   const w=2.9
   wall(x,z,w*2,5.4)
   solid(x,y+h/2,z,6.07,h+.6,5.61)
@@ -202,10 +202,15 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
  // Stockade and double gate.
  const gy=ground(0,22.5)
  const doorBounds=solid(0,gy+2,22.5,3.2,4,.68)
- for(const side of [-1,1])solid(side*8,gy+1.7,22.5,12.8,3.9,.55)
+ solid(8,gy+1.7,22.5,12.8,3.9,.55)
+ if(yard){
+  solid(-3.44,gy+1.7,22.5,3.68,3.9,.55)
+  solid(-11.5,gy+1.7,22.5,5.8,3.9,.55)
+ }else solid(-8,gy+1.7,22.5,12.8,3.9,.55)
  for(const s of [-1,1]){
   for(let i=0;i<28;i++){
    const x=s*(2.2+i*.44)
+   if(yard&&Math.abs(x+7)<1.85)continue
    plank(i%2?wood:char,x,gy+1.4,22.5,.42,3.4+Math.sin(i)*.21,.38)
   }
   plank(ash,s*1.98,gy+2,22.5,.75,4.7,.76)
@@ -273,7 +278,7 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
   for(const y of [.4,.53,1.19])plank(0xa3784a,x,knot.y+y,33,.168,.046,.168)
  }
  beam([3,knot.y+1.2,33],[-2,knot.y+1.2,33],.12)
- batch(district.ruin)
+ batch(district.ruin).visible=!yard
  beam([-1.85,ground(-1.85,36.7)+1.3,35.3],knot.toArray(),.044,0xd49c58)
  beam(knot.toArray(),[0,knot.y+1.2,33],.05,0xd49c58)
  const rope=batch(),binding=smith.binding()
@@ -285,14 +290,18 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
  const glint=new T.Sprite(new T.SpriteMaterial({map:shade,color:0xffbb38,transparent:true,opacity:.32,depthWrite:false,blending:T.AdditiveBlending}))
  glint.position.set(0,.16,0);glint.scale.setScalar(.85);key.add(glint)
  // Two unarmed villagers. Their charge can shove the player back but never causes damage.
- const people=[0,1].map(i=>villager(root,i,shade))
+ const neighbor=yard?(lookout||villager(root,0,shade)):null
+ if(lookout)root.add(lookout.body)
+ let shutterTime=-1
+ const people=yard?[]:[0,1].map(i=>villager(root,i,shade))
  const smoke=new T.BufferGeometry(),pts=new T.BufferAttribute(new Float32Array(fires.length*16*3),3)
  smoke.setAttribute('position',pts)
  const plume=new T.Points(smoke,new T.PointsMaterial({map:shade,size:3.6,color:0x453944,opacity:.33,transparent:true,depthWrite:false}))
  plume.frustumCulled=false;district.ruin.add(plume)
  let ringing=4,roll=0,open=0,charge=0,cool=0,warned=false
  function reset(flags){
-  ringing=4
+  ringing=yard?0:4
+  if(yard){shutterTime=-1;roll=open=1;return}
   roll=flags.includes('cart')?1:0;open=flags.includes('gate')?1:0
   charge=cool=0;warned=false
  }
@@ -306,8 +315,9 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
   }
   for(const rect of walls)block(...rect)
   block(1.7,4.26,45.6,47.32)
-  block(-2.92,-.79,cart.position.z-1.78,cart.position.z+1.78)
-  block(2.42,3.27,32.56,33.44)
+  if(!yard)block(-2.92,-.79,cart.position.z-1.78,cart.position.z+1.78)
+  if(!yard)block(2.42,3.27,32.56,33.44)
+  if(yard&&Math.abs(p.x+7)<1.34)return
   if(locked||open<.85)p.z=Math.max(23.2,p.z)
   else if(Math.abs(p.x)>1.25&&p.z>21.8&&p.z<23.2){
    if(oz>=23.2)p.z=23.2
@@ -336,10 +346,10 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
   glow.intensity=3+.31*Math.sin(t*11)+.17*Math.sin(t*17)
   if(!root.visible)return
   const village=run.id==='village',cut=run.flags.includes('cart')
-  kitchen.visible=p.z>32&&p.z<48
+  kitchen.visible=p.z>30&&p.z<47.75
   district.update(t,false,p.z)
   shutter.position.x=0
-  cart.visible=true;rope.visible=!cut
+  cart.visible=!yard;rope.visible=!cut&&!yard
   key.visible=code==='key'
   key.position.set(-4.76,ky+1.52+.055*Math.sin(3*t),40)
   key.rotation.set(.08,Math.atan2(p.x+4.76,p.z-40)+.24*Math.sin(2*t),-.35)
@@ -350,7 +360,7 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
   else halo.position.set(.28,gy+1.4,23.03)
   halo.scale.setScalar(1+.1*Math.sin(t*4))
   if(cut)roll=Math.min(1,roll+dt/1.22)
-  if(run.flags.includes('gate')){
+  if(yard||run.flags.includes('gate')){
    if(!open)ringing=0
    open=Math.min(1,open+dt*1.25)
   }
@@ -366,6 +376,20 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
    pts.setXYZ(i,x+a*3+Math.sin(i+t)*.6,y+8*a,z+Math.cos(i)*.54)
   }
   pts.needsUpdate=true
+  if(yard){
+   if(p.z<50&&shutterTime<0)shutterTime=t
+   const elapsed=shutterTime<0?0:t-shutterTime
+   const slam=T.MathUtils.smoothstep(elapsed,.25,.53)
+   shutter.position.x=1.95*(1-slam)
+   neighbor.body.visible=slam<1
+   if(neighbor.body.visible){
+    neighbor.body.position.set(3.12,base+.14,46.33-.38*slam)
+    neighbor.body.rotation.y=-.42-.34*slam
+    if(lookout)lookout.react(t,elapsed,slam,p)
+    else neighbor.pose(t,false,0,true)
+   }
+   return
+  }
   const danger=code==='cart'&&p.z<38&&p.z>28
   if(danger&&!warned){message(en.alley,3);warned=true}
   charge=danger?(charge+dt)%3.9:0
@@ -400,5 +424,5 @@ export async function makeVillage(scene,ground,shade,{add,branch,flush,box,ico,c
   cart.visible=rope.visible=!intact
   people.forEach(({body})=>body.visible=false)
  }
- return {cameraLimit,reset,update,inspect,memory,limit,aim,knot,get open(){return open},get roll(){return roll}}
+ return {people,cameraLimit,reset,update,inspect,memory,limit,aim,knot,get open(){return open},get roll(){return roll}}
 }

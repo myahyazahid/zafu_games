@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // One reusable, faceted cedar. Each tier has overlapping, drooping sprays,
 // with shaded undersides and lighter tips. No transparent billboard layers.
-export function pines(parent,ground,blockers,shade){
+export function pines(parent,ground,blockers,shade,trail=null){
  let seed=706
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  const V=T.Vector3,polar=(a,r,h)=>new V(r*Math.cos(a),h,r*Math.sin(a))
@@ -52,6 +52,7 @@ export function pines(parent,ground,blockers,shade){
  function tree(x,z,k){
   trees.push([x,ground(x,z)-.16,z,k*(.83+rand()*.4),k,[0xe2f9f7,0xafcde7,0xb7ddd3][trees.length%3],rand()*6])
  }
+ if(trail){for(const [x,z,k] of trail)tree(x,z,k)}else{
  for(let j=0;j<51;j++){
   const a=j*2.4,r=16+rand()*4,x=-50+r*Math.cos(a),z=6+r*Math.sin(a)
   if(x>-41&&z>10||z<0&&x>-55)continue
@@ -61,6 +62,7 @@ export function pines(parent,ground,blockers,shade){
   for(let j=0;j<11;j++)tree(-14-j*2,16+s*(4.18+rand()*.75),.8+rand()*.82)
   for(let j=0;j<13;j++)tree(s*(5.7+rand()*5),13-j*1.84,.88+rand()*.72)
   tree(3.96*s,18.75,1.24)
+ }
  }
  plant(geometry(),trees)
  for(let k=0;k<10;k++){
@@ -78,6 +80,9 @@ export function pines(parent,ground,blockers,shade){
   if(x<-34&&z>14&&z<18)size*=.32
   plants.push([x,ground(x,z)-.045,z,size,size*(.7+rand()*.6),rand()<.22?0xfd913c:0xd4f4cd,rand()*6])
  }
+ if(trail){
+  for(const [x,z] of trail)for(let j=0;j<6;j++)fern(x+Math.sin(j)*1.04,z+Math.cos(j)*1.04,.36+rand()*.72)
+ }else{
  for(const {x,z,r} of blockers)for(let j=0;j<26;j++)fern(x+Math.sin(j)*r*.98,z+Math.cos(j)*r*.98,.34+rand()*.84)
  for(let j=0;j<225;j++){
   const a=rand()*6.28,r=10+rand()*5
@@ -87,6 +92,7 @@ export function pines(parent,ground,blockers,shade){
   fern(s*(1.72+rand()*2.8),21-rand()*16,.43+rand()*.6)
   fern(-3-rand()*32,16+s*(1.58+rand()*2.4),.24+rand()*.83)
  }
+ }
  plant(geometry(),plants)
  // Copper leaves and weathered votives flank the roots outside the dodge lane.
  const litter=[]
@@ -95,7 +101,9 @@ export function pines(parent,ground,blockers,shade){
  for(let i=0;i<950;i++){
   const x=i<320?rand()*5-2.5:-60+rand()*24,z=i<320?rand()*12+9:rand()*21-2
   const r=.048+rand()*.115
-  litter.push([x,ground(x,z)+.035,z,r,r,rand()<.4?0x97605b:0xffe9a3,rand()*6])
+  const [a,b]=trail?trail[i%trail.length]:[x,z]
+  const u=trail?a+(rand()-.5)*5:a,v=trail?b+(rand()-.5)*5:b
+  litter.push([u,ground(u,v)+.035,v,r,r,rand()<.4?0x97605b:0xffe9a3,rand()*6])
  }
  plant(geometry(),litter)
  // Contact shading beneath the trees and outcrops.

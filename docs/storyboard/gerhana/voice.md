@@ -1,6 +1,6 @@
 # English voice and subtitle script · v0.4
 
-[Visual storyboard](index.html) · [Cut timing and captions](alur.md) · [Recording CSV](voice.csv)
+[Visual storyboard](index-v04.html) · [Cut timing and captions](alur-v04.md) · [Recording CSV](voice.csv)
 
 Use an English AI voice for every spoken line. Speak only the final column. Subtitle text matches the approved take. Speaker names are separate UI labels. P numbers identify panels. Play indicates an in-game line. Trigger in panel order, once per story event. Time each subtitle to the rendered clip during integration.
 

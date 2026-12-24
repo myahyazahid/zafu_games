@@ -1,6 +1,36 @@
 # Status Zafu
 
-**Versi kerja v0.4 · Stage 4G — The Final Escape.** Acuan tahap ini berasal dari [panduan game](../story/README.md) dan [catatan uji](TAHAPAN.md). Angka 3.7 menandai fondasi kampanye. Pekerjaan film pembuka 3.8 berjalan terpisah.
+**5D G03** - [The Forbidden Ruins](../output/builds/forbidden-ruins-v01.html) / [Gallery](../output/previews/forbidden-ruins-v01.html) / [Audit](environment/forbidden-ruins-v01.md). Standalone through Temple Stairway. Private review only. First-player pacing remains open.
+
+**5D · G02** — [Whispering Forest](../output/builds/whispering-forest-v01.html) · [Gallery](../output/previews/whispering-forest-v01.html) · [Audit](environment/whispering-forest-v01.md). Standalone through Misty Canyon. Private review only. First-player pacing remains open.
+
+**G01 V11** - [The Silent Village](../output/builds/silent-village-v11.html) · [Staged 10-second preview](../output/previews/village-release-v01.mp4). Each cursed villager has 42 HP. At zero, smoke rises and the villager collapses, breathes and stays down until reset. Both can still be bypassed. A [Quaternius civilian](../assets/characters/village-cast/README.md) watches from the shutter. Walking and sprinting remain silent. Private review only while combat audio rights are unresolved.
+
+**G01 V10** - [The Silent Village](../output/builds/silent-village-v10.html). Walking and sprinting are silent. V9 combat, voices, music and ambience are preserved. Private review only.
+
+**G01 V9** - [The Silent Village](../output/builds/silent-village-v09.html) / [Combat mix](../output/previews/village-cast-v06.mp4) / [Ambience study](../output/previews/village-ambience-v01.mp3). Offline, private review. The 40-second study uses an accelerated route and +6 dB monitoring gain.
+
+**G01 V8** - [The Silent Village](../output/builds/silent-village-v08.html) / [Gameplay with voices](../output/previews/village-cast-v05.mp4) / [27 selected takes](../output/previews/sound-room-v04.html). Private review only. Keep AMVs and third-party voices local.
+
+**G01 V7** - [The Silent Village](../output/builds/silent-village-v07.html) / [Metal combo preview](../output/previews/village-combat-sfx-v03.mp3). Red knight contacts 02 and 62, parry 01. Private AMVs review only.
+
+**G01 V6** - [The Silent Village](../output/builds/silent-village-v06.html) / [Spirit Blade comparison](../output/previews/spirit-blade-ab-v01.mp3) / [Full mix](../output/previews/village-combat-sfx-v02.mp3). V5 starts at 0 s and V6 at 6 s in the comparison. Private AMVs review only.
+
+**G01 V5** - [The Silent Village](../output/builds/silent-village-v05.html) / [Combat video](../output/previews/village-cast-v04.mp4) / [19-second audio test](../output/previews/village-combat-sfx-v01.mp3). Private AMVs review build. Confirm audio rights before publication.
+
+**G01 V4** - [The Silent Village](../output/builds/silent-village-v04.html) / [Combat and sound preview](../output/previews/village-cast-v03.mp4). Efek tebasan, percikan, audio lokal dan perbaikan kamera. Tekan M untuk audio.
+
+**G01 V3** - [The Silent Village](../output/builds/silent-village-v03.html) / [Combat preview](../output/previews/village-cast-v02.mp4) / [Animation sources](../assets/characters/village-cast/README.md#v3-motion). Empat penyergapan bertahap, dua serangan dari atas. Pilih Enter the village untuk mulai dari desa.
+
+**G01 V2** · [Mainkan](../output/builds/silent-village-v02.html) · [Rekaman combat](../output/previews/village-cast-v01.mp4) · [Model dan atribusi](../assets/characters/village-cast/README.md). Empat karakter baru, 13,22 MB. Build V1 tetap tersedia.
+
+**5D · G01 siap direviu.** [The Silent Village · G01](../output/builds/silent-village-v01.html) · [Galeri](../output/previews/silent-village-v01.html) · [Audit](environment/silent-village-v01.md). Build terpisah berhenti di pintu hutan. Dua rute lolos tanpa membunuh warga. Target durasi pemain baru belum terverifikasi. G02 dilanjutkan dalam build terpisah di atas.
+
+**5C selesai sebagai prototipe terpisah.** [The Crossing · 5C](../output/builds/journey-v01.html) · [Preview](../output/previews/journey-v01.jpg) · [Build dan pengujian](../story/README.md#5c--the-crossing). Tujuh area, enam penghubung, checkpoint dan dua aksi Lyra bisa diuji. Combat per chapter, aset final dan Captain masuk tahap berikutnya.
+
+**Rancangan v0.5 · Spirit Blade.** [PRD](PRD.md) · [Storyboard](storyboard/gerhana/index.html) · [Tahapan](TAHAPAN.md). Delapan masukan sudah masuk desain. [Arena uji 5B.2](../output/builds/spirit-blade-v07.html) bisa dimainkan terpisah. Kampanye tetap v0.4.
+
+**Versi kerja v0.4 · Stage 4G — The Final Escape.** Acuan tahap ini berasal dari [panduan game](../story/README.md) dan [catatan uji](TAHAPAN.md). Angka 3.7 menandai fondasi kampanye. Simpan materi pembuka 3.8 sebagai sumber untuk potongan 60 detik.
 
 | Bagian | Kondisi yang perlu diketahui |
 | --- | --- |
@@ -14,7 +44,7 @@
 | Cermin | [Galeri 4E](../output/previews/mirror-v04.html) · Jejak roh, dua petunjuk, ingatan dan duel Captain. Skor mandiri 96,25/100. Intel UHD Auto 62,6–66,6 FPS di dua titik dengan resolusi internal 720p. Waktu mulai 8,35 detik dengan skip. |
 | Guardian | [Galeri 4F](../output/previews/guardian-v04.html) · G06 lulus di kedua urutan tangan. Auto Intel UHD 87,6–88,7 FPS pada 720p internal, satu frame 76,4 ms. Skor mandiri 96,25/100. ZIP 10,02 MB. |
 | Pelarian | [Galeri 4G · spoiler ending](../output/previews/escape-v04.html) · G07 lulus. Intel UHD Auto 136,3–143,1 FPS pada 720p internal di dua titik jembatan saat GPU tidak sibuk. Skor mandiri 96,25/100. ZIP 10,07 MB. |
-| Pekerjaan selanjutnya | Tahap 5 · peninjauan sinematik dan suara, termasuk penggantian pembuka 3.8. Uji durasi bermain dan performa sepanjang kampanye. Target gameplay 78 detik untuk 4G belum divalidasi. |
+| Pekerjaan selanjutnya | Uji rasa combat 5A dengan pemain dan cek RTX. Lanjut 5B untuk variasi musuh, duel serigala dan companion. |
 
 ## Menjaga status tetap akurat
 

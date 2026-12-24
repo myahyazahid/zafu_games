@@ -14,3 +14,8 @@ __pycache__/
 /output/Zafu-Guardian-A.zip
 /output/Zafu-Pilihan-Aset.html
 /output/ai-jam-6-theme.png
+
+# Private audition with embedded third-party voice recordings
+/output/previews/sound-room-v03.html
+/output/previews/sound-room-v04.html
+/output/previews/village-voices-v01.mp3

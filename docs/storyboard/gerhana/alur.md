@@ -1,184 +1,181 @@
-# ZAFU · Wild Odyssey — Two Short Whistles
+# ZAFU · Wild Odyssey — Two Short Whistles · v0.5
 
-[Visual review](index.html) · [Voice script](voice.md) · [Requirements](../../PRD.md) · [Roadmap](../../TAHAPAN.md)
+[Review visually](index.html) · [English recording list](voice-v05.csv) · [Requirements](../../PRD.md) · [Roadmap](../../TAHAPAN.md) · [Playable version script](alur-v04.md)
 
-**Story draft v0.4.** Zafu follows the tracks of the beast he believes took his sister. They lead him back to his own door.
+**Direction.** Play close to Zafu’s shoulder. Let the Spirit Blade pull his weight forward. Follow the hips through a rising slash and widen before a sweep. Cool turquoise arcs identify the player, amber silhouettes warn of impact and violet belongs to the curse. Preserve a readable enemy silhouette when trails overlap. Keep both wolves scarf-free. The companion is a real gray animal. The beast in the memory is Zafu.
 
-| Chapter | First run | Play | Scenes | Save ID |
-| --- | --- | --- | --- | --- |
-| 1. The Silent Village | 00:00–04:00 | 03:30 | 00:30 | `village` |
-| 2. The Hunted | 04:00–08:00 | 03:39 | 00:21 | `forest` |
-| 3. The Forbidden Ruins | 08:00–12:00 | 03:48 | 00:12 | `ruins` |
-| 4. The Prisoner | 12:00–16:00 | 03:30 | 00:30 | `prison` |
-| 5. The Betrayal | 16:00–20:00 | 03:00 | 01:00 | `mirror` |
-| 6. The Hollow Guardian | 20:00–25:00 | 04:30 | 00:30 | `guardian` |
-| 7. Escape | 25:00–27:00 | 01:18 | 00:42 | `escape` |
-| Total | 27:00 | 23:15 | 03:45 | complete |
+**Editing.** Five continuous, skippable, fully animated scenes. Times in the panels are relative to their film. CS03 and CS05 each span two panels. Play cues keep the player camera and movement except for short physical actions. Lines are spoken in English. Brackets mark sound captions. Earlier paintings establish mood and character identity only. The new actions below govern blocking.
 
-## Cinematic edit
-
-| ID | Title | Panel | Seconds | Treatment | State after playback or skip |
-| --- | --- | --- | ---: | --- | --- |
-| CS01 | The Awakening | 01 | 20 | Comic → 3D | Stand at the forest edge |
-| CS02 | The Burning Village | 02 | 10 | 3D | Inspect the house |
-| CS03 | Something Is Watching | 04 | 6 | 3D | Resume tracking before the pounce |
-| CS04 | The Wolf’s Gift | 06 | 15 | 3D | Wolf safe, pendant acquired |
-| CS05 | First Transformation | 08 | 12 | 3D + VFX | Unlock E and Q, enter spirit form |
-| CS06 | Finding Lyra | 10 | 20 | 3D | Lyra joins at the inner door |
-| CS07 | The Hidden Curse | 11 | 10 | Comic | Pendant returned, chalk route visible |
-| CS08 | The Betrayal | 13 | 25 | 3D | Captain identified, mirror puzzle active |
-| CS09 | The Forgotten Night | 14–15 | 35 | Comic | Both memories logged, Captain vulnerable |
-| CS10 | Guardian Awakens | 17 | 15 | 3D + VFX | Start the first attack telegraph |
-| CS11 | The Beast Within | 20 | 15 | 3D → comic | Wait for the playable E hold |
-| CS12 | The Final Escape | 22 | 10 | 3D | Both siblings at the first arch |
-| CS13 | A New Dawn | 23 | 25 | 3D → comic | Continue to CS14 |
-| CS14 | The Last Blink | 24 | 7 | Comic + VFX | Show credits once |
-
-A panel represents a sequence of actions. Time spent aiming, moving or responding to prompts belongs to play. CS09 is a single 35-second flashback across panels 14 and 15. Inspect the mirror before it plays. CS11 ends before the interactive whistle response. Skipping a sequence never performs a required input for the player.
-
-## Visual continuity
-
-Keep the gray messenger wolf unadorned. Ivory fur, amber eyes and mint light identify the playable Spirit Wolf. Violet eyes and a dark silhouette identify the uncontrolled beast. Only human Zafu wears the red scarf. Lyra wears blue. Track the pendant from the gray wolf to Zafu, then back to Lyra at the prison. The broken tower stays broken. The final sunrise brings accountability, not a magically repaired village.
-
-The four contact sheets are concept references. Follow the written shot notes for details still missing in the art. Read each sheet left to right, top to bottom. [01–06](sheet-1.png) · [07–12](sheet-2.png) · [13–18](sheet-3.png) · [19–24](sheet-4.png)
+| Chapter | Clock | Play | Film | Objective |
+| --- | --- | ---: | ---: | --- |
+| 1. The Silent Village | 00:00–04:00 | 03:00 | 01:00 | Survive and leave the village. |
+| 2. The Cursed Hunt | 04:00–08:00 | 04:00 | 00:00 | Hunt the Shadow Wolf. |
+| 3. The Forbidden Ruins | 08:00–11:00 | 03:00 | 00:00 | Reach the underground temple. |
+| 4. The Prisoner | 11:00–15:00 | 03:35 | 00:25 | Rescue Lyra. |
+| 5. The Betrayal | 15:00–19:00 | 03:15 | 00:45 | Defeat the Captain. |
+| 6. The Hollow Guardian | 19:00–24:00 | 04:40 | 00:20 | Defeat the Hollow Guardian. |
+| 7. The Final Escape | 24:00–27:00 | 02:20 | 00:40 | Get Lyra out and return to the ridge. |
+| **Total** | **27:00** | **23:50** | **03:10** | First run with all five films |
 
 ## 1. The Silent Village
 
-**Find Lyra and get out of the village.** Zafu wakes with no memory of last night. Deep gouges run from his family home to the fallen bell tower. The one neighbor who recognizes him bolts the door.
+The Captain welcomes Zafu home. Hours later the village is burning and Lyra is gone.
 
-### [01 · Tracks in the Ash](index.html#panel-01)
+**Objective** — Survive and leave the village.
 
-**CS01 · The Awakening · Comic → 3D · 20s**
+**Opposition** — Corrupted Villagers · Eclipse Soldiers
 
-Start in darkness. Cut between a hand reaching through smoke and a huge paw print. Match the hand to Zafu’s trembling fingers. Pull back into the chase camera.
+### [01 · The road home](index.html#panel-01)
 
-**Player action** — Look around, press F to stand and follow the prints home. Leave the largest print in view when control returns.
+**CS01 · Opening · 00–60 s**
 
-> Lyra: Zafu! Wake up!
+0–12 follow the medicine cart. 12–22 two whistles correct a wrong turn. 22–32 the Captain sees the scar. 32–46 a cup drops, a shadow crosses the kitchen, then fire. 46–60 match the scar to Zafu waking on the ridge.
+
+**Action and handoff** — Hand control back facing the street. The wolf’s identity stays hidden. Skip establishes the same missing sister and signal.
+
+> Lyra: Of course you did, big brother.
+>
+> Captain: How’s the hand?
 >
 > Zafu: Lyra? Where are you?
->
-> [A heartbeat slows.]
 
-### [02 · The Broken Door](index.html#panel-02)
+### [02 · Outward splinters](index.html#panel-02)
 
-**CS02 · The Burning Village · 3D · 10s**
+**Play**
 
-Frame the splintered door from the shoulder. Its hinges point outward. Red fabric hangs from the inside of the frame.
+Run past a door torn out from inside. A neighbor recognizes Zafu, recoils and slams a shutter while the camera stays behind him.
 
-**Player action** — Inspect the hinges and collect the gate key from the kitchen. The broken tower marks the way out.
+**Action and handoff** — A soldier lunges across the street. Close with a moving slash, dodge past his shield and counter. No inspection stop.
 
 > Villager: Lock it. Don’t let him back in.
->
-> [A bolt slides shut.]
 
-### [03 · The Last Alley](index.html#panel-03)
+### [03 · The open road](index.html#panel-03)
 
-**Gameplay**
+**Play**
 
-Widen as two villagers with violet eyes cut off the alley. Keep the cart rope above their shoulders in frame.
+The broken bell tilts over a fork. A possessed villager swings wide as a second soldier cuts off the straight path.
 
-**Player action** — Dodge with Shift. Shoot the rope with J or left click to roll the cart between you and the crowd. Use F at the gate. No kills required.
+**Action and handoff** — Circle through the bakery yard or press through the soldiers. Leave without killing a villager. The open gate frames the pass.
 
 > Zafu: Two short whistles. That’s her.
->
-> [A bell rings once. Two short whistles answer.]
 
-**Transition** — Beyond the barricade, two short whistles sound from the woods. Only Lyra knows their childhood call.
+**Transition** — A Mountain Pass switchback takes the bell tower out of view before the pine line appears.
 
-## 2. The Hunted
+## 2. The Cursed Hunt
 
-**Follow the whistles and free the wolf.** A gray wolf stalks Zafu through the pines. Each time the thorns on its back tighten, the animal lunges against its will.
+A gray wolf carries Lyra’s crescent in its collar. Black smoke closes over its eyes each time it attacks.
 
-### [04 · Among the Pines](index.html#panel-04)
+**Objective** — Hunt the Shadow Wolf.
 
-**CS03 · Something Is Watching · 3D · 6s**
+**Opposition** — Shadow Wolves · Forest Stalkers · Cursed Wolf
 
-Track low past a torn scrap of cloth. A pair of eyes moves against the direction of travel.
+### [04 · The ambush](index.html#panel-04)
 
-**Player action** — Follow the cloth markers. Examine Lyra’s boot prints beside the paw prints. Use bending branches as a visual cue when sound is off.
+**Play**
 
-> Zafu: She was walking beside you.
->
-> [A branch snaps behind you.]
+A branch shakes above the player. A stalker drops behind the trail while smaller wolves fan out ahead. Leave a clear sidestep lane.
 
-### [05 · Three Knots](index.html#panel-05)
+**Action and handoff** — Move through the stand of trees. Parry a lunge or use a trunk to split the pack. A larger gray wolf crosses the path.
 
-**Gameplay**
+> [Paws on wet leaves. A collar rattles.]
 
-Show a violet pulse traveling from the roots to the wolf. Give the player a clear view of the first knot before the pounce.
+### [05 · The duel](index.html#panel-05)
 
-**Player action** — Bait a lunge behind a rock. Dodge, change angle and break all three root knots. Hitting the wolf cannot kill it or advance the fight.
+**Play**
 
-> Zafu: Hold still. I can get those off you.
->
-> [Vines pull tight.]
+The gray wolf lowers a shoulder before a pounce. Its claws rake twice, then a scraping forepaw signals a straight charge. Stay low and let the player turn.
 
-### [06 · A Keepsake](index.html#panel-06)
+**Action and handoff** — Strike the wolf directly. A late dodge exposes its flank. At the last stagger, break the curse and prevent a lethal hit. No crystal targets.
 
-**CS04 · The Wolf’s Gift · 3D · 15s**
+> [Two claw strikes. A long breath before the charge.]
 
-The freed wolf drops the crescent into Zafu’s palm. Let the sound of metal against leather break the silence.
+### [06 · Recognition](index.html#panel-06)
 
-**Player action** — Press F to open the pendant and hear Lyra’s message. Fit it into the door, then take it back. The wolf stays outside.
+**Play · companion unlock**
 
-> Lyra: If you find my brother, bring him to me.
->
-> [Lyra’s voice echoes from the pendant.]
+The crescent slips free. The animal hears Zafu repeat Lyra’s whistle and lowers its head. Smoke unwinds from its coat. Keep movement live.
 
-**Transition** — The wolf brings Zafu a silver crescent pendant. Its outline matches a recess in a stone door.
+**Action and handoff** — The wolf nudges the pendant to Zafu and joins him. Grant Wolf Dash once. It flanks the last stalker and responds to a stagger.
+
+> Zafu: You were trying to bring me to her.
+
+**Transition** — The wolf leads through a blind bend into Misty Canyon. The waterfall drowns out the forest.
 
 ## 3. The Forbidden Ruins
 
-**Learn to shift and follow Lyra’s scent.** The Order of the Eclipse kept people in cages here. One drawing shows the scar on Zafu’s hand. His body remembers the shrine before his mind does.
+A scar carved into a cage matches Zafu’s palm. The wolf knows a route beneath the ruins.
 
-### [07 · A Name Scratched Out](index.html#panel-07)
+**Objective** — Reach the underground temple.
 
-**Gameplay**
+**Opposition** — Ancient Sentinels · Cursed Archers
 
-Pan from the bent cage door to a sketch of a familiar scar.
+### [07 · The scar](index.html#panel-07)
 
-**Player action** — Inspect the desk and read the three symbols scratched inside the cage. An optional note describes transferring a curse.
+**Play**
+
+Frame the old cage beside the path. A flash from an archer lights the matching scar as Zafu braces against the first volley.
+
+**Action and handoff** — Move between cover and use Wolf Dash to reach the archer. The clue fires on approach and never locks the path.
 
 > Zafu: That scar… it’s mine.
->
-> Lab record — The first subject still responds to his sister’s voice.
 
-### [08 · Three Rings](index.html#panel-08)
+### [08 · A split formation](index.html#panel-08)
 
-**CS05 · First Transformation · 3D + VFX · 12s**
+**Play**
 
-From overhead, moonlight passes through three stone rings. A wolf rises from the light.
+A shielded Sentinel advances while an archer shifts along the gallery. The wolf moves to the exposed side.
 
-**Player action** — Use F to align moon, claw and eye. The shrine unlocks Spirit Shift and Root Bind. Return control in spirit form.
+**Action and handoff** — Parry to open the guard or flank with the wolf. A synchronized strike knocks the Sentinel off balance. The stair beyond is already open.
 
-> Zafu: I’ve done this before.
->
-> [Stone clicks into place.]
+> [A bowstring draws above the scrape of stone.]
 
-### [09 · Across the Divide](index.html#panel-09)
+### [09 · Over the breach](index.html#panel-09)
 
-**Gameplay**
+**Play**
 
-Frame both edges of the broken causeway. The ivory wolf’s mint glow separates it from the gold trail.
+Carry the sword trail across a broken causeway. A spectral wolf outline follows Zafu’s dash and dissolves on landing.
 
-**Player action** — Follow the scent in spirit form. Press Space at the paw mark. A fall returns Zafu to the last safe edge. E switches forms after landing.
+**Action and handoff** — Sprint and dash past the last volley. Recover a fall on the near landing with the companion beside Zafu.
 
-> [Two short whistles. A faint reply from the prison.]
+> [The wolf barks from the stair.]
 
-**Transition** — The pendant’s scent becomes a golden trail. Across the chasm, someone answers Zafu’s call.
+**Transition** — Temple Stairway doubles back under a vault. Cut daylight before revealing the prison.
 
 ## 4. The Prisoner
 
-**Free Lyra and cross the bridge together.** Lyra recognizes Zafu before he shifts back. She knows every trap in the prison. When he asks how long she has been here, she tells him to stay away from the mirror.
+The Captain left Lyra unguarded inside a guarded prison. She recognizes Zafu before he speaks.
 
-### [10 · An Unguarded Cell](index.html#panel-10)
+**Objective** — Rescue Lyra.
 
-**CS06 · Finding Lyra · 3D · 20s**
+**Opposition** — Prison Guards · Executioner
 
-Keep the bars between the siblings. Lyra reaches through them before the green light fades.
+### [10 · A living voice](index.html#panel-10)
 
-**Player action** — Slip through the gap as a wolf. Shift back with E and pull the inside lever with F. Lyra holds the second door.
+**Play**
+
+A guard turns at the sound of the two whistles from behind the grille. The executioner plants his axe across the passage.
+
+**Action and handoff** — Separate the guards with movement, then evade the axe and counter its recovery. The wolf disrupts one follow-up.
+
+> [Two short whistles behind the grille.]
+
+### [11 · The shackle](index.html#panel-11)
+
+**Play · F**
+
+Frame both hands in the normal gameplay camera. Zafu catches the chain, wedges the blade under its clasp and twists. Lyra takes his wrist and stands.
+
+**Action and handoff** — Use F once within reach after the fight. Release at visible clasp separation. A retry never leaves Lyra both bound and following.
+
+> [A link snaps. Lyra takes a breath.]
+
+### [12 · I know your eyes](index.html#panel-12)
+
+**CS02 · Reunion · 00–25 s**
+
+0–7 hold on recognition. 7–15 the pendant passes back to Lyra. 15–21 the sleeve catches on a bar and reveals a dark mark. 21–25 Lyra looks toward the corridor.
+
+**Action and handoff** — Return to the siblings moving together. No escort meter, lever or rope shot. Skip gives Lyra the pendant and records the mark.
 
 > Lyra: Zafu?
 >
@@ -186,198 +183,168 @@ Keep the bars between the siblings. Lyra reaches through them before the green l
 >
 > Lyra: I know your eyes.
 >
-> [Chains fall to the floor.]
+> Lyra: Whatever happens, don’t look in the mirror.
 
-### [11 · The Hidden Mark](index.html#panel-11)
-
-**CS07 · The Hidden Curse · Comic · 10s**
-
-Cut to Lyra’s sleeve as she reaches for the pendant. A violet eclipse pulses beneath it.
-
-**Player action** — Return the pendant with F. Lyra points out the blue chalk marks that identify safe tiles. Follow her to the service passage.
-
-> Zafu: Who brought you here?
->
-> Lyra: Later. Whatever happens, don’t look in the mirror.
->
-> [A low pulse.]
-
-### [12 · The Rope Bridge](index.html#panel-12)
-
-**Gameplay**
-
-Look down the bridge toward Lyra at the winch. Masked pursuers enter behind Zafu.
-
-**Player action** — Bind pursuers with Q. Shoot the rope only when Lyra signals from safety. She takes cover automatically. Retry from the bridge entrance.
-
-> Lyra: Now! Cut it!
->
-> [Timbers split. An armored figure approaches.]
-
-**Transition** — The bridge falls behind them. The only door left leads into the Hall of Mirrors.
+**Transition** — The Ancient Corridor turns behind the cell block. Reflections replace the sound of chains.
 
 ## 5. The Betrayal
 
-**Recover last night’s memory and stop the Captain.** The village Captain leads the Order. He triggered Zafu’s first uncontrolled shift. Lyra offered to take the curse in exchange for her brother’s life. The Captain needs both siblings to wake the Guardian.
+The Captain needs both siblings at the altar. He lets one reflection show the night Zafu forgot.
 
-### [13 · The Stag Mask](index.html#panel-13)
+**Objective** — Defeat the Captain.
 
-**CS08 · The Betrayal · 3D · 25s**
+**Opposition** — Elite Knights · The Captain
 
-Reveal the village crest beneath the Captain’s shoulder plate. His reflection moves before he does.
+### [13 · The familiar crest](index.html#panel-13)
 
-**Player action** — Dodge reflected strikes. Use spirit scent to find Lyra’s mirror. Shift back and help her press the pendant into its frame.
+**Play**
+
+Two knights peel away from opposite columns. A lantern catches the sunburst from the roadside checkpoint on their commander’s shoulder.
+
+**Action and handoff** — Break their formation. The wolf harasses a shield while Zafu pushes through. Approach the Captain directly.
 
 > Captain: You still think I took her?
->
-> Lyra: Please. Don’t make him watch.
->
-> [Glass hums.]
 
-### [14 · My Own Tracks](index.html#panel-14)
+### [14 · My own tracks](index.html#panel-14)
 
-**CS09 · The Forgotten Night · Comic · 35s shared**
+**CS03 · The Betrayal · 00–23 s**
 
-Replay the broken door from inside the house. A scrap of red scarf catches on a massive shadow wolf’s claw.
+0–6 the mask comes off. 6–14 match the black ring to a cage opening. 14–23 follow the beast through the house and match the scar on its paw to Zafu’s palm.
 
-**Player action** — Inspect the claw and tower before the flashback. F joins the fragments. A skipped memory leaves a short journal entry.
+**Action and handoff** — Continuous film. Make the direction of the broken door clear. The gray companion stays visible outside the reflection.
 
 > Captain: I opened the cage. You tore through the village.
 >
 > Zafu: Those tracks… they were mine.
->
-> [The bell cracks.]
 
-### [15 · The Bargain](index.html#panel-15)
+### [15 · The bargain](index.html#panel-15)
 
-**CS09 · The Forgotten Night · Comic · 35s shared**
+**CS03 · continued · 23–45 s**
 
-Lyra offers her wrist. The beast shrinks behind her as the purple mark crosses to her skin.
+23–32 Lyra offers her hand to save Zafu. 32–39 the mark transfers. 39–45 the Captain draws steel and the real mirror fractures.
 
-**Player action** — Watch the transfer or skip to the same discovery. After the memory, F returns Zafu to the hall. The objective changes to stopping the ritual.
+**Action and handoff** — Record the destruction and voluntary transfer together, even on skip. Return control before the first attack begins.
 
 > Lyra: Take it out of him. Give it to me.
 >
 > Captain: Then give me your hand.
->
-> [The growling fades.]
 
-### [16 · The Captain’s Blade](index.html#panel-16)
+### [16 · Steel against steel](index.html#panel-16)
 
-**Gameplay**
+**Play**
 
-His heavy strike lodges the sword in stone. The eclipse on its hilt flares as Lyra disperses the decoys.
+A narrow shoulder feint precedes a lunge. An echo repeats the swing a beat later. The real blade casts sparks against stone.
 
-**Player action** — Bait the heavy swing, dodge and use Q on his arm. Charge J and release at the exposed hilt. A failed bind leaves the next swing available.
+**Action and handoff** — Damage him directly. Dodge the echo, parry the blade and break his guard. The final strike snaps the sword and releases the ritual.
 
-> Captain: One bears the shape. The other bears the curse. At last, you’re both here.
->
-> [The blade snaps.]
+> Captain: One bears the shape. The other bears the curse.
 
-**Transition** — The Captain’s blade breaks. Lyra’s mark ignites, the moon goes dark and the stone floor begins to move.
+**Transition** — A broken section of the Eclipse Gate folds inward. An angled passage hides the sanctuary until its threshold.
 
 ## 6. The Hollow Guardian
 
-**Break the ritual without losing control.** The Guardian draws power from Lyra’s mark. Each broken crystal brings the shadow wolf closer. Lyra calls Zafu back with the whistle they shared as children.
+The ritual feeds on Lyra’s mark. Zafu can win only if he keeps control when his own shadow rises.
 
-### [17 · A Body of Stone](index.html#panel-17)
+**Objective** — Defeat the Hollow Guardian.
 
-**CS10 · Guardian Awakens · 3D + VFX · 15s**
+**Opposition** — Hollow Guardian
 
-Pull out until both fists and the eclipse ring fit in frame. A strand of light connects the ring to Lyra.
+### [17 · The awakening](index.html#panel-17)
 
-**Player action** — Read the impact shadows and choose either hand first. Save at the arena threshold.
+**CS04 · Guardian Awakening · 00–20 s**
+
+0–6 trace a strand from Lyra’s wrist. 6–13 reveal the stone face and both fists. 13–20 pull back through the ring of dust to show a safe landing lane.
+
+**Action and handoff** — Skip and playback grant the same safe opening. The first damaging strike starts after control returns.
 
 > Lyra: Its hands, Zafu!
->
-> [Two heavy impacts, left and right.]
 
-### [18 · The First Wrist](index.html#panel-18)
+### [18 · Under the fist](index.html#panel-18)
 
-**Gameplay**
+**Play**
 
-Track the strike down to the stone. A violet crack opens beneath the wrist plate.
+A fist rises and its shadow tightens. Let the camera show the wrist and the opposite arm beginning a follow-up.
 
-**Player action** — Dodge as a human. Press Q when the hand sticks, then aim Solar Lance at the crystal. Damage persists between openings.
+**Action and handoff** — Attack the body at any time. Dodge the impact and punish a wrist for bonus stagger. Neither wrist is a compulsory lock.
 
-> Zafu: I can hold it. Get clear!
->
-> [Roots tighten around stone.]
+> [The second fist scrapes the floor.]
 
-### [19 · The Second Wave](index.html#panel-19)
+### [19 · Above the sweep](index.html#panel-19)
 
-**Gameplay**
+**Play**
 
-Lower the camera to reveal a break in the shock wave beneath the free arm.
+An orange edge travels along the forearm before a low sweep. At low health a second sweep reverses direction.
 
-**Player action** — Shift with E and dash through the opening with Shift. Return to human form, bind the other wrist and break the second crystal.
+**Action and handoff** — Jump the sweep, rise with a slash and plunge into the exposed core. Dash sideways when the floor fractures.
 
-> [A growl swells as the Guardian falls.]
+> [A low rumble builds before the sweep.]
 
-### [20 · Two Short Whistles](index.html#panel-20)
+### [20 · Two short whistles](index.html#panel-20)
 
-**CS11 · The Beast Within · 3D → comic · 15s**
+**Play · control retained**
 
-In a broken mirror Zafu’s face becomes a black wolf. Lyra raises the pendant. Two gold pulses match her whistle.
+A dark wolf silhouette spreads over Zafu’s sword arm. Lyra raises the pendant. Two gold rings pulse in time with her whistle.
 
-**Player action** — After the reflection, stop attacking. Hold E through the two pulses to regain control. Releasing early repeats only this beat. Show both pulses with audio off.
+**Action and handoff** — Release attack and stay mobile through both pulses. Missing either repeats the opening at the same boss health. No new button.
 
 > Lyra: Listen to me. Two short ones, remember?
->
-> [Lyra whistles twice. Zafu answers.]
 
-### [21 · The Last Shot](index.html#panel-21)
+### [21 · The last strike](index.html#panel-21)
 
-**Gameplay**
+**Play · finisher**
 
-The Guardian kneels. Follow the strand from Lyra’s wrist to the black ring above the arena.
+The wolf pins the fallen arm. Zafu vaults from it and splits the ring with a luminous downward stroke. Keep the landing in frame.
 
-**Player action** — Shift aim to the ring. Charge J and release when Lyra drops its shield. A missed shot gives another opening.
+**Action and handoff** — Use the normal attack during the opening. A miss restores the opening. Impact severs the tether, frees Lyra and starts the escape.
 
 > Lyra: Zafu, the floor!
->
-> [Glass bursts overhead.]
 
-**Transition** — The eclipse ring shatters. Lyra can move again. Cracks spread across the ceiling.
+**Transition** — The altar cracks into the escape span. Dust masks the next arch until the first piece falls.
 
-## 7. Escape
+## 7. The Final Escape
 
-**Get Lyra out and return to the ridge.** The siblings race through the collapsing temple. At the place where he woke, Zafu can finally face what happened to the village.
+The siblings race the collapse. The wolf holds off the shadows long enough for them to reach the last arch.
 
-### [22 · Don’t Let Go](index.html#panel-22)
+**Objective** — Get Lyra out and return to the ridge.
 
-**CS12 · The Final Escape · 3D · 10s**
+**Opposition** — Pursuing Shadows
 
-Side view of the collapsing span. The dawn outlines the intact route. Settle behind Zafu before the first jump.
+### [22 · Don’t let go](index.html#panel-22)
 
-**Player action** — Sprint with C, jump with Space and press F to pull Lyra up. A fall returns both siblings to the last arch.
+**Play · F**
+
+Shadows leap between falling arches. Keep the safe lane bright. Lyra slips after Zafu lands. Frame their fingers closing before he pulls her onto solid stone.
+
+**Action and handoff** — Sprint, jump, and use a moving slash or dash to escape. F pulls Lyra up in one motion. Falls restore both at the last arch. The rescuer gets a safe window.
 
 > Zafu: This time, take my hand.
->
-> [Stone falls into the ravine.]
 
-### [23 · The Same Ridge](index.html#panel-23)
+### [23 · The same ridge](index.html#panel-23)
 
-**CS13 · A New Dawn · 3D → comic · 25s**
+**CS05 · Ending · 00–32 s**
 
-Repeat the opening view. The bell tower is still broken. The gray wolf settles beside them.
+0–9 match the road home, now silent. 9–22 Zafu sits, Lyra joins him and the gray wolf settles beside them. 22–32 hold on the broken bell as the siblings answer each other.
 
-**Player action** — Walk to the edge and press F to sit. Save completion once, then play the closing shots. Allow the player to take in the damage.
+**Action and handoff** — Crossing the safe ridge saves completion once before the film. Sitting is automatic. Leave time to hear the two whistles.
 
 > Zafu: I have to tell them what I did.
 >
 > Lyra: We’ll tell them together.
->
-> [Two short whistles.]
 
-### [24 · One Blink](index.html#panel-24)
+### [24 · One blink](index.html#panel-24)
 
-**CS14 · The Last Blink · Comic + VFX · 7s**
+**CS05 · continued · 32–40 s**
 
-Move in on Lyra as Zafu looks away. One iris takes the shape of a violet eclipse for a single beat.
+32–36 move to Lyra as Zafu turns away. One iris becomes a violet eclipse for less than half a second. 36–40 fade to the title.
 
-**Player action** — Fade to black and show the title. Credits can be skipped. Reloading a completed save never restarts the duel.
+**Action and handoff** — Keep this in the same film. Skip reaches the same credits. Esc or Back returns to the title. Reload never restarts the Guardian.
 
 > [A quiet growl. Silence.]
 
-**Transition** — One violet blink. Cut to black and roll credits. The siblings escaped, but the curse may still be alive.
+**Transition** — Cut to black on the violet blink. Return from credits to the title with completion preserved.
+
+## Editorial continuity
+
+Keep the cart, the wrong turn, the Captain’s hand and the burning house from the [90-second source treatment](opening-film.md). Trim the bakery exchange and compress the kitchen scene. Preserve the source material. One whistle pair must feel familiar before the wolf responds. At the mirror reveal, match the opening scar and show the companion outside the memory so viewers understand there were two animals. After the last attack use the same broken bell silhouette at dawn.
+
+Use the new take IDs for planning. The old P identifiers and CS numbers remain valid only for [v0.4](index-v04.html). Skip must carry each reveal into the journal without completing an unplayed fight.

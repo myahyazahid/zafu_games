@@ -1,117 +1,119 @@
 # ZAFU · Wild Odyssey
-## Product requirements · v0.4
+## Product requirements · v0.5 · Spirit Blade
 
-[Story review](storyboard/gerhana/index.html) · [Shot list](storyboard/gerhana/alur.md) · [English voice script](storyboard/gerhana/voice.md) · [Production plan](TAHAPAN.md) · [Previous PRD](PRD-v0.3.md)
+[5C traversal prototype](../output/builds/journey-v01.html) · [Test scope and limits](../story/README.md#5c--the-crossing). Combat outcomes are simulated only in the isolated route test.
 
-**Release goal.** A free, single-player third-person dark fantasy adventure for desktop browsers. Target a 20–30 minute first run. The player hunts a beast, learns to take its shape and finally recognizes what happened the night the village burned.
+[Playable v0.4 status](STATUS.md) · [Interactive board](storyboard/gerhana/index.html) · [Script](storyboard/gerhana/alur.md) · [Plan](TAHAPAN.md) · [Previous PRD](prd-v04.md)
 
-**Status.** See [current implementation and gaps](STATUS.md), the [playable story build](../story/release/index.html) and [milestone evidence](TAHAPAN.md). The requirements below describe the intended release. The 27-minute target still needs playtesting.
+**[Stage 5B.2 trial](../output/builds/spirit-blade-v07.html) available separately.** The campaign still ends at Stage 4G with the original spell kit and fourteen scenes. This revision supersedes the gameplay and cinematic plan for the next build. Keep the existing world art, character masters and playable baseline for comparison.
 
-## Narrative and player contract
+A free, single-player third-person action fantasy for desktop browsers. The player should close distance, read a moving threat, strike and recover into another choice. Each arena presents one dramatic problem. The player discovers why Lyra disappeared through the fight and the journey.
 
-The Captain used the Order of the Eclipse to provoke Zafu’s first uncontrolled change. Zafu destroyed the village and lost the memory. Lyra let the Captain move the curse into her to save her brother. He needs the siblings together to awaken the Hollow Guardian. Her gray wolf carries the pendant that puts Zafu on her trail.
+### Eight changes and how to judge them
 
-The player learns the truth through evidence. Show the outward hinges and the neighbor’s fear before the beast, then the familiar scar and Lyra’s recognition before the mirror. Reveal Zafu’s responsibility in chapter 5. At the climax the player deliberately interrupts an attack to answer Lyra’s signal. The siblings escape and choose to face the survivors. A violet iris leaves the fate of the curse open.
+| Feedback | Product decision | Proof |
+| --- | --- | --- |
+| 1 · Aggression | Moving sword combinations, aerial pursuit, responsive evasion and enemies that close distance | C01–03 |
+| 2 · Interruptions | Five full-motion scenes totaling 190 seconds in the target cut | G08 |
+| 3 · Opposition | A distinct hostile encounter in each of seven arenas | G01–07 |
+| 4 · Density | One persistent goal per arena. Keep clues in motion and exits readable | G01–07, G13 |
+| 5 · Wolf | A direct duel ends in recognition and a companion bond | G02 |
+| 6 · Scale | Separate zones with traversable approaches, broken sightlines and bounded loading | M01, G12 |
+| 7 · Cinematic craft | Camera, character performance, sound, reaction and handoff for each major turn | G08–09 |
+| 8 · Physical action | Two contextual F moments. Show contact, resistance and consequence | I01 |
 
-**SHAPE UP.** The same shift that lets Zafu follow a scent and cross a gap becomes a threat in the final battle. Learning when to return to human form is essential to victory. The gray wolf is a separate animal. Neither wolf wears a scarf.
+## Story and SHAPE UP
+
+The Captain provoked Zafu’s first uncontrolled change. Zafu destroyed his village, lost the memory and believes a beast took his sister. Lyra accepted the curse to save him. The Captain needs both siblings for the ritual. Establish the scar, family whistle and Captain’s crest on the road home. Reveal responsibility only in the mirror hall. The siblings return to face the survivors. One violet blink leaves the curse unresolved.
+
+The gray wolf is Lyra’s animal. The shadow beast in the memory is Zafu. The Spirit Blade visibly changes from gold to a turquoise wolf-edged form as the bond grows. Eclipse power darkens the blade and casts a beast silhouette. At the climax the player must stop attacking through Lyra’s two whistles to retain control. Both wolves remain scarf-free. Prototype the companion and Wolf Dash first. Free wolf transformation is deferred pending playtests. No mandatory route depends on it.
 
 ## First-run pacing
 
-| Chapter | First run | Play | Scenes | Save ID |
-| --- | --- | --- | --- | --- |
-| 1. The Silent Village | 00:00–04:00 | 03:30 | 00:30 | `village` |
-| 2. The Hunted | 04:00–08:00 | 03:39 | 00:21 | `forest` |
-| 3. The Forbidden Ruins | 08:00–12:00 | 03:48 | 00:12 | `ruins` |
-| 4. The Prisoner | 12:00–16:00 | 03:30 | 00:30 | `prison` |
-| 5. The Betrayal | 16:00–20:00 | 03:00 | 01:00 | `mirror` |
-| 6. The Hollow Guardian | 20:00–25:00 | 04:30 | 00:30 | `guardian` |
-| 7. Escape | 25:00–27:00 | 01:18 | 00:42 | `escape` |
-| Total | 27:00 | 23:15 | 03:45 | complete |
+| Chapter | Clock | Play | Film | Objective |
+| --- | --- | ---: | ---: | --- |
+| 1. The Silent Village | 00:00–04:00 | 03:00 | 01:00 | Survive and leave the village. |
+| 2. The Cursed Hunt | 04:00–08:00 | 04:00 | 00:00 | Hunt the Shadow Wolf. |
+| 3. The Forbidden Ruins | 08:00–11:00 | 03:00 | 00:00 | Reach the underground temple. |
+| 4. The Prisoner | 11:00–15:00 | 03:35 | 00:25 | Rescue Lyra. |
+| 5. The Betrayal | 15:00–19:00 | 03:15 | 00:45 | Defeat the Captain. |
+| 6. The Hollow Guardian | 19:00–24:00 | 04:40 | 00:20 | Defeat the Hollow Guardian. |
+| 7. The Final Escape | 24:00–27:00 | 02:20 | 00:40 | Get Lyra out and return to the ridge. |
+| **Total** | **27:00** | **23:50** | **03:10** | First run with all five films |
 
-The timeline includes all 14 scenes. It ends at the first credit. Full playback adds 225 seconds to 1,395 seconds of playable content. Measure active play, actual scene time, retries, optional exploration, load and pause separately. Report elapsed session time too. Never use forced waits or extra enemy health to fill minutes.
+The 20–30 minute range is the acceptance band. Aim for roughly 60% fighting, 25% traversal, 10% storytelling and 5% interaction. For the timed cut allow 15:30 combat, 07:00 traversal, 03:10 films and 01:20 physical actions and in-play story beats. Each second counts once. Dialogue over combat stays in combat time. A clean skip route should remain satisfying. Never pad the route with waiting, extra switches or inflated HP.
 
-## Chapter requirements
+## Combat and controls
 
-### 1. The Silent Village · [Panel 1](storyboard/gerhana/index.html#panel-01)
+The starting hypothesis is roughly 70% blade and 30% magic by player action. Test it as a feel target. Keep the existing movement, sprint, pause, journal, accessibility and camera controls. Teach one new move at a time during play.
 
-**HUD objective** — Find Lyra and get out of the village.
-
-Wake on the ridge, inspect the broken door and collect the kitchen key. Release the cart to block pursuers. The gate needs the key. Villagers can be avoided. Save the gate exit and play the first two whistles.
-
-### 2. The Hunted · [Panel 4](storyboard/gerhana/index.html#panel-04)
-
-**HUD objective** — Follow the whistles and free the wolf.
-
-Read the paired tracks. Three visible tethers drive the gray wolf’s attacks. Break the knots from different angles, receive the pendant once, play its message and open the crescent door. Keep the pendant.
-
-### 3. The Forbidden Ruins · [Panel 7](storyboard/gerhana/index.html#panel-07)
-
-**HUD objective** — Learn to shift and follow Lyra’s scent.
-
-Collect the cage clue, align moon → claw → eye and unlock E and Q together. Use spirit scent and a marked leap to reach the prison. A fall returns the player to the latest safe bank.
-
-### 4. The Prisoner · [Panel 10](storyboard/gerhana/index.html#panel-10)
-
-**HUD objective** — Free Lyra and cross the bridge together.
-
-Enter through the gap, shift back, open the cell and return the pendant. Follow Lyra’s chalk marks. Hold the pursuers while she operates the winch. Enable the rope shot only when she is safe. Both must cross.
-
-### 5. The Betrayal · [Panel 13](storyboard/gerhana/index.html#panel-13)
-
-**HUD objective** — Recover last night’s memory and stop the Captain.
-
-Identify the Captain, follow scent to the correct mirror and inspect the claw and tower. Record both revelations even if CS09 is skipped. Bait the heavy strike, bind the arm and break the hilt. Lyra dispels the decoys.
-
-### 6. The Hollow Guardian · [Panel 17](storyboard/gerhana/index.html#panel-17)
-
-**HUD objective** — Break the ritual without losing control.
-
-Choose either wrist. Bind exposed hands and break both crystals. Dodge the wave as a wolf. After CS11, hold E through both pulses. The ring becomes vulnerable. A charged shot at the exposed ring releases Lyra.
-
-### 7. Escape · [Panel 22](storyboard/gerhana/index.html#panel-22)
-
-**HUD objective** — Get Lyra out and return to the ridge.
-
-Restore both characters at the latest arch after a fall. Pull Lyra up, reach the ridge and sit with F. Commit completion once before the final scenes. Play the violet blink and credits. Returning to the title preserves completion.
-
-## Controls and balance
-
-| Input | English action | Contract |
+| Input | Action | Behavior |
 | --- | --- | --- |
-| WASD, C, X | Move, Sprint, Walk | Relative to camera. Sprint consumes stamina. |
-| Mouse, arrows, wheel | Look, Zoom | Arrow keys and middle drag work without pointer lock. |
-| Space, Shift | Jump, Dodge | Spirit form leaps at paw marks and dashes instead of rolling. |
-| F | Interact | Context prompt for clues, levers, mirrors and rescue. Human hands required for mechanisms. |
-| Left click or J | Spirit Bloom / Solar Lance | Tap for combo. Hold 1.2 s and release for a charged shot costing 20 mana. |
-| Right click, Tab | Lock On, Cycle Target | Select visible valid threats. No targeting Lyra. |
-| E | Spirit Shift | Unlock at the shrine. Grounded only. The final pulse override uses Hold E. |
-| Q | Root Bind | Human only. Can pin an exposed arm at full HP. A spirit receives a return-to-human prompt. |
-| Esc, H | Pause, Controls | Blur also pauses and clears all held actions. |
-| Hold Space | Skip Scene | Only during a cinematic. Require a fresh press after playback. |
+| WASD, mouse or arrows, C | Move, turn, sprint | Retain steering through attack entry. Face the intended target within reach. |
+| Left click or J | Spirit Blade | Advancing cut → reverse diagonal → spin → rising slash → plunge. A tap from the air attacks downward. |
+| Hold then release attack | Crescent Blade | A committed ranged slash spends spirit energy. Cancel before commitment. A short tap always attacks immediately. |
+| Right click | Parry | Deflect a readable strike, then attack to counter. Move the old lock toggle to Tab. |
+| Shift | Dodge | Evade toward input. A late dodge gives a short counter opportunity with reduced-motion support. |
+| Space | Jump | Clear low sweeps. Attack while rising to extend the air chain. Use Shift once in air to change direction. |
+| Q | Root Bind | Briefly pin a light enemy or add stagger to a heavy enemy. Never a story key. |
+| E | Wolf Dash | After recognition, close a short gap with the gray wolf. A staggered target enables a synchronized follow-up. |
+| R | Eclipse Awakening | Spend a full meter for a brief empowered chain. The ruins record prompt is retired. |
+| F | Context action | Release Lyra or pull her up. Only show in reach and while safe. |
+| Tab | Target | Select or cycle a visible target. Release on loss of sight, defeat or manual camera override. |
 
-- Start at 100 HP, mana and stamina. Restore resources and clear transient attacks at safe spawns. Reuse the existing third-person camera, collision handling and adaptive graphics.
-- Start tuning with three 60 HP knots, 15 damage per wolf pounce, a 100 HP sword hilt and two 200 HP wrist crystals. Telegraph attacks with movement and sound. Apply damage once per strike. Cover blocks shots. No friendly damage.
-- Root Bind heals up to 25 HP, with a 12 s cooldown. A valid bind lasts 4 s. A missed window always returns. Telegraph the next opening after cooldown. Persist crystal damage between cycles. Retry a lost boss attempt with both crystals intact. Retrying the whistle or ring never resets the duel.
-- Keep Lyra on authored routes with safe waiting points, no escort health bar and no collision that blocks the player. Recover her at the last clear anchor if separated. A rescue trigger cannot fire twice.
-- Show one objective. At 15 s without progress, highlight a landmark. At 30 s, add an English action prompt. Reset on progress. Pair audio cues with shapes, captions and light. No mandatory clue depends on color or sound alone.
+**Combat prototype values.** Start with a 120 ms input buffer, a 150 ms parry window, 40–65 ms of local impact pause on heavy contact and at most 2 m of assisted approach. Tune from captured inputs. Never cross a wall, slide through a target or turn a miss into a hit. Each swing has anticipation, active contact and recovery. Accept a buffered follow-up, dodge out of recovery, and reject repeated damage to the same actor during one hit window. Root motion and foot plants must agree with collision. Keep one air dash per jump. Counter timing remains viable at 30 and 60 FPS.
 
-## Cinematic and language requirements
+Use a short turquoise arc, impact sparks, stagger and separate sounds for air, armor and flesh. Widen the camera before a large sweep. Keep the next threat visible during launch, return and finisher. Optional shake and slowdown must respect reduced motion. Enemies pursue, flank, feint and recover. Start with one committed melee attacker and one signaled ranged threat. Telegraph offscreen attacks visually. Avoid simultaneous unavoidable hits. No universal kill-all gate.
 
-Use the [14-scene edit list](storyboard/gerhana/alur.md) for trigger order, lengths and skip destinations. Real-time 3D reuses the loaded cast, cameras and environment. Motion comics use layered foreground, background, masks, lighting and restrained movement for memories and close-ups. Match the last pose to the gameplay camera. Do not ship full-length rendered video or raw contact sheets.
+**Reference memory.** In the supplied 47 s clip a small fighter advances under a much larger opponent. At 5.5–8.5 s alternating blue cuts lead into a rising strike while the orange blade keeps sweeping. At 19–22 s the leap clears the sweep and turns into a downward return. At 36–44 s the last hit, flare and fall resolve in order. Review those relationships at gameplay distance. Use original Zafu animations and effects. The clip does not establish input timings or engine performance.
 
-**English only.** All player-facing text, recorded speech, AI voice output and subtitles must be English. This includes boot and error states, menus, settings, controls, tutorials, HUD, hints, objectives, journal, signs, dialogue, accessibility captions, save warnings, pause, death, credits and the browser wrapper. Use one English string catalog and one approved line per take ID. Preserve proper names and required legal attribution. No Indonesian fallback strings.
+## Seven arenas
 
-**Voice production.** The [recording manifest](storyboard/gerhana/voice.csv) contains 29 spoken takes. Use original licensed English AI voices for Zafu, Lyra, the Captain and the villager. Keep casting consistent. Archive provider, model, voice ID, usage rights, pronunciation, take version and approval. Check every take against the subtitle. Mix separate Voice, Music and Effects controls. Duck music under speech. Keep subtitles on by default, with named speakers and at most two lines at once. Split long cues at natural pauses. Missing audio falls back to timed captions without blocking play.
+| Arena | Opposition | Exit |
+| --- | --- | --- |
+| [The Silent Village](storyboard/gerhana/index.html#panel-01) | Corrupted Villagers · Eclipse Soldiers | A Mountain Pass switchback takes the bell tower out of view before the pine line appears. |
+| [The Cursed Hunt](storyboard/gerhana/index.html#panel-04) | Shadow Wolves · Forest Stalkers · Cursed Wolf | The wolf leads through a blind bend into Misty Canyon. The waterfall drowns out the forest. |
+| [The Forbidden Ruins](storyboard/gerhana/index.html#panel-07) | Ancient Sentinels · Cursed Archers | Temple Stairway doubles back under a vault. Cut daylight before revealing the prison. |
+| [The Prisoner](storyboard/gerhana/index.html#panel-10) | Prison Guards · Executioner | The Ancient Corridor turns behind the cell block. Reflections replace the sound of chains. |
+| [The Betrayal](storyboard/gerhana/index.html#panel-13) | Elite Knights · The Captain | A broken section of the Eclipse Gate folds inward. An angled passage hides the sanctuary until its threshold. |
+| [The Hollow Guardian](storyboard/gerhana/index.html#panel-17) | Hollow Guardian | The altar cracks into the escape span. Dust masks the next arch until the first piece falls. |
+| [The Final Escape](storyboard/gerhana/index.html#panel-22) | Pursuing Shadows | Cut to black on the violet blink. Return from credits to the title with completion preserved. |
 
-**Scene state.** Freeze enemy logic and gameplay input, keep pause available, show Hold Space to Skip, and honor reduced motion. Use a single idempotent completion handler for playback, skip and recovery. Stop dialogue, clear captions, release the camera and apply the listed result exactly once. Never skip the interactive whistle or final shot. Persist the flashback summary in the journal. Allow credits to be skipped.
+Each row has one HUD objective. Context prompts expire with proximity. Dialogue, sounds and tracks may guide movement without creating more tasks. Keep the door splinters, scar and reflected tracks as environmental clues. Delete compulsory hinge inspection, kitchen key, cart trap, manual gate, purple wolf knots, cage prompt, three-dial puzzle, lever, rope shot, multiple mirror inspections and final sit prompt. Doors without a dramatic function are already open.
+
+**Wolf duel.** Hunt through the ambush, read the shoulder and paw, evade pounce, double rake and linear charge, then punish recovery. Direct damage removes the curse. Clamp the last hit before lethal damage, including simultaneous hits. Recognition, pendant transfer and companion unlock occur once in play. The wolf flanks, briefly staggers and joins counters. It may never body-block a doorway, steal the player’s finisher or gate progress through pathfinding failure.
+
+**Boss rules.** The Captain pressures the player with a lunge and delayed mirror echo. Normal attacks can win. The Guardian alternates fists, low sweeps and fractured ground. Both wrists are optional stagger accelerators. Enable an enraged reverse sweep at low health. Keep direct body damage useful. At the whistle release attack through both gold pulses while retaining movement. Missing repeats only that opening. One normal attack triggers the ring finisher. No fixed wrist sequence, required form switch or charged projectile lock.
+
+**Physical interactions.** In the prison F aligns the feet, grasps the chain, braces the blade and releases the clasp. On the bridge F reaches, grips, shifts weight, lifts and plants both feet. Budget 2–3 seconds each. Keep the gameplay camera, blend back into movement and protect the pair through recovery. Commit the result once at visible separation or secure landing. On interruption restore the last stable pose. Draw, parry, wolf recognition, automatic doors and finishers are contextual animations. Remove an optional prop interaction if its full movement cannot be delivered.
+
+## Distance and streaming
+
+Village → Mountain Pass → Forest → Misty Canyon → Ruins → Temple Stairway → Prison → Ancient Corridor → Mirror Hall → Eclipse Gate → Sanctuary → collapsing span → Escape. Return to the original ridge through the dawn transition.
+
+Give each zone an approach, a landmark, space to flank and an exit beyond a bend or change of height. Measure travel from the first safe entry to the far exit, count alternate combat lines and compare with v0.4. Expand playable paths where movement runs out of room. Reject a longer empty corridor. At both ends of each connector test sprint, jump apex, air dash, high ground and a 360° turn. No neighboring arena, spawn or unloaded edge may be visible. Combine rock faces, switchbacks, tunnels, doors, depth fog and occlusion. Fog alone is insufficient.
+
+Keep the active zone and a bounded shared transition resident. Prefetch the next package behind cover after control returns. Confirm geometry, colliders, audio and safe ally anchors before crossing. Release old enemies, projectiles, lights and unshared textures after handoff. On failure hold at a safe threshold with retry. Test reversal before commitment, reload after crossing and repeated transitions for leaks.
+
+## Five major films
+
+| v0.5 | Target | Source and handoff |
+| --- | ---: | --- |
+| CS01 · Opening | 60 s | Edit the 90 s road-home treatment. Return control on the ridge facing the damaged street. |
+| CS02 · Reunion | 25 s | After physical release, return Lyra’s pendant and reveal the mark. Both siblings can move. |
+| CS03 · The Betrayal | 45 s | Merge the unmasking, destruction and bargain. Journal both truths and start the duel safely. |
+| CS04 · Guardian Awakening | 20 s | Show the tether, fists and clear lane. No damage until control returns. |
+| CS05 · Ending | 40 s | After completion, combine the ridge, answer, blink and title. Skip goes to credits. |
+
+Use real-time 3D or a finished moving video within budget. No held stills or photo pans as substitutes. Use the existing paintings for composition. Block camera, eyelines, contact and reaction before lighting. Review English AI voice performances, lip timing for visible speech, spatial effects, transitions and silent comprehension. Keep the whistle response playable. Only the five listed scenes can take control for extended sequences. Hold Space skips, Esc pauses, and credits allow immediate exit.
+
+All UI, input hints, dialogue, voice, captions and credits remain English. [23 planned takes](storyboard/gerhana/voice-v05.csv) use separate IDs. Reuse a recording only when text, performance and rights match. Provide named subtitles, sound captions, separate voice/music/effects controls, ducking, muted accessibility and reduced motion. Missing audio must never block play.
 
 ## Save and recovery
 
-Use a new local key `zafu.story.v3` for the incompatible campaign. Store schema version, chapter ID, safe anchor, completed actions, visited scene IDs, pendant owner, puzzle progress, rescue flags and completion. Derive powers and gates from validated progress. Do not restore an airborne position, active attack or partial held key.
+Use a separate versioned save namespace for the revised campaign. Preserve v1–v3 and settings. The old CS numbers have different meanings. Never silently reuse scene flags. Confirm new story or corrupted-save replacement and permit session-only completion. Save chapter entry, companion unlock, safe crossings, Lyra’s release, both revelations, boss entry, ritual break, the escape arch, rescue and completion. Restore only grounded poses and validated abilities. Reset active inputs, damage windows and pursuit on retry.
 
-- Save chapter entry, shrine unlock, landing, cell release, bridge exit, mirror revelation, boss entry, ritual break, escape arches and completion. Retry at the latest valid anchor.
-- Preserve v1 and v2 records. Offer **Start New Story** with an English explanation for legacy saves. Do not silently map old seed-story progress into this campaign. Prefer valid v3. Confirm before replacing progress or damaged data. Keep preferences separate. If storage fails, allow a session-only finish.
-- Record anonymous local chapter entry, exit, failures, pauses, skips and scene durations. Do not send telemetry. Keep review notes outside game saves.
+Use one completion path per film for natural finish, skip and recovery. Pause and blur must suspend scene clocks and sound. On entry to the safe ridge record completion once before CS05. Preserve it through credits and reload. Keep only anonymous local timing, death, frame and skip data. Never upload telemetry.
 
 ## Distribution and asset budget
 
@@ -123,7 +125,7 @@ Ship a static HTML5 ZIP with index.html at its root and hashed local assets. Kee
 | Zafu, both wolves and shared animation | 9 | 5 |
 | Lyra, Captain, villagers, cultists and Guardian | 12 | 2 |
 | Environment geometry, lighting and textures | 16 | 3 |
-| Layered motion comic art and masks | 6 | 1 |
+| Cinematic video, animation and masks | 6 | 1 |
 | English voice clips | 3 | 0.3 |
 | Music, ambience, whistles and effects | 6 | 1.2 |
 | Reserve for integration | 5 | 0.5 |
@@ -131,24 +133,31 @@ Ship a static HTML5 ZIP with index.html at its root and hashed local assets. Kee
 
 **Release gates.** Count every extracted file once. Fail over 60,000,000 bytes. Also record ZIP bytes and keep the upload within 60 MB. The first-load column is a subset. Sum cold, uncached response bodies through first playable input, including startup requests still in flight. Cap at 15,000,000 bytes. Record transfer bytes separately. Budget overruns require an offset elsewhere. Never count the reserve twice.
 
-Use shared rigs, compressed GLB geometry, KTX2 textures where supported, WebP comic layers and compressed mono voice clips. Include decoder costs. Load the ridge, village, CS01 and essential UI first. Prefetch the next section only after control returns. Release old textures and audio at safe transitions. Show a retry option for failed chapter loads. No runtime AI service or external CDN dependency. Test local hosting with network access limited to the package and verify the embedded browser build before release.
+Use shared rigs, compressed GLB geometry, KTX2 textures where supported, compressed cinematic layers and compressed mono voice clips. Include decoder costs. Load the ridge, village, CS01 and essential UI first. Prefetch the next section only after control returns. Release old textures and audio at safe transitions. Show a retry option for failed chapter loads. No runtime AI service or external CDN dependency. Test local hosting with network access limited to the package and verify the embedded browser build before release.
 
 ## Acceptance tests
 
-| ID | Required evidence |
+These targets apply to the revised build. Earlier test runs establish the baseline only.
+
+| ID | Evidence required |
 | --- | --- |
-| G01 | Cold start, English menus and key prompts. Block premature exits. Complete the village without killing a villager. |
-| G02 | Free the gray wolf, recover after death, confirm one pendant and no early E/Q. |
-| G03 | Save the rings, unlock both powers once, try a human jump, fall twice and recover as a wolf. |
-| G04 | Open the cell, interrupt the escort, attempt an early rope shot and recover at the bridge. |
-| G05 | View and skip CS09. Both paths log the same truth. Defeat the Captain after a failed bind. |
-| G06 | Test both wrist orders, full-HP bind, missed pulses, missed shot and muted play. No phase lock. |
-| G07 | Fall during escape, pull Lyra up, sit, skip credits and reload. Completion fires once. |
-| G08 | For each of 14 scenes, compare natural finish, skip, pause, focus loss and reload. No stuck camera, doubled reward or overlapping voice. |
+| C01 | Record input and contact at 30 and 60 FPS. Complete the five-hit chain, whiff, cancel, switch target and test against a wall. |
+| C02 | Jump a sweep, dash once, plunge and land. Test parry, perfect dodge, camera collision, reduced motion and overlapping threats. |
+| C03 | Verify visible tells, damage once, resource costs, cooldowns, stagger and recovery. Win without the ultimate. |
+| M01 | Cross all six boundaries forward and test retreat. Save reverse, elevated and airborne captures. Fail a load, retry and check memory after three loops. |
+| I01 | Spam F, interrupt, pause and reload at both contacts. No floating grip, instant state flip, duplicate rescue or hidden lever gate. |
+| G01 | Start in English. Escape through either route without killing a villager or collecting a key. |
+| G02 | Lose the hunt and retry. Break the curse directly. One gray ally, one crescent, one unlock. |
+| G03 | Reach the temple under fire. Miss the dash, recover both characters and cross with no puzzle. |
+| G04 | Clear pressure, free Lyra once, skip or watch reunion. Both routes restore the mark and her pendant. |
+| G05 | Both mirror truths survive skip. Defeat the Captain through direct combat without mandatory Q. |
+| G06 | Win with either wrist or neither. Miss a pulse and a finishing opening with audio disabled. Recover without a softlock. |
+| G07 | Escape pursuing shadows, fall, retry, rescue, cross the ridge and exit credits. Reload and cancel restart. Completion fires once. |
+| G08 | Compare pause, focus loss, skip, full playback and reload for all five films. Confirm no extra camera interruption in play. |
 | G09 | Review every take and caption, English-only strings, missing audio, silent mode, reduced motion and readable UI at 720p. |
-| G10 | Resume each chapter. Test v1/v2 isolation, corrupt v3, blocked storage and restart cancellation. |
+| G10 | Resume each chapter. Test v1–v3 isolation, damaged current saves, blocked storage and restart cancellation. |
 | G11 | Record archive, extracted and first-load bytes. Verify a cold start to control within 10 s at 20 Mbps using the opening skip. Measure unskipped playback separately. |
-| G12 | Target 30 FPS at 720p on Intel UHD and 60 FPS at 1080p on RTX 3050 Laptop. Frame-time p95 targets are 42 and 23 ms. Test village, forest and Guardian on hardware. |
+| G12 | Target 30 FPS at 720p on Intel UHD and 60 FPS at 1080p on RTX 3050 Laptop. Frame-time p95 targets are 42 and 23 ms. Test village, forest, Guardian, rescue and the heaviest transition on hardware. |
 | G13 | Five new players, no coaching. At least four finish unaided. Median of at least four finishes within 20–30 minutes excluding pauses and loading. Report scene skips and retries. |
 | G14 | Confirm browser embedding, input focus, audio unlock, asset rights, AI contribution and new work against the archived baseline. |
 

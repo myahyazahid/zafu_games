@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Zafu • Whispering Forest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121b;color:#fff4d7;text-align:center;font:18px Georgia,serif}
+canvas,main,#veil{position:fixed;inset:0;width:100%;height:100%}
+#veil{background:radial-gradient(ellipse,transparent 42%,#0a091369 90%,#050611bf);pointer-events:none}
+main{display:grid;place-content:center;background:linear-gradient(90deg,#080a14ab,#11121ad9,#090a1344);backdrop-filter:blur(4px)}
+[hidden]{display:none!important}h1{font-size:clamp(40px,6vw,84px);font-weight:400;margin:16px auto}
+p{line-height:1.6;margin:8px auto 30px;color:#ded2bb}
+small,button,#foot,#status{font:600 13px system-ui;letter-spacing:.08em}
+small{color:#f7c176;letter-spacing:.32em}
+button{background:#172a31cc;color:#ffdf9f;border:1px solid #b69258;padding:15px;margin:6px auto;width:280px;cursor:pointer}
+button:hover,button:focus{background:#e9c689;color:#171924}
+#hud,#status,#foot,footer{position:fixed;left:0;width:100%;text-shadow:0 2px 5px black;pointer-events:none}
+#hud{top:4%}h2{font-weight:400;margin:6px}#hint{display:inline-block;background:#09151dcc;border:1px solid #a9875c;border-radius:32px;padding:8px 18px;font:15px system-ui}
+b{display:inline-block;color:#ffda88}#status{top:6%;text-align:right;padding-right:4vw;color:#a5ffdc}
+#foot,footer{bottom:4%;font-weight:400}footer{pointer-events:auto;font:12px system-ui}a{color:#dbcdad}
+#life{position:absolute;top:6%;left:4%;font:20px Georgia;text-shadow:0 2px 4px black;text-align:left}
+i{display:block;background:linear-gradient(90deg,#ce5660,#ffb590);height:7px;transform:skew(-22deg);margin:6px 0}
+#status{max-width:32%;right:0;left:auto}
+#hint{font-size:14px}#foot{font-size:12px}
+#caption{position:fixed;bottom:12%;width:100%;font:20px Georgia;text-shadow:0 2px 3px #090718,0 0 8px black}
+#hud{top:2%}#hint{background:#071922c9}h2{font-size:24px;margin:4px}
+#hint{position:fixed;top:5.5%;right:3%;border-radius:2px;border:0;border-left:2px solid #e6bd75;background:linear-gradient(90deg,#1c1423df,#251d27a8);padding:12px 14px}
+#status{top:14%}#zone{font-size:11px}#hud{top:1.2%}#life{font-weight:bold}
+#caption:not(:empty){background:linear-gradient(90deg,transparent,#160f1fbd,transparent);padding:8px}
+#foot{font-weight:500}
+#hunt,#skills{position:fixed;left:50%;transform:translateX(-50%);font:600 13px system-ui;letter-spacing:.09em}
+#hunt{width:24vw;top:10%;color:#ffe3a9}#hunt i{height:4px;background:linear-gradient(90deg,#933455,#ffb58e)}
+#skills{bottom:8%;color:#a0ffed}#foot{background:#05111c80;padding:6px;bottom:1%}
+</style>
+<canvas></canvas><div id="veil"></div><div id="hud" hidden><small id="zone"></small><h2 id="title"></h2><div id="hint"><b>↑</b> &nbsp;<span></span></div><div id="caption"></div><div id="hunt"></div><div id="skills"></div><div id="foot">WASD Move　 C Sprint　 Shift Dodge　 Space Jump　 J / LMB Blade　 K / RMB Parry　 Q Bind　 R Eclipse　 Tab Target　 Esc Pause</div></div>
+<div id="life"></div><div id="status"></div>
+<main><small>ZAFU　 ◆　 WILD ODYSSEY</small><h1>Whispering Forest</h1><p>Following the tracks…</p><div id="buttons"></div>
+<footer>Sword by <a href="https://sketchfab.com/nodgerty">nodgerty</a> · <a href="https://sketchfab.com/3d-models/free-the-crystal-elemental-sword-gameready-89e70340af6745259f40f47c22b7be7e">The Crystal Elemental Sword</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Resized textures, adjusted grip and materials · Motion and gear by Kay Lousberg (CC0)<br>Cast · <a href="https://sketchfab.com/3d-models/free-model-rigged-fantasy-knight-character-674a92bf33724d42888be228fa856392">Fantasy Knight by Michael Fry</a> · <a href="https://sketchfab.com/3d-models/fantasy-hero-e2980f83dd674e789bc4c780b859c62f">Fantasy Hero by achrefrhm9</a> · CC BY 4.0 · Textures optimized, motion retargeted, Hero rig added<br>Voices · <a href="https://n0ssyndrome.itch.io/rpg-voice-pack">RPG Voice Pack by N0sSyndrome</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://johncarroll.itch.io/warrior-voice-pack">John</a> · <a href="https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound">Nox Sound</a> · <a href="https://topmademarti.itch.io/female-combat-voice-pack-free-version">Marti Topmade</a> · Trimmed, filtered, resampled and mixed<br>Music · <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100562">Ominous by Kevin MacLeod (incompetech.com)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Edited and looped · Nature ambience by Nox Sound (CC0)</footer></main><script>/*GAME*/</script></html>

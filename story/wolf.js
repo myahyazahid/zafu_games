@@ -55,11 +55,11 @@ export function makeWolf(scene,model,spirit=false){
   sign:i<2?1:-1,phase:i===0||i===3?0:Math.PI
  }))
  const height=body.position.y
- function pose(t,run,crouch,leap,sniff,pulse){
+ function pose(t,run,crouch,leap,sniff,pulse,gait){
   curse.value=pulse
-  const cycle=t*(spirit?15:12)
+  const cycle=gait?.cycle??t*(spirit?15:12)
   const bow=Math.max(crouch,sniff*.78)
-  const drop=.13*bow+run*(.064-.026*Math.cos(cycle*2))
+  const drop=.13*bow+run*(.064-.026*Math.cos(cycle*2))+(gait?.sink||0)
   body.position.y=height+.62*leap-drop
   neck.rotation.x=.031*Math.sin(t*3)+1.27*sniff+.31*crouch+.25*leap
   head.rotation.x=.029*Math.sin(t*2)+.29*sniff-.23*crouch-.12*leap
@@ -68,10 +68,11 @@ export function makeWolf(scene,model,spirit=false){
   tip.rotation.y=.23*Math.sin(t*3.3-.7)
   tip.rotation.x=.1*Math.sin(t*4)
   for(const {upper,lower,paw,sign,phase} of legs){
-   const swing=Math.sin(cycle+phase)*run,lift=Math.max(0,Math.cos(cycle+phase))*run
+   const stride=cycle+phase+(gait?.gallop||0)*((phase?-.76*Math.PI:0)+(sign<0?2.85:0))
+   const swing=Math.sin(stride)*run,lift=Math.max(0,Math.cos(stride))*run
    // Solve the two leg segments to keep each stance paw grounded.
    const a=lower.position,b=paw.position
-   const z=a.z+b.z+.28*swing,y=-a.y-b.y-drop-.155*lift
+   const z=a.z+b.z+.28*swing,y=-a.y-b.y-drop-.155*lift-(gait?sign*gait.pitch*.54:0)
    const l1=Math.hypot(a.y,a.z),l2=Math.hypot(b.y,b.z)
    const knee=sign*Math.acos(T.MathUtils.clamp((z*z+y*y-l1*l1-l2*l2)/(2*l1*l2),-1,1))
    const angle=Math.atan2(z,y)-Math.atan2(l2*Math.sin(knee),l1+l2*Math.cos(knee))

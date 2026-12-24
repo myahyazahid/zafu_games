@@ -1,19 +1,28 @@
 # ZAFU · Wild Odyssey
 
-**Two Short Whistles · v0.4 · English production documents**
+**5D G03** - [The Forbidden Ruins](../output/builds/forbidden-ruins-v01.html) / [Gallery](../output/previews/forbidden-ruins-v01.html) / [Audit](environment/forbidden-ruins-v01.md). Standalone through Temple Stairway. Private review only. First-player pacing remains open.
+
+**5D · G02** — [Whispering Forest](../output/builds/whispering-forest-v01.html) · [Gallery](../output/previews/whispering-forest-v01.html) · [Audit](environment/whispering-forest-v01.md). Standalone through Misty Canyon. Private review only. First-player pacing remains open.
+
+[The Silent Village · G01](../output/builds/silent-village-v01.html) · [Galeri](../output/previews/silent-village-v01.html) · [Audit](environment/silent-village-v01.md)
+
+[The Crossing · 5C](../output/builds/journey-v01.html) · [Preview](../output/previews/journey-v01.jpg) · [Build dan pengujian](../story/README.md#5c--the-crossing)
+
+**Two Short Whistles · v0.5 design · v0.4 playable build**
 
 Zafu follows a gray wolf into the ruins to find Lyra. The deeper he goes, the more the evidence points back to him.
 
 | Start here | Contents |
 | --- | --- |
+| [Spirit Blade trial](../output/builds/spirit-blade-v07.html) | Stage 5B.2 standalone combat arena |
 | [Current status](STATUS.md) | Playable milestone, cinematic previews and planned work |
 | [Character index](../assets/characters/README.md) · [Output catalog](../output/README.md) | Models, references, previews, builds and archives |
 | [Project structure and naming rules](../rules.md) | Folder map, asset versions, documentation and Git checklist |
-| [Interactive storyboard](storyboard/gerhana/index.html) | Seven chapters, 24 illustrated panels and review notes |
-| [Full script](storyboard/gerhana/alur.md) | Camera, action, dialogue and 14 cinematic transitions |
-| [English AI voice script](storyboard/gerhana/voice.md) · [CSV](storyboard/gerhana/voice.csv) | 29 takes for four speaking roles |
+| [Interactive storyboard](storyboard/gerhana/index.html) | Seven chapters, 24 review beats and action blocking |
+| [Full script](storyboard/gerhana/alur.md) | Camera, action, dialogue and five major films |
+| [Planned English lines](storyboard/gerhana/voice-v05.csv) · [v0.4 recordings](storyboard/gerhana/voice.md) | 23 planned takes for the revised story |
 | [Product requirements](PRD.md) | Gameplay, 27-minute pacing, English-only presentation, 60 MB budget and tests |
-| [Production roadmap](TAHAPAN.md) | Milestone evidence and remaining production tasks |
+| [Production roadmap](TAHAPAN.md) | Spirit Blade prototype, seven arena revisions and verification |
 | [Play the story build](../story/release/index.html) · [ZIP](../output/Zafu-v04.zip) | Seven chapters, English UI and a voiced opening sample |
 | [Test notes](../story/README.md) · [Size report](../story/size-report.json) | Reproducible build and browser checks |
 | [Previous story](../output/story-v03/index.html) · [Practice build](../prototype/index.html) | Earlier gameplay and asset references |

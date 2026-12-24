@@ -1,11 +1,49 @@
 # Katalog output Zafu
 
+**5D G03** - [The Forbidden Ruins](../output/builds/forbidden-ruins-v01.html) / [Gallery](../output/previews/forbidden-ruins-v01.html) / [Audit](../docs/environment/forbidden-ruins-v01.md). Standalone through Temple Stairway. Private review only. First-player pacing remains open.
+
+**5D · G02** — [Whispering Forest](../output/builds/whispering-forest-v01.html) · [Gallery](../output/previews/whispering-forest-v01.html) · [Audit](../docs/environment/whispering-forest-v01.md). Standalone through Misty Canyon. Private review only. First-player pacing remains open.
+
+**G01 V10** - [The Silent Village](../output/builds/silent-village-v10.html). Walking and sprinting are silent. V9 combat, voices, music and ambience are preserved. Private review only.
+
+**G01 V9** - [The Silent Village](../output/builds/silent-village-v09.html) / [Combat mix](../output/previews/village-cast-v06.mp4) / [Ambience study](../output/previews/village-ambience-v01.mp3). Offline, private review. The 40-second study uses an accelerated route and +6 dB monitoring gain.
+
+**G01 V8** - [The Silent Village](../output/builds/silent-village-v08.html) / [Gameplay with voices](../output/previews/village-cast-v05.mp4) / [27 selected takes](../output/previews/sound-room-v04.html). Private review only. Keep AMVs and third-party voices local.
+
+[Sound Room V3](previews/sound-room-v03.html) - Private offline voice review, 849 takes. Keep this local. The player embeds third-party audio. V7 gameplay and V2 sword auditions are unchanged. See [build notes](../story/README.md#sound-room-v3).
+
+**G01 V7** - [The Silent Village](../output/builds/silent-village-v07.html) / [Metal combo preview](../output/previews/village-combat-sfx-v03.mp3). Red knight contacts 02 and 62, parry 01. Private AMVs review only.
+
+**G01 V6** - [The Silent Village](../output/builds/silent-village-v06.html) / [Spirit Blade comparison](../output/previews/spirit-blade-ab-v01.mp3) / [Full mix](../output/previews/village-combat-sfx-v02.mp3). V5 starts at 0 s and V6 at 6 s in the comparison. Private AMVs review only.
+
+**G01 V5** - [The Silent Village](../output/builds/silent-village-v05.html) / [Combat video](../output/previews/village-cast-v04.mp4) / [19-second audio test](../output/previews/village-combat-sfx-v01.mp3). Private AMVs review build. Confirm audio rights before publication.
+
+[Sound Room V2](previews/sound-room-v02.html) - [63 cleaned WAV clips and cue sheet](packages/amvs-sfx-v01.zip). Private AMVs review only. Rebuild with `python -I story/prepare-amvs.py <source.mp4>` then `node story/build-sound-room.cjs --amvs`. Requires FFmpeg, NumPy and SciPy. Stereo 44.1 kHz, 16-bit PCM. Match the loudest 200 ms at -19 dB K-weighted with a -2 dB oversampled peak ceiling. Layered cues retain sounds from the original mix.
+
+**G01 V11** - [The Silent Village](../output/builds/silent-village-v11.html) · [Staged 10-second preview](../output/previews/village-release-v01.mp4). Each cursed villager has 42 HP. At zero, smoke rises and the villager collapses, breathes and stays down until reset. Both can still be bypassed. A [Quaternius civilian](../assets/characters/village-cast/README.md) watches from the shutter. Walking and sprinting remain silent. Private review only while combat audio rights are unresolved.
+
+[Sound Room](previews/sound-room-v01.html) - Preview V4 cues, play combat and audition local ZIP files. Rebuild with `node story/build-sound-room.cjs`.
+
+**G01 V4** - [The Silent Village](../output/builds/silent-village-v04.html) / [Combat and sound preview](../output/previews/village-cast-v03.mp4). Efek tebasan, percikan, audio lokal dan perbaikan kamera. Tekan M untuk audio.
+
+**G01 V3** - [The Silent Village](../output/builds/silent-village-v03.html) / [Combat preview](../output/previews/village-cast-v02.mp4) / [Animation sources](../assets/characters/village-cast/README.md#v3-motion). Empat penyergapan bertahap, dua serangan dari atas. Pilih Enter the village untuk mulai dari desa.
+
+**G01 V2** · [Mainkan](../output/builds/silent-village-v02.html) · [Rekaman combat](../output/previews/village-cast-v01.mp4) · [Model dan atribusi](../assets/characters/village-cast/README.md). Empat karakter baru, 13,22 MB. Build V1 tetap tersedia.
+
+[The Silent Village · 5D G01](builds/silent-village-v01.html) · [Galeri](previews/silent-village-v01.html) · HTML offline 11,26 MB · Desa sampai pintu hutan.
+
+[The Crossing · 5C](builds/journey-v01.html) · [Preview](previews/journey-v01.jpg) · 6.47 MB · Prototipe perjalanan offline tanpa combat.
+
 [Beranda](../README.md) · [Aturan penempatan file baru](../rules.md)
 
 ## Build dan sinematik
 
 | Kategori | Hasil | Sumber |
 | --- | --- | --- |
+| 5B.2 | [Ash Sentinels · V7](builds/spirit-blade-v07.html) · [Gameplay](previews/ash-sentinels-v07.mp4) | [Build and tests](../story/README.md#stage-5b2--ash-sentinels) |
+| 5B.1 | [The Cursed Hunt · V6](builds/spirit-blade-v06.html) · [Wolf combat](previews/wolf-combat-v06.mp4) · [Side view 0.5×](previews/wolf-profile-v06.mp4) | [Rebuild](../story/README.md#wolf-motion) |
+| 5B | [The Cursed Hunt · V5](builds/spirit-blade-v05.html) · [Silent replay](previews/wolf-combat-v05.mp4) | [Build](../story/build-blade.cjs) · [Checks](../story/check-hunt.cjs) |
+| 5A.1 | [Spirit Blade V4](builds/spirit-blade-v04.html) · [V3 vs V4](previews/spirit-blade-motion-v04.mp4) · [Spirit Blade V3](builds/spirit-blade-v03.html) · [Motion comparison](previews/spirit-blade-motion-v03.mp4) · [V2](builds/spirit-blade-v02.html) · [V1](builds/spirit-blade-v01.html) | [Build](../story/build-blade.cjs) |
 | Game | [ZIP v0.4](Zafu-v04.zip) · [Buka lokal](../story/release/index.html) | [Build](../story/build.cjs) |
 | Bukit, prototype pertama | [Player HTML](Ridge.html) · [Video 15 detik](Zafu-Ridge.mp4) | [Kode](../story/ridge/film.js) |
 | Cinematic V2 | [Demo](Zafu-Cinematic-V2.html) · [Perbandingan](Zafu-V2-Comparison.html) | [Kode](../cinematic-v2/main.js) |

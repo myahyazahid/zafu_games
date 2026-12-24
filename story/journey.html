@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Zafu • The Crossing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121b;color:#fff4d7;text-align:center;font:18px Georgia,serif}
+canvas,main,#veil{position:fixed;inset:0;width:100%;height:100%}
+#veil{background:radial-gradient(ellipse,transparent 42%,#0a091369 90%,#050611bf);pointer-events:none}
+main{display:grid;place-content:center;background:linear-gradient(90deg,#080a14ab,#11121ad9,#090a1344);backdrop-filter:blur(4px)}
+[hidden]{display:none!important}h1{font-size:clamp(40px,6vw,84px);font-weight:400;margin:16px auto}
+p{line-height:1.6;margin:8px auto 30px;color:#ded2bb}
+small,button,#foot,#status{font:600 13px system-ui;letter-spacing:.08em}
+small{color:#f7c176;letter-spacing:.32em}
+button{background:#172a31cc;color:#ffdf9f;border:1px solid #b69258;padding:15px;margin:6px auto;width:280px;cursor:pointer}
+button:hover,button:focus{background:#e9c689;color:#171924}
+#hud,#status,#foot,footer{position:fixed;left:0;width:100%;text-shadow:0 2px 5px black;pointer-events:none}
+#hud{top:4%}h2{font-weight:400;margin:6px}#hint{display:inline-block;background:#09151dcc;border:1px solid #a9875c;border-radius:32px;padding:8px 18px;font:15px system-ui}
+b{display:inline-block;color:#ffda88}#status{top:6%;text-align:right;padding-right:4vw;color:#a5ffdc}
+#foot,footer{bottom:4%;font-weight:400}footer{pointer-events:auto;font:12px system-ui}a{color:#dbcdad}
+</style>
+<canvas></canvas><div id="veil"></div><div id="hud" hidden><small id="zone"></small><h2 id="title"></h2><div id="hint"><b>↑</b> &nbsp;<span></span></div><div id="foot">WASD Move　 C Sprint　 Space Jump　 Shift Dodge　 Mouse / ← → Turn　 Esc Pause</div></div>
+<div id="status"></div>
+<main><small>ZAFU　 ◆　 WILD ODYSSEY</small><h1>The Crossing</h1><p>Preparing the mountain pass…</p><div id="buttons"></div>
+<footer>Sword by <a href="https://sketchfab.com/nodgerty">nodgerty</a> · <a href="https://sketchfab.com/3d-models/free-the-crystal-elemental-sword-gameready-89e70340af6745259f40f47c22b7be7e">The Crystal Elemental Sword</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Resized textures, adjusted grip and materials</footer></main><script>/*GAME*/</script></html>

@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Zafu • Spirit Blade</title>
+<style>
+*{box-sizing:border-box}body{background:#090a14;color:#fff5da;margin:0;font:15px Georgia;overflow:hidden}
+canvas,main,section{position:absolute;inset:0;width:100%;height:100%}
+main{pointer-events:none;background:radial-gradient(ellipse,transparent 51%,#09041388);text-shadow:0 2px 4px #000}
+#boss,aside,#call{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#boss{top:4%;width:44%;font-size:clamp(16px,2.6vh,26px);letter-spacing:2px}
+small,button,b,footer,aside{font:600 12px system-ui;letter-spacing:1.6px;color:#ffe0a7}
+i{display:block;height:9px;background:#110e1edd;outline:1px solid #d3b57499;transform:skew(-22deg);margin:7px auto}
+u{display:block;background:linear-gradient(90deg,#a52526,#ff8956);height:100%;transform-origin:left}
+#hp{background:linear-gradient(90deg,#159d88,#9effef)}#mana{background:#65bfff}#rage{background:#ffbd43}
+#stats{position:absolute;bottom:7%;left:4%;width:23%}#stats i+i{height:4px}
+#call{top:16%;font:700 16px system-ui;color:#ffbd8d;letter-spacing:2px}
+#combo{position:absolute;right:5%;top:34%;font-size:28px;color:#aaffed}
+footer{position:absolute;right:4%;bottom:7%;text-align:right;line-height:2;color:#fff;letter-spacing:.5px}
+aside{bottom:2%;width:95%;font-size:11px;color:#dcd4ce}#fps{position:absolute;top:4%;right:3%}
+section{display:grid;place-content:center;text-align:center;justify-items:center;background:linear-gradient(90deg,#04040b77,#070712c4,#04040b77);line-height:1.8}
+h1{font:normal clamp(44px,8vh,88px) Georgia;margin:.15em 0;color:#fff5dc}
+p{margin:8px auto 22px;color:#e6e1dd}
+button{padding:13px 22px;border:1px solid #b89759;background:#151422de;margin:4px;cursor:pointer;color:#ffedc1}
+button:hover,button:focus{background:#ffdeb3;color:#1e1211}button:disabled{opacity:.4}
+[hidden]{display:none}#reticle{position:absolute;transform:translate(-50%,-50%);font-size:24px;color:#fff}
+section a{color:#abebde}section{overflow:auto;max-height:100vh}
+</style>
+<canvas></canvas><main hidden>
+<div id="boss"><small id="phase"></small><div id="name"></div><i><u id="health"></u></i></div>
+<div id="stats"><b>Z A F U　 /　</b><b id="read"></b><i><u id="hp"></u></i><i><u id="mana"></u></i><i><u id="rage"></u></i></div>
+<div id="call"></div><div id="combo"></div><div id="reticle">◇</div>
+<footer id="skills"></footer><aside>J / CLICK　Strike　 ·　 RMB　Parry　 ·　 SHIFT　Dodge　 ·　 SPACE　Jump　 ·　 TAB　Camera lock　 ·　 ESC　Pause</aside><small id="fps"></small>
+</main>
+<section><small>Z A F U　 /　 W I L D　 O D Y S S E Y　　 •　　 T R I A L　 0 5 B . 2</small>
+<h1>Spirit Blade</h1><div id="sub">Preparing the eclipse…</div>
+<p>WASD to turn and run　 ·　 C to sprint　 ·　 Mouse or arrows to turn　 ·　 Tab for camera lock<br>
+Tap J or left click five times to launch and plunge. Hold after a cut, release for Crescent Blade.<br>
+Jump over the burning sweep. Dash once in air. Parry with right click or K, then strike to counter.<br>
+E　Wolf Dash after bonding　　 Q　Root Bind　　 R　Eclipse Awakening　　 M　Sound　　 V　Reduced motion　　 L　Quality</p>
+<div><button hidden id="resume">Resume</button><button disabled id="hunt" style="background:#195047;color:white">The Cursed Hunt</button><button disabled id="duel">Hollow Guardian</button><button disabled id="pack">Ash Sentinels</button></div>
+<small id="prefs"></small><small style="margin-top:15px;font:12px system-ui;letter-spacing:0">Swords by <a href="https://sketchfab.com/nodgerty">nodgerty</a> · <a href="https://sketchfab.com/3d-models/free-the-crystal-elemental-sword-gameready-89e70340af6745259f40f47c22b7be7e">The Crystal Elemental Sword</a> / <a href="https://sketchfab.com/3d-models/free-magma-forged-hook-sword-fantasy-sword-3e6fba48a13e4bd9b3335bc6451d21a1">Magma-Forged Hook Sword</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Textures resized, grips aligned and materials adjusted.<br>Wolf animation adapted from Quaternius and Soresa Assets. Ash Sentinels by Kay Lousberg (CC0).</small></section><script>/*GAME*/</script></html>

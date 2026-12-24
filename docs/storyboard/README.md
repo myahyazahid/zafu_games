@@ -1,60 +1,18 @@
-# ZAFU · Wild Odyssey — Storyboard v0.4
+# ZAFU · Wild Odyssey — Two Short Whistles · v0.5
 
-[Open the English storyboard](gerhana/index.html) · [Read the full script](gerhana/alur.md) · [Voice direction](gerhana/voice.md) · [Recording CSV](gerhana/voice.csv) · [PRD](../PRD.md) · [Roadmap](../TAHAPAN.md)
+[Open the interactive board](gerhana/index.html) · [Read the shot list](gerhana/alur.md) · [English dialogue](gerhana/voice-v05.csv) · [PRD](../PRD.md) · [Production plan](../TAHAPAN.md)
 
-| Chapter | First run | Play | Scenes | Save ID |
-| --- | --- | --- | --- | --- |
-| 1. The Silent Village | 00:00–04:00 | 03:30 | 00:30 | `village` |
-| 2. The Hunted | 04:00–08:00 | 03:39 | 00:21 | `forest` |
-| 3. The Forbidden Ruins | 08:00–12:00 | 03:48 | 00:12 | `ruins` |
-| 4. The Prisoner | 12:00–16:00 | 03:30 | 00:30 | `prison` |
-| 5. The Betrayal | 16:00–20:00 | 03:00 | 01:00 | `mirror` |
-| 6. The Hollow Guardian | 20:00–25:00 | 04:30 | 00:30 | `guardian` |
-| 7. Escape | 25:00–27:00 | 01:18 | 00:42 | `escape` |
-| Total | 27:00 | 23:15 | 03:45 | complete |
+Seven playable chapters. Only the opening, reunion, confession, awakening and ending interrupt play. The 24 panels are review beats. Adjacent panels with the same film ID share a single playback and skip.
 
-Use the chapter buttons or arrow keys to browse. Select an illustration to enlarge it. Export notes before switching browsers. Review art is separate from the runtime budget.
+| Chapter | Clock | Play | Film | Objective |
+| --- | --- | ---: | ---: | --- |
+| 1. The Silent Village | 00:00–04:00 | 03:00 | 01:00 | Survive and leave the village. |
+| 2. The Cursed Hunt | 04:00–08:00 | 04:00 | 00:00 | Hunt the Shadow Wolf. |
+| 3. The Forbidden Ruins | 08:00–11:00 | 03:00 | 00:00 | Reach the underground temple. |
+| 4. The Prisoner | 11:00–15:00 | 03:35 | 00:25 | Rescue Lyra. |
+| 5. The Betrayal | 15:00–19:00 | 03:15 | 00:45 | Defeat the Captain. |
+| 6. The Hollow Guardian | 19:00–24:00 | 04:40 | 00:20 | Defeat the Hollow Guardian. |
+| 7. The Final Escape | 24:00–27:00 | 02:20 | 00:40 | Get Lyra out and return to the ridge. |
+| **Total** | **27:00** | **23:50** | **03:10** | First run with all five films |
 
-## 1. [The Silent Village](gerhana/index.html#panel-01)
-
-Zafu wakes with no memory of last night. Deep gouges run from his family home to the fallen bell tower. The one neighbor who recognizes him bolts the door.
-
-**Objective** — Find Lyra and get out of the village.
-
-## 2. [The Hunted](gerhana/index.html#panel-04)
-
-A gray wolf stalks Zafu through the pines. Each time the thorns on its back tighten, the animal lunges against its will.
-
-**Objective** — Follow the whistles and free the wolf.
-
-## 3. [The Forbidden Ruins](gerhana/index.html#panel-07)
-
-The Order of the Eclipse kept people in cages here. One drawing shows the scar on Zafu’s hand. His body remembers the shrine before his mind does.
-
-**Objective** — Learn to shift and follow Lyra’s scent.
-
-## 4. [The Prisoner](gerhana/index.html#panel-10)
-
-Lyra recognizes Zafu before he shifts back. She knows every trap in the prison. When he asks how long she has been here, she tells him to stay away from the mirror.
-
-**Objective** — Free Lyra and cross the bridge together.
-
-## 5. [The Betrayal](gerhana/index.html#panel-13)
-
-The village Captain leads the Order. He triggered Zafu’s first uncontrolled shift. Lyra offered to take the curse in exchange for her brother’s life. The Captain needs both siblings to wake the Guardian.
-
-**Objective** — Recover last night’s memory and stop the Captain.
-
-## 6. [The Hollow Guardian](gerhana/index.html#panel-17)
-
-The Guardian draws power from Lyra’s mark. Each broken crystal brings the shadow wolf closer. Lyra calls Zafu back with the whistle they shared as children.
-
-**Objective** — Break the ritual without losing control.
-
-## 7. [Escape](gerhana/index.html#panel-22)
-
-The siblings race through the collapsing temple. At the place where he woke, Zafu can finally face what happened to the village.
-
-**Objective** — Get Lyra out and return to the ridge.
-
-[Archived seed story](v0.3.md) · [Archived earlier route](v0.2.md)
+Use chapter tabs or arrow keys. Each panel has camera, action and sound notes. Export feedback from the same browser. New notes use a separate key. [The original board and its notes](gerhana/index-v04.html), [previous script](gerhana/alur-v04.md) and [recorded lines](gerhana/voice.csv) still describe the playable v0.4 branch. The new take list contains 23 planned lines. Validate delivery and rights before reusing any recording.

@@ -7,7 +7,7 @@ import {architecture} from '../cinematic-v2/architecture.js'
 import {inflateSync} from 'three/addons/libs/fflate.module.js'
 import crownData from '../cinematic-v2/crown.glb'
 
-export async function town(root,ground,shade,materials,wall){
+export async function town(root,ground,shade,materials,wall,yard=false){
  const clock={value:0},trunks=new T.Group(),safe=new T.Group(),ruin=new T.Group(),front=new T.Group()
  root.add(trunks,safe,ruin,front)
  const [tree,{scene:crown}]=await Promise.all([grove(trunks,clock),new GLTFLoader().parseAsync(inflateSync(bytesOf(crownData)).buffer,'')])
@@ -71,10 +71,11 @@ export async function town(root,ground,shade,materials,wall){
  height=0
  for(const s of [-1,1]){
   for(const [x,z,h] of [[4.78,51.5,8.1],[5.37,37.85,7.3],[5.35,31.42,5.9],[9.8,23.9,10.2],[12.3,46,11.2]]){
-   tree(x*s,ground(x,z)-.08,z,h*(1+.08*s));wall(x*s,z,.68,.73)
+   const trunk=yard&&s<0&&z===31.42?-10.52:x*s
+   tree(trunk,ground(trunk,z)-.08,z,h*(1+.08*s));wall(trunk,z,.68,.73)
   }
   for(const [i,z] of [28,35,42,49].entries()){
-   const x=s*(i===2?10:8.8),u=x-s*2.9
+   const x=s*(yard&&s<0&&i<2?13:i===2?10:8.8),u=x-s*2.9
    height=ground(x,z)
    const h=4.95+.27*Math.cos(z)
    if(i!==2)craft.shop(x,z,5.8,h,5.4)
@@ -96,7 +97,7 @@ export async function town(root,ground,shade,materials,wall){
   height=0
   for(const z of [25.9,30,38.6,44.7,50.1]){
    const x=s*(z>37&&z<46?5.73:3.54),y=ground(x,z)
-   if(z>37&&z<46)continue
+   if(z>37&&z<46||yard&&s===-1&&z===30)continue
    wall(x,z,.34,.34)
    put(block,0x907660,x,y+.29,z,.48,.67,.48)
    put(cube,metal,x,y+1.46,z,.129,2.1,.129)
@@ -236,7 +237,7 @@ export async function town(root,ground,shade,materials,wall){
  for(const h of [.68,2.23])put(cube,metal,0,base+h,46.21,2.81,.13,.1)
  for(const a of [-1,1])put(round,brass,a*.16,base+1.29,46.3,.091,.091,.075)
  for(const s of [-1,1])for(const z of [28,35,42,49]){
-  const x=s*(z===42?10:8.8)
+  const x=s*(yard&&s<0&&z<37?13:z===42?10:8.8)
   for(const a of [-1,1])put(tiles,0x794139,x+a*1.54,ground(x,z)+6.16,z,4.23,.18,6.12,0,0,-a*.674)
  }
  batch(ruin)
@@ -265,7 +266,7 @@ export async function town(root,ground,shade,materials,wall){
     float f=noise(q)+.47*noise(q*2.2)+.23*noise(q*4.5);
     float edge=abs(v.x-.5)*2.+v.y*1.24+.28;
     float a=smoothstep(edge,edge+.29,f*.64+.59)*smoothstep(0.,.11,v.y)*(1.-smoothstep(.68,1.,p.y));
-    gl_FragColor=vec4(mix(vec3(2.6,.16,.012),vec3(4.8,1.57,.13),a*(1.-p.y)),a*.89);
+    gl_FragColor=vec4(mix(vec3(2.6,.16,.012),vec3(4.8,1.57,.13),a*(1.-p.y)),a*${yard?'.68':'.89'});
    }`
  })
  const sources=[[-3.48,46.98,0],[4.48,46.99,0],[-4.89,29.3,.02],[4.55,37.42,0],[-6.4,36,5.6],[6.9,50,5.55],[-7.66,49,5.48],[7.5,29,5.74]]

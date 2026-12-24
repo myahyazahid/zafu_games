@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zafu · Sound Room V3</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:32px 20px 90px;background:radial-gradient(ellipse at 85% 0,#1b3937,transparent 590px),#0b1217;color:#f3efdf;font:15px system-ui}small,h3{letter-spacing:.16em;font-size:12px;color:#ecc87b}h1,h2{font:40px Georgia;margin:10px 0}h2{font-size:26px}a{color:#98e0d1;text-underline-offset:4px}p,summary{color:#b2c5ca;line-height:1.55}header,.flex,nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{position:sticky;top:0;background:#14252c;border:1px solid #395653;border-radius:12px;box-shadow:0 9px 24px #0006;padding:15px;margin:22px 0;z-index:1}button,select,input[type=search]{padding:10px 13px;font:600 14px system-ui;border:1px solid #38544f;background:#162b32;color:#dbeae6;border-radius:8px;cursor:pointer}button:hover,button[aria-pressed=true],.active{color:#102721;background:#9ae7cf}button:focus-visible{outline:2px solid #ffc876}input{accent-color:#a5f6d5;vertical-align:middle}#now{flex:1;min-width:170px;color:#aff6df}#all{background:#f2cb86;color:#201813}progress{width:100%;height:4px;accent-color:#ffc567}#vol{width:100px}nav{margin-bottom:18px}nav button{flex:auto;padding:14px 10px}#summary{font-size:14px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}article{border:1px solid #2d424a;border-radius:12px;padding:14px;background:#142129;min-width:0}article p{font-size:13px;margin:8px 0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}article b{color:#ffd68d}article div button:first-child{flex:1}article div button:last-child{font-size:19px;padding:6px 11px}h2{grid-column:1/-1;margin:18px 0 4px}#picks{color:#efce90;overflow-wrap:anywhere}details{padding:12px 0}summary{cursor:pointer}input[type=search]{max-width:100%;width:180px}#brand{justify-content:space-between}#links{line-height:1.9}#links a{display:inline-block;min-width:150px}
+</style>
+<div class="flex" id="brand"><small>ZAFU　/　SOUND ROOM　03</small><a href="sound-room-v02.html">Sword effects ↗</a></div>
+<h1>Combat voices</h1><p>Private audition · Star takes to shortlist them. Knights share John’s takes. Zafu and Villager share male Nox takes.</p>
+<header><strong id="now" role="status">Ready to listen</strong><button id="all">▶ Play group</button><button id="stop">■ Stop</button><label>Volume <input id="vol" type="range" value="65"></label><progress max="1" value="0" id="meter"></progress></header>
+<nav id="roles"></nav>
+<div class="flex"><select id="action" aria-label="Action"></select><select id="pack" aria-label="Source"></select><input id="search" type="search" placeholder="ID or filename"><label><input type="checkbox" id="fav"> Favorites only</label><button id="copy">Copy picks</button></div>
+<p id="picks"></p><details><summary>Sources & credits</summary><div id="links"></div><p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Local review only. Keep credits with the project. Do not share this player or redistribute the recordings.</p></details>
+<div id="summary"></div><div id="grid"></div>
+<script>
+const clips=/*CLIPS*/,packs=/*PACKS*/
+const $=id=>document.getElementById(id),el=(tag,text)=>{const x=document.createElement(tag);x.textContent=text;return x}
+const groups=['Zafu','Red Knight','Elite Knight','Villager','Witch','All']
+let role=groups[0],favorites=new Set(),serial=0,playlist=[],playing
+const key='zafu.voices.v3'
+try{favorites=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+const audio=new Audio()
+audio.volume=.65
+function stop(){
+ serial++;audio.pause();audio.onended=null;audio.onerror=null
+ playing?.classList.remove('active');playing=null
+ $('now').textContent='Ready to listen';$('meter').value=0
+}
+function play(i,more=false){
+ stop()
+ const n=serial,{r,b}=playlist[i]
+ playing=b;b.classList.add('active')
+ $('now').textContent=r.id+' · '+r.action
+ audio.src='data:audio/mpeg;base64,'+r.data
+ audio.onended=()=>{if(n!==serial)return;stop();const j=serial
+ if(more&&i+1<playlist.length)setTimeout(()=>{if(j===serial)play(i+1,true)},280)}
+ audio.onerror=()=>{if(serial===n){stop();$('now').textContent='Playback error · '+r.id}}
+ audio.play().catch(()=>{if(n===serial)audio.onerror?.()})
+}
+audio.ontimeupdate=()=>{$('meter').value=audio.currentTime/audio.duration||0}
+$('vol').oninput=e=>audio.volume=e.target.value/100
+$('stop').onclick=stop
+document.onkeydown=e=>{if(e.key==='Escape')stop()}
+$('all').onclick=()=>{if(playlist.length)play(0,true)}
+function picks(){
+ $('picks').textContent='★ '+favorites.size+' selected　'+[...favorites].join(' · ')
+}
+$('copy').onclick=async()=>{
+ const s=[...favorites].join(', ')
+ if(!s){$('picks').textContent='Star a take to save it first.';return}
+ try{await navigator.clipboard.writeText(s);$('picks').textContent='Copied　'+s}
+ catch{window.prompt('Copy selected IDs',s)}
+}
+for(const [i,p] of packs.entries()){
+ const link=el('a',p[0]);link.href=p[1];link.target='_blank';link.rel='noopener'
+ const line=el('div','');line.append(link,p[2]);$('links').append(line)
+}
+function options(id,names,all){
+ const node=$(id),value=node.value
+ node.replaceChildren(new Option(all,''))
+ for(const name of new Set(names))node.add(new Option(name,name))
+ if(names.includes(value))node.value=value
+}
+function configure(){
+ const list=clips.filter(r=>role==='All'||r.roles.includes(role))
+ options('pack',list.map(r=>packs[r.pack][0]),'All packs')
+ options('action',list.filter(r=>!$('pack').value||packs[r.pack][0]===$('pack').value).map(r=>r.action),'All actions')
+ for(const b of $('roles').children)b.setAttribute('aria-pressed',b.textContent===role)
+ render()
+}
+for(const name of groups){
+ const b=el('button',name);$('roles').append(b)
+ b.onclick=()=>{role=name;$('fav').checked=false;$('search').value=$('pack').value=$('action').value='';configure()}
+}
+function selection(r){return role+' / '+r.action+' / '+r.id}
+function chosen(r){return role==='All'?[...favorites].some(x=>x.endsWith('/ '+r.id)):favorites.has(selection(r))}
+function render(){
+ stop();playlist=[];picks()
+ const grid=$('grid');grid.replaceChildren()
+ const q=$('search').value.trim().toLowerCase()
+ let section=''
+ for(const r of clips){
+  if(role!=='All'&&!r.roles.includes(role)||$('fav').checked&&!chosen(r)||$('pack').value&&$('pack').value!==packs[r.pack][0]||$('action').value&&r.action!==$('action').value||!(r.id+' '+r.name).toLowerCase().includes(q))continue
+  if(section!==r.action){section=r.action;grid.append(el('h2',section))}
+  const card=el('article',''),row=el('div',''),b=el('button','▶ Play'),star=el('button','')
+  row.className='flex'
+  const i=playlist.length;playlist.push({r,b});b.onclick=()=>play(i)
+  function update(){const on=chosen(r);star.textContent=on?'★':'☆';star.setAttribute('aria-pressed',on);star.setAttribute('aria-label','Star '+r.id)}
+  update()
+  star.onclick=()=>{
+   if(chosen(r)){
+    if(role==='All')favorites=new Set([...favorites].filter(x=>!x.endsWith('/ '+r.id)))
+    else favorites.delete(selection(r))
+   }else favorites.add(selection(r))
+   try{localStorage.setItem(key,JSON.stringify([...favorites]))}catch{}
+   update();picks();if($('fav').checked)render()
+  }
+  row.append(b,star)
+  const label=el('p',r.name);label.title=r.name
+  card.append(el('b',r.id+'　'+r.duration+' s'),el('p',packs[r.pack][0]+' · '+r.voice),label,row);grid.append(card)
+ }
+ $('all').disabled=!playlist.length
+ $('summary').textContent=playlist.length+' of '+clips.length+' takes · '+role+' · Esc stops playback'
+ if(!playlist.length)grid.append(el('p','No matching takes. Try All or clear filters.'))
+}
+for(const id of ['action','pack','fav','search'])$(id).oninput=render
+$('pack').oninput=configure
+configure()
+</script></html>

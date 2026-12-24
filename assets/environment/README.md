@@ -1,5 +1,11 @@
 # Zafu environment assets
 
+[The Forbidden Ruins G03](../../docs/environment/forbidden-ruins-v01.md) uses existing village block diffuse and grassy cobblestone diffuse and normal textures on procedural arches, columns and paving. Cage, seals, fire, foliage and stairs are generated in [ruin-precinct.js](../../story/ruin-precinct.js).
+
+[Whispering Forest · G02](../../docs/environment/whispering-forest-v01.md) reuses the village grassy cobblestone diffuse and normal maps and medieval wood diffuse on procedural terrain, rock and tree meshes. Water, mist and shafts are generated in the chapter.
+
+[Spirit Blade · weapon credits and GLBs](spirit-blade/README.md)
+
 ## The Silent Village · Stage 4A
 
 The village uses eight models and five texture sets under [Poly Haven's CC0 asset license](https://polyhaven.com/license). The local files are optimized derivatives of the 1K downloads. Each source file was checked against its published checksum. The models retain their geometry, UVs and materials in self-contained GLBs with JPEG maps at 512 or 256 pixels. The surfaces use 768 px WebP color and 512 px OpenGL normal maps. The game embeds them for offline use.
