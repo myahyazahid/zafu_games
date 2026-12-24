@@ -1,5 +1,9 @@
 # Zafu environment assets
 
+**Mirror Hall V03** - [Play](../../output/builds/mirror-hall-v03.html) / [Compare](../../output/previews/mirror-hall-v03.html) / [Sources and build](../../docs/environment/mirror-hall-v03.md). Armored King, Vermilune, animated memory wolf, cage, timber door, side mirrors and Lyra UAL motion. Private review.
+
+[G04](../../docs/environment/the-prisoner-v01.md) reuses G03 wall and tile textures. [Prison](../../story/prison-block.js) adds cells, banners, light shafts and one planar mirror.
+
 [The Forbidden Ruins G03](../../docs/environment/forbidden-ruins-v01.md) uses existing village block diffuse and grassy cobblestone diffuse and normal textures on procedural arches, columns and paving. Cage, seals, fire, foliage and stairs are generated in [ruin-precinct.js](../../story/ruin-precinct.js).
 
 [Whispering Forest · G02](../../docs/environment/whispering-forest-v01.md) reuses the village grassy cobblestone diffuse and normal maps and medieval wood diffuse on procedural terrain, rock and tree meshes. Water, mist and shafts are generated in the chapter.

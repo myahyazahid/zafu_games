@@ -11,7 +11,7 @@ export function unpack(input){
  return new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'')
 }
 const stride=69
-function motions(){
+export function motions(){
  const data=unzlibSync(bytesOf(motionData))
  const size=new DataView(data.buffer,data.byteOffset).getUint32(0,true)
  const meta=JSON.parse(new TextDecoder().decode(data.subarray(4,4+size)))
@@ -32,13 +32,13 @@ const takes={
 }
 function point(o){return new V().setFromMatrixPosition(o.matrixWorld)}
 function rotation(o){return new Q().setFromRotationMatrix(new T.Matrix4().extractRotation(o.matrixWorld))}
-function create(g,index,bank,clips,scene,shadow){
+export function create(g,index,bank,clips,scene,shadow,executioner=false){
  const body=g.scene,root=new T.Group(),floor=shadow(),materials=new Set()
  root.name='District actor '+index
  const trail=edge(scene,0xff5b18),base=new V(),tip=new V()
  const elite=index===1,villager=index>=2
  const box=new T.Box3().setFromObject(body,true)
- const scale=[1.95,2.15,1.76,1.68][index]/(box.max.y-box.min.y)
+ const scale=(executioner?2.58:[1.95,2.15,1.76,1.68][index])/(box.max.y-box.min.y)
  body.scale.multiplyScalar(scale)
  body.position.y=-box.min.y*scale
  if(elite)body.position.z=-.19
@@ -51,7 +51,7 @@ function create(g,index,bank,clips,scene,shadow){
    const m=o.material
    materials.add(m)
    m.transparent=false;m.alphaTest=.27;m.side=T.FrontSide
-   if(m.name==='material'&&index===0){m.emissive.setHex(0x962400);m.color.setHex(0x361007);m.emissiveIntensity=.68}
+   if(m.name==='material'&&index===0){m.emissive.setHex(0x962400);m.color.setHex(executioner?0x10172c:0x361007);m.emissiveIntensity=.68}
   }
  })
  const lookup=(...ids)=>{const b=bones[ids[index]];if(!b)throw Error('Missing '+ids[index]);return b}
@@ -89,7 +89,8 @@ function create(g,index,bank,clips,scene,shadow){
   feet.push([foot,point(foot).y])
   if(!index){
    const mount=new T.Group()
-   mount.add(bank[i?0:1].scene.children[0].clone());root.add(mount);mount.scale.setScalar(.82)
+   mount.add(bank[i?0:1].scene.children[0].clone());root.add(mount);mount.scale.setScalar(executioner?(i?1.42:.01):.82)
+   if(executioner&&i)mount.children[0].traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.emissive.setHex(0x581911)}})
    gear.push({mount,hand,id:j+2,offset:new Q().setFromEuler(new T.Euler(i?PI/2:0,i?0:PI/2,0))})
   }
  })
@@ -102,7 +103,8 @@ function create(g,index,bank,clips,scene,shadow){
  let owner,x,z,yaw,phase=0,hit=0,ground=0,lateral=0,previous,blend=0,walking=0,stunned=0
  const q=new Q(),b=new Q(),inv=new Q(),v=new V()
  function read(q,data,k){return q.set(data[k],data[k+1],data[k+2],data[k+3]).normalize()}
- return function pose(f,dt,state,camera){
+ return Object.assign(pose,{root,gear,head,limbs})
+ function pose(f,dt,state,camera){
   if(chips)chips.visible=false
   const dead=f.dead||0
   root.visible=floor.visible=!f.hidden&&dead<.92&&(state.chapter?.forest||state.chapter?.gallery||state.p.z>4)
@@ -212,7 +214,7 @@ function create(g,index,bank,clips,scene,shadow){
    const tool=index===0?gear[1].mount:limbs[1][2]
    tool.localToWorld(base.set(0,0,0))
    tool.localToWorld(tip.set(0,index===0?1.14:-1,0))
-   tip.sub(base).setLength(villager?.27:elite?1.28:1).add(base)
+   tip.sub(base).setLength(executioner?1.64:villager?.27:elite?1.28:1).add(base)
    trail(dt,base,tip)
   }else trail(dt)
   for(const {mount} of gear)mount.visible=dead<.7
@@ -232,4 +234,12 @@ export async function villageCast(scene,shadow){
  const clips=motions()
  const units=all.slice(2).map((g,i)=>create(g,i,all,clips,scene,shadow))
  return (s,dt,camera)=>units.forEach((draw,i)=>draw(s.cast?s.cast[i]:i<2?s.foes[i]:s.locals[i-2],dt,s,camera))
+}
+
+
+export async function prisonCast(scene,shadow,axe){
+ const [sword,shield,body,elite,second,head]=await Promise.all([...guardData,...castData,castData[0],axe].map(unpack))
+ const clips=motions(),bank=[sword,shield]
+ const draw=[create(body,0,bank,clips,scene,shadow),create(elite,1,bank,clips,scene,shadow),create(second,0,[head,shield],clips,scene,shadow,true)]
+ return (s,dt,camera)=>draw.forEach((pose,i)=>pose(s.cast[i],dt,s,camera))
 }

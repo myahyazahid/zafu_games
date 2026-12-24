@@ -27,11 +27,11 @@ export function makeFighter(source,group,pivot){
  // The giant's arm is longer than the source actor's. Aim through the
  // signalled lane at impact without moving the weapon out of the hand.
  function guide(f,u){
-  const w=1-ease(Math.abs(u),.04,1)
+  const w=1-ease(Math.abs(u),.04,f.reverse&&f.wind?3.88:1)
   if(!w)return
   const wrist=bones.WristR
   const local=group.worldToLocal(socket.getWorldPosition(anchor))
-  target.set(u*(f.kind?.85:2.7),f.kind?.96:.58,3.23).sub(local).normalize()
+  target.set(u*(f.kind?.85:2.7),f.kind?.96:.58,f.reverse?3.23+Math.abs(u)*1.34:3.23).sub(local).normalize()
   socket.getWorldDirection(line)
   line.applyQuaternion(group.getWorldQuaternion(q).invert())
   adjust.setFromUnitVectors(line,target)
@@ -79,19 +79,27 @@ export function makeFighter(source,group,pivot){
    bones.Spine.rotateZ(-.51*ease(stun+f.dead,.07,.42))
    root.position.y=2.4-1.76*ease(f.dead,0,.45)
   }else if(f.wind||f.swing){
-   const jump=f.kind&&f.enraged
+   const jump=f.kind&&f.enraged&&f.action!=='hammer'
    const [clip,first,hit,end]=jump?['Great Sword Jump Attack',11,34,46]:
     f.kind?['Great Sword Slash',4,27.5,39]:['Sword_Heavy_Combo',0,14.62,24]
    const progress=1-f.swing/.32
    const frame=f.wind?T.MathUtils.lerp(first,hit,charge*(1.39-.39*charge)):
     T.MathUtils.lerp(hit,end,progress*(.58+.42*progress))
-   play(f.seq,clip,frame,dt,.11,false,f)
+   play(f.seq,clip,f.reverse? (f.wind?T.MathUtils.lerp(end,hit,charge):T.MathUtils.lerp(hit,first,progress)):frame,dt,.11,false,f)
    root.position.y=2.4+(jump&&f.wind?.58*sin(PI*charge):0)
    const u=f.wind?(charge-1)*4:progress*3
    if(!f.kind){
     bones.ArmR.rotateZ(-.3*(1-ease(Math.abs(u),0,1.18)))
    }
-   guide(f,u)
+   guide(f,f.reverse?-u:u)
+   if(f.action==='hammer'||f.action==='fracture'){
+    // Put the free arm ahead of the sword during the overhead clip.
+    const lift=ease(charge,0,.51)*(1-ease(charge,.57,1))
+    const drive=1-ease(Math.abs(u),0,1.42)
+    bones.ArmL.rotateZ(2.28*lift+.54*drive)
+    bones.ElbowL.rotateZ(.56*lift)
+    bones.Spine.rotateZ(-.52*drive)
+   }
   }else{
    root.position.y=2.4
    if(walk>.37)play('advance','Walk_Loop',phase%30,dt,.13,false,f)
@@ -102,5 +110,5 @@ export function makeFighter(source,group,pivot){
   pivot.position.copy(group.worldToLocal(socket.getWorldPosition(anchor)))
   socket.getWorldQuaternion(pivot.quaternion).premultiply(q)
  }
- return {pose,body}
+ return {pose,body,bones}
 }

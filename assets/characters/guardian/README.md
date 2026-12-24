@@ -41,6 +41,8 @@ Setelah posisi vertex yang berimpit disatukan dengan pembulatan enam desimal, se
 
 Konsep tubuh penuh dibuat dengan OpenAI ImageGen dari referensi depan v01. Nama sisi mengikuti arah wajah di gambar. Gunakan [depan](concepts-v2/guardian-v02-front.png), [kanan](concepts-v2/guardian-v02-right.png), [belakang](concepts-v2/guardian-v02-back.png) dan [kiri](concepts-v2/guardian-v02-left.png) untuk satu model tanpa senjata. GLB v01 tetap aktif. Rig v02 tersedia untuk arena 5A.
 
+**5D / G06 · The Hollow Guardian V01** — [Play](../../../output/builds/hollow-guardian-v01.html) / [Frames](../../../output/previews/hollow-guardian-v01.html) / [Tests and build](../../../docs/environment/hollow-guardian-v01.md). Guardian V2, optional wrist stagger, two calls and the ring finisher. Zafu has 250 HP. Private standalone review. First-run pacing remains open. The older waist-only model and mandatory wrist sequence below describe 4F. [Active rig](runtime/guardian-rig-v02.glb) / [Motion](animations/guardian-combat-v04.bin).
+
 ### Master v02
 
 [GLB asli pengguna](hasil/guardian-v02.glb) dari Tripo, ekspor Wpwy3KloNXIuZSJGNu2a.glb. Ukuran 20.547.920 byte. glTF 2.0, KHR_mesh_quantization, 13.307 vertex, 19.846 segitiga, satu material dan tiga gambar tertanam. Belum ada skin atau animasi. Master sudah diterima. Build 4G tetap memakai V1. [Rig V2](runtime/guardian-rig-v02.glb) dipakai di arena 5A v02. [Script rig](../../../story/rig-guardian.py) memasang 20 tulang dan bobot kulit serta mengecilkan tekstur. [Gerakan](../../../story/blade-fighter.js) dihasilkan saat bermain. GLB tidak menyertakan klip animasi. [Pilihan senjata](../../../docs/karakter/guardian.md#senjata-guardian-v2).

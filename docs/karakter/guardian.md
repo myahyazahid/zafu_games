@@ -55,3 +55,5 @@ Naskah saat ini langsung masuk CS11 setelah kristal kedua pecah. Uji fase dada d
 ## Senjata Guardian V2
 
 Pilihan pengguna untuk [Guardian tubuh penuh](../../assets/characters/guardian/hasil/guardian-v02.glb) adalah [Magma-Forged Hook Sword](https://sketchfab.com/3d-models/free-magma-forged-hook-sword-fantasy-sword-3e6fba48a13e4bd9b3335bc6451d21a1) karya nodgerty di Sketchfab, sekitar 5.300 segitiga, CC Attribution. [Kedua pedang dan kredit](../../assets/environment/spirit-blade/README.md) sudah tersedia di arena uji 5A v02. Pedang Guardian mengikuti titik GripR.
+
+**5D / G06 · The Hollow Guardian V01** — [Play](../../output/builds/hollow-guardian-v01.html) / [Frames](../../output/previews/hollow-guardian-v01.html) / [Tests and build](../../docs/environment/hollow-guardian-v01.md). Guardian V2, optional wrist stagger, two calls and the ring finisher. Zafu has 250 HP. Private standalone review. First-run pacing remains open. The older waist-only model and mandatory wrist sequence below describe 4F.

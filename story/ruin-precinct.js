@@ -4,8 +4,8 @@ import ash from '../assets/environment/village/medieval_blocks_05-Diffuse.webp'
 import road from '../assets/environment/village/grassy_cobblestone-Diffuse.webp'
 import relief from '../assets/environment/village/grassy_cobblestone-nor_gl.webp'
 const {PI,cos,sin,abs,min,max}=Math
-export async function precinct(scene,shade){
- let seed=903
+export async function precinct(scene,shade,custom=null){
+ let seed=custom?904:903
  const rng=()=>((seed=seed*16807%2147483647)/2147483647)
  const loader=new T.TextureLoader()
  const [wall,tile,normal]=await Promise.all([ash,road,relief].map(s=>loader.loadAsync(s)))
@@ -14,12 +14,12 @@ export async function precinct(scene,shade){
   if(t!==normal)t.colorSpace=T.SRGBColorSpace
  }
  const rock=new T.MeshLambertMaterial({map:wall})
- const paving=new T.MeshStandardMaterial({map:tile,normalMap:normal,roughness:.52,normalScale:new T.Vector2(.57,.57)})
+ const paving=new T.MeshStandardMaterial({map:tile,normalMap:normal,roughness:custom?.34:.52,normalScale:new T.Vector2(.57,.57)})
  const paint=new T.MeshLambertMaterial(),fire=new T.MeshBasicMaterial()
  const halo=new T.SpriteMaterial({map:shade,fog:false,color:0xff8421,transparent:true,opacity:.51,depthWrite:false,blending:T.AdditiveBlending})
- const cube=new T.BoxGeometry(),pillar=new T.CylinderGeometry(.46,.51,1,14)
+ const cube=new T.BoxGeometry(),pillar=new T.CylinderGeometry(.46,.51,1,custom?8:14)
  const drum=new T.CylinderGeometry(.5,.5,1,16),stone=new T.DodecahedronGeometry(1,0)
- const thorn=new T.OctahedronGeometry(1),ring=new T.TorusGeometry(1,.054,6,48)
+ const thorn=new T.OctahedronGeometry(1),ring=new T.TorusGeometry(1,.054,custom?4:6,custom?20:48)
  const bone=0xe0cfad,dusk=0x7c7982,trim=0xae753d,gold=0xffda80,iron=0x312838
  const chunks=new Map(),dummy=new T.Object3D(),fires=[]
  function groupAt(x,z){
@@ -60,6 +60,7 @@ export async function precinct(scene,shade){
     float y=v.y*(1.1+.13*sin(t));
     float x=abs(v.x-.5+.14*y*sin(7.*y-t)+.04*sin(y*14.-t*2.));
     float a=1.-smoothstep(.31,.48,x+.43*y+.042*sin(29.*x-4.*t+y*15.));
+    ${custom?'a*=1.-smoothstep(8.,23.,1./gl_FragCoord.w);':''}
     gl_FragColor=vec4(mix(vec3(1.,.31,.04),vec3(1.,.94,.53),1.-smoothstep(.04,.38,x+y*.43)),a);
    }`
  })
@@ -75,6 +76,10 @@ export async function precinct(scene,shade){
   for(let k=0;k<6;k++)ivy(x+.28*k-.74,y+.06*cos(k),z,5+Math.floor(11*abs(sin(x+k*21))))
  }
  function torch(x,y,z){
+  if(custom){
+   add(drum,paint,0x856447,x,y+.43,z,.41,.86,.41)
+   add(drum,paint,trim,x,y+.13,z,.62,.26,.62)
+  }
   add(drum,paint,iron,x,y+.47,z,.26,.94,.26)
   for(const k of [.12,.39,.83])add(drum,paint,trim,x,y+k,z,.36,.08,.36)
   add(pillar,paint,iron,x,y+1,z,.58,.31,.58,PI)
@@ -99,7 +104,7 @@ export async function precinct(scene,shade){
    const t=k*PI/6
    add(pillar,rock,k%2?bone:0xa0988e,x+cos(t)*r*.79,y+h*.51,z+sin(t)*r*.79,r*.19,h-.86,r*.19)
   }
-  if(z>0&&(!broken||x<0))drape(x,y+h,z+r*1.12)
+  if(!custom&&z>0&&(!broken||x<0))drape(x,y+h,z+r*1.12)
   if(!broken)block(x,y+h,z,2.46*r,.28,2.46*r)
   else for(let i=0;i<8;i++)add(stone,rock,bone,x+cos(i)*.52,y+h,z+sin(i)*.52,.46,.16+rng()*.49,.49)
  }
@@ -107,7 +112,7 @@ export async function precinct(scene,shade){
   for(const s of [-1,1])column(x+s*r,y,z,.78,h,ruined&&s>0)
   for(let i=0;i<19;i++){
    if(ruined&&i>=5&&i<=10)continue
-   if(z>0&&i%4===1)drape(x+r*cos(PI*(i+.5)/19),y+h+r*sin(PI*(i+.5)/19),z+.77)
+   if(!custom&&z>0&&i%4===1)drape(x+r*cos(PI*(i+.5)/19),y+h+r*sin(PI*(i+.5)/19),z+.77)
    const t=PI*(i+.5)/19
    for(const [radius,c,H,D] of [[r,bone,1.05,1.24],[r-.56,0xb8a380,.15,1.4],[r+.54,dusk,.22,1.33]]){
     block(x+radius*cos(t),y+h+radius*sin(t),z,H,radius*.169,D,c,t)
@@ -136,6 +141,8 @@ export async function precinct(scene,shade){
   add(cube,paving,0xb6b6b7,x,y-.22,z,w,.44,d)
   block(x,y-1.48,z,w-.1,2.54,d,dusk)
  }
+ if(custom)custom({add,block,bar,deck,arch,column,torch,sigil,ring,drum,stone,cube,pane,thorn,rock,paint,fire,trim,bone,dusk,gold,iron,rng})
+ else {
  for(let z=0;z<114;z+=2){
   const w=width(z+1)
   for(let j=0;j<4;j++)deck((j-1.5)*w/2,0,z+1,w/2,2)
@@ -278,11 +285,12 @@ export async function precinct(scene,shade){
    add(thorn,fire,gold,side*radius*.52,6.11,z,.13,.43,.13)
   }
  }
+ }
  for(const {group,items} of chunks.values()){
   for(const {g,m,list} of items.values()){
    const o=new T.InstancedMesh(g,m,list.length)
    list.forEach(([mat,c],i)=>{o.setMatrixAt(i,mat);o.setColorAt(i,c)})
-   o.castShadow=m===rock||m===paint&&g===cube;o.receiveShadow=m!==fire&&m!==flame
+   o.castShadow=m===rock||m===paint&&g===cube&&!custom;o.receiveShadow=m!==fire&&m!==flame
    group.add(o)
   }
   items.clear()
@@ -295,8 +303,8 @@ export async function precinct(scene,shade){
   clock.value=s.time
   const {p,time}=s,z=Math.round(p.z/14)*14
   if(sun.target.position.z!==z){sun.target.position.z=z;sun.position.set(-13,26,z-19);sun.shadow.needsUpdate=true}
-  for(const c of chunks.values())c.group.visible=abs(c.z-p.z)<55&&(!c.inside||p.z< -35||p.x>10)
-  for(const l of fires)l.scale.setScalar(2.25+.21*sin(time*13+l.position.z))
+  for(const c of chunks.values())c.group.visible=abs(c.z-p.z)<(custom?36:55)&&(!c.inside||p.z< -35||p.x>10)
+  for(const l of fires)l.scale.setScalar((2.25+.21*sin(time*13+l.position.z))*(custom?1-T.MathUtils.smoothstep(Math.hypot(l.position.x-p.x,l.position.z-p.z),6,19):1))
   dust.position.set(p.x+sin(time*.32),floor(p.x,p.z)+.45*sin(time*.68),z)
  }
 }

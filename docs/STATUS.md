@@ -1,5 +1,21 @@
 # Status Zafu
 
+**5D / G07 - The Final Escape V01** - [Play](../output/builds/the-escape-v01.html) / [Frames with spoilers](../output/previews/the-escape-v01.html) / [Tests and build](../docs/environment/the-escape-v01.md). Standalone private review, 250 HP.
+
+**5D / G06 · The Hollow Guardian V01** — [Play](../output/builds/hollow-guardian-v01.html) / [Frames](../output/previews/hollow-guardian-v01.html) / [Tests and build](../docs/environment/hollow-guardian-v01.md). Guardian V2, optional wrist stagger, two calls and the ring finisher. Zafu has 250 HP. Private standalone review. First-run pacing remains open.
+
+**Mirror Hall V05** - [Play](../output/builds/mirror-hall-v05.html) / [Review](../output/previews/mirror-hall-v05.html) / [Rig, credits and performance](../docs/environment/mirror-hall-v05.md). Caged wolf with five retargeted Soresa clips. Private review.
+
+**Mirror Hall V04** - [Play](../output/builds/mirror-hall-v04.html) / [Mask release](../output/previews/mirror-hall-v04.html). Fixed gauntlet contact. Run `node story/test-mirror-grip.cjs` for the six-second mesh regression. V03 cast and private audio restrictions remain in effect.
+
+**Mirror Hall V03** - [Play](../output/builds/mirror-hall-v03.html) / [Compare](../output/previews/mirror-hall-v03.html) / [Sources and build](../docs/environment/mirror-hall-v03.md). Armored King, Vermilune, animated memory wolf, cage, timber door, side mirrors and Lyra UAL motion. Private review.
+
+**Mirror Hall V02** - [Play](../output/builds/mirror-hall-v02.html) / [Animation comparison](../output/previews/mirror-hall-v02.html) / [Asset shortlist](../docs/environment/mirror-hall-v02.md). Private review. Existing cast, revised Lyra movement, memory and mask.
+
+**5D G05** - [The Betrayal](../output/builds/mirror-hall-v01.html) / [Gallery](../output/previews/mirror-hall-v01.html) / [Audit](environment/mirror-hall-v01.md). Standalone to Sanctuary. Temporary Captain, real-time CS03, private review only.
+
+**5D G04** - [The Prisoner](../output/builds/the-prisoner-v01.html) / [Gallery](../output/previews/the-prisoner-v01.html) / [Audit](environment/the-prisoner-v01.md). Standalone through the Mirror Hall threshold. Private review only. First-player pacing and final CS02 voice and acting remain open.
+
 **5D G03** - [The Forbidden Ruins](../output/builds/forbidden-ruins-v01.html) / [Gallery](../output/previews/forbidden-ruins-v01.html) / [Audit](environment/forbidden-ruins-v01.md). Standalone through Temple Stairway. Private review only. First-player pacing remains open.
 
 **5D · G02** — [Whispering Forest](../output/builds/whispering-forest-v01.html) · [Gallery](../output/previews/whispering-forest-v01.html) · [Audit](environment/whispering-forest-v01.md). Standalone through Misty Canyon. Private review only. First-player pacing remains open.

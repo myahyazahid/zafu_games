@@ -1,5 +1,9 @@
 # The Captain
 
+**Mirror Hall V03** - [Play](../../../output/builds/mirror-hall-v03.html) / [Compare](../../../output/previews/mirror-hall-v03.html) / [Sources and build](../../../docs/environment/mirror-hall-v03.md). Armored King, Vermilune, animated memory wolf, cage, timber door, side mirrors and Lyra UAL motion. Private review.
+
+[G05](../../../docs/environment/mirror-hall-v01.md) uses a temporary Eclipse soldier with retargeted attacks, shoulder crest and removable mask. See [cast](../../../story/mirror-cast.js). The separate Captain rig is still awaiting its master mesh.
+
 [Indeks karakter](../README.md) · [Naskah pembuka](../../../docs/storyboard/gerhana/opening-film.md)
 
 Referensi Captain tanpa topeng ritual dan pedang. Belum ada master GLB dalam folder ini.

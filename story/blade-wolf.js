@@ -66,6 +66,7 @@ export async function wolfArt(scene,mesh,shadow,model=null,slot=-1){
    jewel.position.x-=sin(p.yaw)*.145
    jewel.position.z-=cos(p.yaw)*.145
   }
+  s.placeCrescent?.(jewel)
   jewel.quaternion.copy(camera.quaternion);jewel.rotateZ(.8+min(t,1.68)*2)
   jewel.scale.setScalar(1+sin(transfer*PI)*.33-.6*smooth(t,1.7,2.23))
   if(t&&t<2.25||w.rush){

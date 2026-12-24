@@ -192,6 +192,7 @@ export function battle(pack=false,emit=()=>{},chapter=null){
   p.vy-=23*dt;p.y=max(0,p.y+p.vy*dt)
   if(!p.y){p.vy=0;p.air=false}
   if(director)director.tick(dt)
+  else if(chapter?.fight)chapter.fight(dt,resolve,stagger)
   else for(const f of foes){
    if(!f.hp){f.dead+=dt;continue}
    f.flash=max(0,f.flash-dt)

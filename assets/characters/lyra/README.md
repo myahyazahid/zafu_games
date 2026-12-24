@@ -1,5 +1,9 @@
 # Lyra
 
+**Mirror Hall V03** - [Play](../../../output/builds/mirror-hall-v03.html) / [Compare](../../../output/previews/mirror-hall-v03.html) / [Sources and build](../../../docs/environment/mirror-hall-v03.md). Armored King, Vermilune, animated memory wolf, cage, timber door, side mirrors and Lyra UAL motion. Private review.
+
+[G04](../../../docs/environment/the-prisoner-v01.md) reuses the 11-bone runtime Lyra for the rescue, wrist mark and corridor walk. See [rescue](../../../story/prison-rescue.js).
+
 [Indeks karakter](../README.md) · [Naskah pembuka](../../../docs/storyboard/gerhana/opening-film.md)
 
 Adik Zafu. Kalung bulan sabit dirancang sebagai properti terpisah.

@@ -125,10 +125,10 @@ Build each chapter with its connecting route. Check its single objective, enemy 
 | G01 | [Village review build](../output/builds/silent-village-v01.html) · [G01 passed, pacing open](environment/silent-village-v01.md) | Survive the attack and take either exit. Remove the inspection and key chain. Preserve nonlethal routes. |
 | G02 | [Whispering Forest](../output/builds/whispering-forest-v01.html) · [Review ready, pacing open](environment/whispering-forest-v01.md) | Let the player track, duel and recognize the wolf in continuous play. |
 | G03 | [The Forbidden Ruins](../output/builds/forbidden-ruins-v01.html) / [Review ready, pacing open](environment/forbidden-ruins-v01.md) | Cross under fire with Wolf Dash. Remove the puzzle and record locks. |
-| G04 | Prison | Fight to Lyra and release her with one animated action. Keep the pendant consistent across the reunion. |
-| G05 | Betrayal | Reveal both truths and fight the Captain. Allow victory without a mandatory spell. |
-| G06 | Guardian | Keep direct damage viable. Reward wrist hits and give a second chance after a missed opening. |
-| G07 | Escape | Evade pursuers, pull Lyra up and reach the ridge. Check fall recovery and one completion event. |
+| G04 | [Prison](environment/the-prisoner-v01.md) | Fight to Lyra and release her with one animated action. Keep the pendant consistent across the reunion. |
+| G05 | [Betrayal](environment/mirror-hall-v01.md) | Reveal both truths and fight the Captain. Allow victory without a mandatory spell. |
+| G06 | [Guardian](environment/hollow-guardian-v01.md) | [Standalone review](../output/builds/hollow-guardian-v01.html). Body or either wrist, missed pulses, repeatable finisher and crossing passed. First-run pacing open. |
+| G07 | [Escape V01](environment/the-escape-v01.md) (standalone review) | Evade pursuers, pull Lyra up and reach the ridge. Check fall recovery and one completion event. |
 
 ## 5E — Cinematic production and English audio
 
