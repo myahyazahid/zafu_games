@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict'
 import {living,cap} from './foes.mjs'
 import {bearing,distance} from './blade-combat.mjs'
+// Chapters 2 and 4 have their own rooms and guards. test-forest-route.mjs and test-prison-route.mjs play them.
 const dt=1/120,plan={
- forest:['archer','golem'],ruin:['stelae','dragonkin'],prison:['sentinel','minotaur'],mirror:['bronze'],escape:['hound','reaper']
+ ruin:['stelae','dragonkin'],mirror:['bronze'],escape:['hound','reaper']
 }
-const stops={forest:s=>s.stage>1,ruin:s=>s.stage>1,prison:s=>s.stage>2,mirror:s=>s.stage>0,escape:s=>s.result}
+const stops={ruin:s=>s.stage>1,mirror:s=>s.stage>0,escape:s=>s.result}
 for(const id in plan){
  const {journey,aim,center,gaps,near}=await import('./'+id+'-route.mjs')
  // skill 1 parries and strikes. skill 0 walks up and only strikes, so it must take damage.

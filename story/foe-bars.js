@@ -2,7 +2,7 @@
 import * as T from 'three'
 const {hypot,max,min}=Math,{clamp,smoothstep:ease}=T.MathUtils
 // Bar height in metres for each kind of enemy.
-const tall={wolf:1.6,stalker:2.25,raider:2.4,caster:2.1,orc:2.6,troll:2.8,archer:2.1,golem:3.3,stelae:2.65,dragonkin:2.5,sentinel:2.45,minotaur:2.85,bronze:2.5,hound:1.65,reaper:2.7},far=24
+const tall={wolf:1.6,stalker:2.25,raider:2.4,caster:2.1,orc:2.6,troll:2.8,archer:2.1,golem:3.3,stelae:2.65,dragonkin:2.5,sentinel:2.45,minotaur:2.85,bronze:2.5,hound:1.65,reaper:2.7,executioner:2.35},far=24
 const vertexShader='varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'
 // Red to orange like the bar at the top, inside a thin gold rim. The pale part shows what the last blow took.
 const fragmentShader=`uniform float fill,trail,alpha,aspect;varying vec2 q;
@@ -24,7 +24,7 @@ export function foeBars(scene){
  })
  return function draw(s,dt,camera){
   const quiet=s.phase==='film'||s.phase==='recognition',villagers=s.locals||[]
-  const ready=f=>f.max&&!f.hidden&&!f.freed&&!f.entering&&!f.arrive
+  const ready=f=>f.max&&!f.hidden&&!f.freed&&!f.kneel&&!f.entering&&!f.arrive
   const near=f=>hypot(f.x-s.p.x,f.z-s.p.z)<far
   if(!quiet)for(const f of [...s.foes,...villagers])if(f.hp>0&&ready(f)&&near(f)&&!bars.some(b=>b.foe===f)){
    const b=bars.find(b=>!b.foe);if(!b)break

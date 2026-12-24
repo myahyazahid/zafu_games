@@ -10,7 +10,7 @@
 | 5A–5C | Combat, encounters, traversal and recovery available | [Source and test guide](../story/README.md) |
 | 5D | Connected, including six traversable approaches and enemy health bars | [V07](environment/campaign-v07.md), [V08](environment/campaign-v08.md) |
 | 5E | Five moving films and prior audio in V09 | [V09 notes](environment/campaign-v09.md). Pending evidence placeholders are not measured results. |
-| 5F | Duskhollow story migration | Design delivered. All runtime tasks below open. |
+| 5F | Duskhollow story migration | Design delivered. 5F.1, 5F.2 and 5F.4 are built and wait for review. All other runtime tasks open. |
 | 6–7 | Verification, optimization and publication review | Repeat on the exact new package. |
 
 ## 5F.0 — Establish the baseline
@@ -25,11 +25,11 @@
 
 [P01–16](storyboard/gerhana/index.html#g01) · 110 s film + 280 s play. First review milestone.
 
-- [ ] CS01. Stage return, interrupted routine, daylight abduction, hidden paper, matching crest, overnight ride and wagon. Review two pies, blue bottle, gold embroidery, scar, uniform and elapsed time. The player sees the Captain. Zafu does not.
-- [ ] Build A–C. Place tracks, blind bend, woodcutter, safe conversation gap and first nonlethal confrontation. Preserve 250 max HP, smoke and breathing recovery. Sprint cannot suppress the critical clue.
-- [ ] Build D–E. Well ambush from above or bakery flank. Trigger only the selected ambush. Test backtracking. Both branches reach the sheltered witness before the north gate. Provide the short witness line on the fast path.
-- [ ] Build F–G. Pursuit through an open gate, two stone bends into Mountain Pass. Remove the old early exit. Validate saves at A/C/D/F and transition G. Verify full and skipped opening, both branches, neutral and aggressive runs, camera angles, local FPS and continuous entry to G02.
-- [ ] Present a playable review with these four runs, village map comparison, HP, timings and issues. Preserve this build for later regression checks.
+- [x] CS01. Stage return, interrupted routine, daylight abduction, hidden paper, matching crest, overnight ride and wagon. Review two pies, blue bottle, gold embroidery, scar, uniform and elapsed time. The player sees the Captain. Zafu does not.
+- [x] Build A–C. Place tracks, blind bend, woodcutter, safe conversation gap and first nonlethal confrontation. Preserve 250 max HP, smoke and breathing recovery. Sprint cannot suppress the critical clue.
+- [x] Build D–E. Well ambush from above or bakery flank. Trigger only the selected ambush. Test backtracking. Both branches reach the sheltered witness before the north gate. Provide the short witness line on the fast path.
+- [x] Build F–G. Pursuit through an open gate, two stone bends into Mountain Pass. Remove the old early exit. Validate saves at A/C/D/F and transition G. Verify full and skipped opening, both branches, neutral and aggressive runs, camera angles, local FPS and continuous entry to G02.
+- [ ] Present a playable review with these four runs, village map comparison, HP, timings and issues. Preserve this build for later regression checks. **Built and tested, see [Silent Village V15](environment/silent-village-v15.md). Open: human runs.**
 
 ## 5F.2 — G02 / The Cursed Hunt · 05:00
 
@@ -37,11 +37,11 @@
 
 - [x] Story and visual proposal. Retain campaign P17–20, expand locally into F01–16. No change to shipped code.
 - [ ] 2a. Profile the existing integrated route and crossings first. Preserve G01 edits in progress. Record time, attack windows, frame times and both approaches.
-- [ ] 2b. P17 / F01–04. Mountain Pass and Split Cedar fork. Two routes, one optional distant silhouette. Check sprint, reverse and high sightlines.
-- [ ] 2c. P18 / F05–08. Both routes converge at a medicine packet, then canopy ambush and archer cover. Cap simultaneous threats at two for initial tuning. No follower.
-- [ ] 2d. P19 / F09–14. Stage the bridge rescue independently from the camp. Show protective intent before smoke. Preserve the crossing on retreat. Build shrine, water and three nonlethal duel behaviors. Test burst damage, parry, misses, death and retry.
-- [ ] 2e. P20 / F15–16. Cloth scent, hand scar, optional memory, departure, Shrine Echo save, E unlock and optional strike. Test walking away during the gesture, pause, blocked storage, reload and solo canyon crossing.
-- [ ] 2f. Separate permanent ability from temporary actor for all seven chapters. Check hidden actors do no offscreen work. Update bots, HUD, in-game hints, saves, voice triggers and tests. Deliver a private review from G01 exit through G03 entry with snapshots, route timings and laptop measurements.
+- [x] 2b. P17 / F01–04. Mountain Pass and Split Cedar fork. Two routes, one optional distant silhouette. Check sprint, reverse and high sightlines.
+- [x] 2c. P18 / F05–08. Both routes converge at a medicine packet, then canopy ambush and archer cover. Cap simultaneous threats at two for initial tuning. No follower.
+- [x] 2d. P19 / F09–14. Stage the bridge rescue independently from the camp. Show protective intent before smoke. Preserve the crossing on retreat. Build shrine, water and three nonlethal duel behaviors. Test burst damage, parry, misses, death and retry.
+- [x] 2e. P20 / F15–16. Cloth scent, hand scar, optional memory, departure, Shrine Echo save, E unlock and optional strike. Test walking away during the gesture, pause, blocked storage, reload and solo canyon crossing.
+- [ ] 2f. Separate permanent ability from temporary actor for all seven chapters. Check hidden actors do no offscreen work. Update bots, HUD, in-game hints, saves, voice triggers and tests. Deliver a private review from G01 exit through G03 entry with snapshots, route timings and laptop measurements. **Chapter 2 itself is done, see [Whispering Forest V04](environment/whispering-forest-v04.md). Open: the joined run with chapters 1 and 3, and a human run.**
 
 ## 5F.3 — G03 / The Forbidden Ruins · 04:00
 
@@ -60,12 +60,12 @@
 [16 panels](storyboard/gerhana/the-prisoner-v01/index.html) · [Vertical map](storyboard/gerhana/the-prisoner-v01/map.svg) · [PDF](storyboard/gerhana/the-prisoner-v01/the-prisoner-v01.pdf) · [P25–29](storyboard/gerhana/index.html#g04) · [Claude handover](../handover.md)
 
 - [x] Review design only. L01–16, 03:15 playable and CS02 00:45. Fourteen English drafts including twelve Reunion cues.
-- [ ] 4a. Connect G03 to the upper gallery. Remove old audio signal and companion dependencies. Confirm mute, sprint, Lyra sightlines and visible hoist.
-- [ ] 4b. Block out both stairs, local guard limits and extraction room. Verify upper enemies cannot stall the release. Test occlusion, chain reach and camera clearance.
-- [ ] 4c. Introduce the Executioner in play. Implement the six attack/recovery patterns and Lyra’s intervention. Test early victory, missed counter, repeated attempts and collision near bars.
-- [ ] 4d. Animate the single F release with actual models. Verify hand, boot, floor clasp and chain contact. Test repeated input and recovery either side of separation.
-- [ ] 4e. Direct CS02 with the V09-P28 cues. Review English caption readability, breath, lip timing, cloth and pendant continuity. Test full watch, skip and reload into Ancient Corridor.
-- [ ] 4f. Deliver G03→G04→G05 runs for both routes, automated checks, gameplay captures, package delta and laptop median/p95 frame times against the same baseline. Time human runs separately.
+- [x] 4a. Connect G03 to the upper gallery. Remove old audio signal and companion dependencies. Confirm mute, sprint, Lyra sightlines and visible hoist.
+- [x] 4b. Block out both stairs, local guard limits and extraction room. Verify upper enemies cannot stall the release. Test occlusion, chain reach and camera clearance.
+- [x] 4c. Introduce the Executioner in play. Implement the six attack/recovery patterns and Lyra’s intervention. Test early victory, missed counter, repeated attempts and collision near bars.
+- [x] 4d. Animate the single F release with actual models. Verify hand, boot, floor clasp and chain contact. Test repeated input and recovery either side of separation.
+- [ ] 4e. Direct CS02 with the V09-P28 cues. Review English caption readability, breath, lip timing, cloth and pendant continuity. Test full watch, skip and reload into Ancient Corridor. **Built and tested for full watch, skip and reload. Open: voices and lip timing have not been judged by a person.**
+- [ ] 4f. Deliver G03→G04→G05 runs for both routes, automated checks, gameplay captures, package delta and laptop median/p95 frame times against the same baseline. Time human runs separately. **Both routes, captures, package size and checks are in [The Prisoner V04](environment/the-prisoner-v04.md). Open: human runs and the laptop frame times of the final build.**
 
 ## 5F.5 — G05 / The Betrayal · 03:30
 

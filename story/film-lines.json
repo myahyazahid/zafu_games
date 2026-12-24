@@ -113,5 +113,225 @@
   "speaker": "Lyra",
   "text": "We’ll tell them together.",
   "seconds": 1.37
+ },
+ "V09-P25-1": {
+  "speaker": "Lyra",
+  "text": "You have my blood. Leave my brother alone!",
+  "seconds": 2.5
+ },
+ "V09-P27-1": {
+  "speaker": "Zafu",
+  "text": "Hold still. I’ve got you.",
+  "seconds": 1.79
+ },
+ "V09-P28-1": {
+  "speaker": "Lyra",
+  "text": "Zafu…?",
+  "seconds": 0.92
+ },
+ "V09-P28-2": {
+  "speaker": "Zafu",
+  "text": "Hey. It’s me.",
+  "seconds": 1.16
+ },
+ "V09-P28-3": {
+  "speaker": "Lyra",
+  "text": "You shouldn’t have come.",
+  "seconds": 1.22
+ },
+ "V09-P28-4": {
+  "speaker": "Zafu",
+  "text": "You really thought I’d leave you here?",
+  "seconds": 1.95
+ },
+ "V09-P28-5": {
+  "speaker": "Lyra",
+  "text": "Your hand… it’s getting worse.",
+  "seconds": 1.88
+ },
+ "V09-P28-6": {
+  "speaker": "Zafu",
+  "text": "You were looking for a cure, weren’t you?",
+  "seconds": 2.3
+ },
+ "V09-P28-7": {
+  "speaker": "Lyra",
+  "text": "I thought I could save you.",
+  "seconds": 1.61
+ },
+ "V09-P28-8": {
+  "speaker": "Zafu",
+  "text": "What did they do to you?",
+  "seconds": 1.6
+ },
+ "V09-P28-9": {
+  "speaker": "Lyra",
+  "text": "He used my blood to open the seal.",
+  "seconds": 2.09
+ },
+ "V09-P28-10": {
+  "speaker": "Zafu",
+  "text": "Then we close it.",
+  "seconds": 1.26
+ },
+ "V09-P28-11": {
+  "speaker": "Lyra",
+  "text": "Zafu…",
+  "seconds": 0.93
+ },
+ "V09-P28-12": {
+  "speaker": "Zafu",
+  "text": "Together.",
+  "seconds": 1.04
+ },
+ "V09-P01-1": {
+  "speaker": "Baker",
+  "text": "Three days in the hills and you still made it before closing.",
+  "seconds": 2.97
+ },
+ "V09-P01-2": {
+  "speaker": "Zafu",
+  "text": "My little sister would never forgive me. Save the cherry one for Lyra.",
+  "seconds": 4.45
+ },
+ "V09-P02-1": {
+  "speaker": "Zafu",
+  "text": "Lyra? I brought your favorite.",
+  "seconds": 1.8
+ },
+ "V09-P02-2": {
+  "speaker": "Zafu",
+  "text": "…Lyra?",
+  "seconds": 0.99
+ },
+ "V09-P03-1": {
+  "speaker": "Lyra",
+  "text": "Captain? Did you get my letter about the fever?",
+  "seconds": 2.58
+ },
+ "V09-P03-2": {
+  "speaker": "Captain",
+  "text": "Who else has seen your notes?",
+  "seconds": 1.8
+ },
+ "V09-P04-1": {
+  "speaker": "Captain",
+  "text": "You should have left the past buried.",
+  "seconds": 2.49
+ },
+ "V09-P05-1": {
+  "speaker": "Zafu",
+  "text": "Our old hiding place.",
+  "seconds": 1.58
+ },
+ "V09-P06-1": {
+  "speaker": "Lyra · journal",
+  "text": "The fever started in Duskhollow. The same black veins as on my brother’s hand.",
+  "seconds": 4.71
+ },
+ "V09-P06-2": {
+  "speaker": "Zafu",
+  "text": "The old bridge. I can get there by morning.",
+  "seconds": 2.97
+ },
+ "V09-P08-1": {
+  "speaker": "Zafu",
+  "text": "Lyra. You made it this far.",
+  "seconds": 2.0
+ },
+ "V09-P10-1": {
+  "speaker": "Zafu",
+  "text": "Did soldiers come through here with a young woman?",
+  "seconds": 2.52
+ },
+ "V09-P10-2": {
+  "speaker": "Woodcutter",
+  "text": "That hand… You shouldn’t have come back.",
+  "seconds": 1.96
+ },
+ "V09-P10-3": {
+  "speaker": "Zafu",
+  "text": "Back? I’ve never been here.",
+  "seconds": 1.65
+ },
+ "V09-P11-1": {
+  "speaker": "Zafu",
+  "text": "Easy. I’m not going to hurt you.",
+  "seconds": 2.07
+ },
+ "V09-P12-1": {
+  "speaker": "Zafu",
+  "text": "It’s the same mark.",
+  "seconds": 1.36
+ },
+ "V09-P14-1": {
+  "speaker": "Eclipse Soldier",
+  "text": "There! By the well!",
+  "seconds": 1.02
+ },
+ "V09-P15-1": {
+  "speaker": "Zafu",
+  "text": "My sister. White hair, silver crescent. Have you seen her?",
+  "seconds": 3.55
+ },
+ "V09-P15-2": {
+  "speaker": "Survivor",
+  "text": "This morning. They took her through the forest, to the old sanctuary.",
+  "seconds": 3.87
+ },
+ "V09-P15-3": {
+  "speaker": "Survivor",
+  "text": "She asked about a boy who escaped this village seventeen years ago.",
+  "seconds": 3.87
+ },
+ "V09-P15-4": {
+  "speaker": "Zafu",
+  "text": "What boy?",
+  "seconds": 0.91
+ },
+ "V09-P15-5": {
+  "speaker": "Survivor",
+  "text": "You.",
+  "seconds": 0.93
+ },
+ "V09-P16-1": {
+  "speaker": "Eclipse Soldier",
+  "text": "The vessel has returned! Take him alive!",
+  "seconds": 2.24
+ },
+ "V09-P16-2": {
+  "speaker": "Zafu",
+  "text": "Hold on, Lyra.",
+  "seconds": 1.3
+ },
+ "V09-P17-1": {
+  "speaker": "Zafu",
+  "text": "Something’s following me.",
+  "seconds": 1.47
+ },
+ "V09-P18-1": {
+  "speaker": "Zafu",
+  "text": "That’s how Lyra wraps her medicine.",
+  "seconds": 2.25
+ },
+ "V09-P19-1": {
+  "speaker": "Zafu",
+  "text": "Did you just save me?",
+  "seconds": 1.32
+ },
+ "V09-P19-2": {
+  "speaker": "Zafu",
+  "text": "I’ve seen this before. Stay with me.",
+  "seconds": 2.46
+ },
+ "V09-P20-1": {
+  "speaker": "Zafu",
+  "text": "Have we met before?",
+  "seconds": 1.49
+ },
+ "V09-P20-2": {
+  "speaker": "Zafu",
+  "text": "What are you?",
+  "seconds": 1.09
  }
 }

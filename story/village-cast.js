@@ -125,7 +125,8 @@ export function create(g,index,bank,clips,scene,shadow,executioner=false){
   stunned=f.stun?stunned+dt:0
   const progress=f.wind?1-f.wind/(villager?.56:f.duration):1-f.swing/(villager?.39:.32)
   let key,frame,angle=0
-  if(f.freed){key='Death01';frame=Math.min(55,f.fall*30)}
+  if(f.clip){key=f.clip;frame=f.frame;walking=0}
+  else if(f.freed){key='Death01';frame=Math.min(55,f.fall*30)}
   else if(dead){key='Death01';frame=dead*57}
   else if(stunned||hit&&!f.wind&&!f.swing){key='Hit_Chest';frame=stunned?Math.min(9,stunned*34)+1.7*sin(stunned*8):(.28-hit)*49}
   else if(f.entering||f.wind||f.swing){
@@ -185,7 +186,7 @@ export function create(g,index,bank,clips,scene,shadow,executioner=false){
   }
   root.updateMatrixWorld(true)
   const plant=Math.max(...feet.map(([o,h])=>h-v.setFromMatrixPosition(o.matrixWorld).y))
-  ground+=((dead?-.82*Math.min(1,dead/.68):Math.max(-.52,Math.min(.12,plant)))-ground)*(reset?1:1-Math.exp(-dt*58))
+  ground+=((dead?-.82*Math.min(1,dead/.68):Math.max(f.clip?-1:-.52,Math.min(.12,plant)))-ground)*(reset?1:1-Math.exp(-dt*58))
   if(f.freed){
    const rest=.126-hipHeight
    ground=T.MathUtils.lerp(ground,rest+.033*Math.sin((fall-1)*21)*Math.exp(-Math.max(0,fall-1)*6),ease(fall,.75,1))
@@ -206,8 +207,8 @@ export function create(g,index,bank,clips,scene,shadow,executioner=false){
    }
    chips.instanceMatrix.needsUpdate=true
   }
-  root.position.y=ground+(f.y||0)
-  floor.position.set(f.entering?.x??x,.025,f.entering?.z??z);floor.scale.setScalar(2.15+(f.y||0)*.25)
+  root.position.y=ground+(f.y||0)+(f.floor||0)
+  floor.position.set(f.entering?.x??x,.025+(f.floor||0),f.entering?.z??z);floor.scale.setScalar(2.15+(f.y||0)*.25)
   if(reset)trail(-1)
   if(f.freed){
    floor.position.set(root.position.x,.021,root.position.z)
@@ -243,10 +244,10 @@ export async function villageCast(scene,shadow){
 }
 
 
-export async function prisonCast(scene,shadow,axe){
- const [sword,shield,body,elite,second,head]=await Promise.all([...guardData,...castData,castData[0],axe].map(unpack))
+export async function prisonCast(scene,shadow){
+ const [sword,shield,body,elite,second]=await Promise.all([...guardData,...castData,castData[0]].map(unpack))
  await breathe()
  const clips=motions(),bank=[sword,shield]
- const draw=[create(body,0,bank,clips,scene,shadow),create(elite,1,bank,clips,scene,shadow),create(second,0,[head,shield],clips,scene,shadow,true)]
+ const draw=[create(body,0,bank,clips,scene,shadow),create(elite,1,bank,clips,scene,shadow),create(second,0,bank,clips,scene,shadow)]
  return (s,dt,camera)=>draw.forEach((pose,i)=>pose(s.cast[i],dt,s,camera))
 }

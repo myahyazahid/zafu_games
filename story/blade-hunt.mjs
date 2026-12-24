@@ -36,6 +36,8 @@ export function hunt(s,emit,resolve,stagger){
   p.inv=.55
  }
  function recognize(f){
+  // A chapter may end the duel in its own way.
+  if(s.chapter?.recognize)return s.chapter.recognize(f)
   phase('recognition')
   f.backstep=0
   f.hp=1;f.flash=0;f.wind=f.swing=f.stun=f.recover=0;f.action=''
@@ -44,6 +46,7 @@ export function hunt(s,emit,resolve,stagger){
 
  }
  function tell(f,action,wind,reach){
+  if(f.haste)wind*=f.haste
   f.action=action;f.seq++;f.wind=f.duration=wind;f.reach=reach
   f.kind=+(action!=='sweep');if(f.role!=='wolf')f.yaw=bearing(f,p)
   if(action==='bolt')f.aimRange=distance(f,p)
@@ -55,11 +58,12 @@ export function hunt(s,emit,resolve,stagger){
  }
  // Use actual separation at commitment. No homing once the paws leave the ground.
  function chase(f,d,dt){
-  const angle=bearing(f,p)
+  const angle=bearing(f,p),mood=s.chapter?.stance?.(f),plan=mood?.plan||['pounce','rake','charge','rake']
+  if(mood)f.haste=mood.haste
   turn(f,angle,dt)
   const aligned=cos(angle-f.yaw)>.95
   // Close a widening gap immediately instead of jogging up for a stationary rake.
-  const planned=['pounce','rake','charge','rake'][f.pattern||0]
+  const planned=plan[(f.pattern||0)%plan.length]
   const next=planned==='rake'&&d>5.3?(f.seq%3?'pounce':'charge'):planned
   const side=f.seq%3===0?1:-1
   if(f.shadow&&lane>0&&d<6){move(f,angle+side*1.53,dt*2.6);return}
@@ -75,7 +79,7 @@ export function hunt(s,emit,resolve,stagger){
   if(d>range){
    move(f,f.yaw+side*min(.42,(d-range)*.24),dt*min(7.6,3+(d-range)*4))
   }else if(!f.cd){
-   f.pattern=((f.pattern||0)+1)%4
+   f.pattern=((f.pattern||0)+1)%plan.length
    f.backstep=0
    const attack=d<2.2?'rake':next
    tell(f,attack,attack==='pounce'?.45:attack==='charge'?.57:.38,attack==='rake'?2.55:d)
@@ -99,7 +103,7 @@ export function hunt(s,emit,resolve,stagger){
    if(f.hit&&!pounce)f.swing=min(f.swing,.12)
   }
   if(!f.swing){
-   f.speed=0;f.recover=f.hit?.21:.72;f.cd=.04
+   f.speed=0;f.recover=f.hit?.21:s.chapter?.stance?.(f)?.tired??.72;f.cd=.04
   }
  }
  function attack(f,dt){

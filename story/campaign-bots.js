@@ -5,10 +5,6 @@ window.bots=(()=>{
  const only=(...k)=>{qa.keys.clear();for(const c of k)qa.keys.add(c)}
  const slash=s=>{s.input('slash');s.input('up')}
  const free=p=>!p.attack||p.attack.length-p.attack.t<.07
- const legs={
-  'Bell Gate':[[0,44],[0,32],[0,21],[0,12.5],[20,12.5],[20,-12.5],[0,-12.5],[0,-37]],
-  'Bakery Yard':[[0,44],[-2.9,39],[-7,36],[-7,21],[0,21],[0,12.5],[20,12.5],[20,-12.5],[0,-12.5],[0,-37]]
- }
  function melee(s,g,d,i){
   const p=s.p
   if(!p.wolfCD&&!p.attack&&d<8){s.input('bind');s.input('wolf')}
@@ -21,19 +17,26 @@ window.bots=(()=>{
  const drive=[
   (s,i,route,m)=>{
    if(qa.film)return // the opening plays before control
-   const p=s.p,path=legs[route]
-   m.leg??=0
-   while(m.leg<path.length-1&&Math.hypot(path[m.leg][0]-p.x,path[m.leg][1]-p.z)<.2)m.leg++
-   const [x,z]=path[m.leg],f=s.foes.find(o=>!o.hidden&&!o.entering&&o.hp&&gap(o,p)<3.65)
-   if(f&&m.fight){only();turn(p,f);if(f.wind>.04&&f.wind<.11)s.input('guard');else if(i%21===0)slash(s)}
-   else{turn(p,{x,z});only('KeyW','KeyC')}
+   const p=s.p,g=qa.aim(s)
+   // The old route names pick a way across the market.
+   const to=route==='Bakery Yard'&&!s.route&&p.z<91&&p.z>60&&p.x>-16.5?{x:p.x>-12?-13:-18,z:77}:g
+   const f=m.fight&&[...s.foes,...s.locals].find(f=>f.hp>0&&!f.kneel&&!f.post&&!f.entering&&!f.arrive&&gap(f,p)<4.5)
+   turn(p,f||to)
+   if(!f||gap(f,p)>2)only('KeyW',...m.fight?[]:['KeyC']);else only()
+   if(f){if(f.wind&&f.wind<.11)s.input('guard');else if(i%30===0)slash(s)}
   },
-  (s,i)=>{
+  (s,i,route)=>{
    if(i%2||s.freeze)return
-   const p=s.p,g=qa.aim(s),f=g.hp&&s.phase!=='recognition'&&s.foes.includes(g),d=gap(p,g)
-   turn(p,f||s.phase==='recognition'?g:{x:qa.center(p.z-2.5),z:p.z-2.5})
-   if(f?d>2.08:s.phase!=='recognition')only('KeyW','KeyC');else only()
-   if(f)melee(s,g,d,i)
+   // The route names of chapter 1 pick a trail around the Split Cedar.
+   if(s.stage<2&&s.on==='pass')s.route=route==='Bakery Yard'?'high':'root'
+   const p=s.p,f=s.foes.filter(f=>f.hp>0&&!f.hidden&&!f.far&&!f.entering&&!f.arrive&&f.awake!==false&&gap(p,f)<9&&qa.sees(s,p,f)).sort((a,b)=>gap(p,a)-gap(p,b))[0]
+   const g=f||qa.aim(s),d=gap(p,g);turn(p,g)
+   if(f?d>f.r+1.25:s.phase==='contact'?d>2.2:d>.4)only('KeyW','KeyC');else only()
+   if(!f)return
+   if(s.bond&&!p.wolfCD&&!p.attack&&d<8)s.input('wolf')
+   if(p.meter===100)s.input('power')
+   if(f.wind&&f.wind<.12||f.speed&&f.swing&&d<4)s.input('guard')
+   else if(d<f.r+2.4&&free(p))slash(s)
   },
   (s,i)=>{
    if(i%2||s.freeze)return
@@ -42,12 +45,20 @@ window.bots=(()=>{
    if(s.stage===2&&p.z<3)s.input('wolf')
    if(g.hp)melee(s,g,d,i)
   },
-  (s,i)=>{
+  (s,i,route)=>{
    if(i%2||s.freeze)return
-   const p=s.p,g=qa.aim(s),d=gap(p,g);turn(p,g)
-   if(!g.hp||d>1.97)only('KeyW','KeyC');else only()
+   // The old route names pick a way down here as well.
+   if(!s.stage&&s.on==='gallery')s.route=route==='Bakery Yard'?'balcony':'quarters'
+   const p=s.p,f=s.foes.filter(f=>f.hp>0&&!f.hidden&&(f.awake||f.breed)&&gap(p,f)<9&&(!f.boss||f.intro>=5)&&Math.abs((f.floor||0)-(p.floor||0))<2).sort((a,b)=>gap(p,a)-gap(p,b))[0]
+   const g=f||qa.aim(s),d=gap(p,g);turn(p,g)
+   if(f?d>f.r+1.3:d>.4)only('KeyW','KeyC');else only()
    if(qa.near(s))s.input('free')
-   if(g.hp)melee(s,g,d,i)
+   if(!f)return
+   if(!p.wolfCD&&!p.attack&&d<8)s.input('wolf')
+   if(p.meter===100)s.input('power')
+   if(f.hook&&!f.hook.back&&gap(f.hook,p)<3.5||f.act?.id==='charge'&&f.act.phase==='swing'&&d<3.4)s.input('dash')
+   else if(f.wind&&f.wind<.12)s.input('guard')
+   else if(d<f.r+2.4&&free(p))slash(s)
   },
   (s,i)=>drive[2](s,i),
   (s,i)=>{
@@ -76,7 +87,7 @@ window.bots=(()=>{
    if(campaign.busy||campaign.index!==index||!qa.playing||done(s))break
    drive[index](s,i,route,memo)
    qa.tick(1/120);low=Math.min(low,s.p.hp)
-   if(i%240===0)qa.draw(1/60)
+   if(i%240===239)qa.draw(1/60)
    if(i%960===0)await new Promise(r=>setTimeout(r))
   }
   return {time:+s.time.toFixed(1),hp:s.p.hp,max:s.p.maxHp,low,z:+s.p.z.toFixed(1),phase:s.phase,result:s.result,playing:qa.playing}

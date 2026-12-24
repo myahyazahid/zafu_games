@@ -1,7 +1,7 @@
 // Clean save to credits with scripted input. node story/play-campaign.cjs <suffix> [gate|yard]
 const {chromium}=require('../prototype/node_modules/playwright-core')
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict')
-const key='zafu.campaign.v5.1',names=['village','forest','ruins','prison','mirror','guardian','escape']
+const key='zafu.campaign.v7.1',names=['village','forest','ruins','prison','mirror','guardian','escape']
 exports.open=async function(file,storage={}){
  const gl=process.env.ZAFU_GL||'d3d11'
  const b=await chromium.launch({...(process.env.ZAFU_CHROME?{executablePath:process.env.ZAFU_CHROME}:{channel:'chrome'}),args:['--enable-gpu','--use-angle='+gl,'--enable-unsafe-swiftshader','--disable-background-timer-throttling','--autoplay-policy=no-user-gesture-required']})
@@ -39,7 +39,7 @@ if(require.main===module)(async()=>{
    // The old chapter's sound fades for half a second before it closes. A leak still fails the check below.
    await p.waitForFunction(()=>devices.filter(d=>d.state!=='closed').length<2,null,{timeout:15000,polling:200}).catch(()=>{})
    const entry=await p.evaluate(()=>{qa.freeze(true);qa.draw(1/60);return {hp:qa.state.p.hp,max:qa.state.p.maxHp,open:devices.filter(d=>d.state!=='closed').length,memory:{...campaign.renderer.info.memory},keys:[...qa.keys],menu:!document.querySelector('main').hidden||!document.querySelector('#cover').hidden}})
-   assert.equal(entry.hp,250);assert.equal(entry.max,250);assert.equal(entry.open,1);assert(!entry.menu)
+   assert.equal(entry.hp,i&&i<4?log[i-1].hp:250,'health carried over');assert.equal(entry.max,250);assert.equal(entry.open,1);assert(!entry.menu)
    if(i)assert(entry.keys.includes('KeyW')&&entry.keys.includes('KeyC'),'movement carried over')
    assert.equal((await save()).chapter,i)
    await p.screenshot({path:path.join(dir,i+1+'-'+names[i]+'.jpg'),quality:85,type:'jpeg'})
@@ -50,7 +50,7 @@ if(require.main===module)(async()=>{
    if(i<6)await p.waitForFunction(i=>campaign.index===i+1,i,{timeout:60000})
   }
   assert.equal(log[6].result,'Credits')
-  assert.deepEqual(await save(),{version:1,chapter:6,checkpoint:'Together',completed:true})
+  assert.deepEqual(await save(),{version:1,chapter:6,checkpoint:'Together',hp:250,completed:true})
   for(const k in old)assert.equal(await p.evaluate(k=>localStorage.getItem(k),k),old[k])
   await p.getByText('Back to title',{exact:true}).click()
   assert.match(await p.locator('#note').textContent(),/Story complete/)

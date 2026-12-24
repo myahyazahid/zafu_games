@@ -39,7 +39,7 @@ export function skyDome(url,radius,warm='vec3(1.12,1.,.98)'){
  o.renderOrder=-10;return o
 }
 // A picture laid on the skin itself. It bends with the joints, because it is cut from the same mesh.
-function skinPatch(skin,pick,material){
+export function skinPatch(skin,pick,material){
  const g=skin.geometry,idx=g.index,pos=g.attributes.position,nor=g.attributes.normal,P=[],N=[],U=[],I=[],W=[],a=new V(),n=new V()
  const count=idx?idx.count:pos.count
  for(let i=0;i<count;i+=3){
@@ -54,7 +54,7 @@ function skinPatch(skin,pick,material){
  set('position',P,3);set('normal',N,3);set('uv',U,2);set('skinWeight',W,4);out.setAttribute('skinIndex',new T.Uint16BufferAttribute(I,4))
  const m=new T.SkinnedMesh(out,material);m.bind(skin.skeleton,skin.bindMatrix);m.frustumCulled=false;m.receiveShadow=true;m.renderOrder=2;skin.parent.add(m);return m
 }
-const over={transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide}
+export const over={transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide}
 // The three claw cuts in a palm. `level` lights them from a healed scar to an open burn.
 export function scar(who,i=0){
  const {f,n}=who.rest.palms[i];return cuts(who.skin,new V().setFromMatrixPosition(who.rest.world(who.arms[i][2])).addScaledVector(f,.062),f,n,.1)

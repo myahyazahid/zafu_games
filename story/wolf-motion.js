@@ -61,7 +61,7 @@ export function wolfMotion(root){
   const u=w.swing?1-w.swing/(rake?.32:w.span):0
   const side=w.action==='rake'?1:-1
   const recoil=w.backstep>0?sin(PI*w.backstep/.44):0
-  const bow=smooth(t,.34,.92)*(1-smooth(t,1.38,2.18))
+  const bow=max(w.down||0,smooth(t,.34,.92)*(1-smooth(t,1.38,2.18)))
   const tired=max(min(1,w.recover*5),min(1,w.stun*5))
   const flight=jump&&w.swing?4*u*(1-u):0
   mix('idle',time*30%100)

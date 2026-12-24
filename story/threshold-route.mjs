@@ -10,14 +10,14 @@ export const ends=[
  {x:0,y:5,z:-41,yaw:0},
  {x:0,y:0,z:-96,yaw:0},
  {x:22,y:-12,z:3.7,yaw:PI},
- {x:22,y:0,z:1.8,yaw:PI},
+ {x:-58,y:-3,z:21.8,yaw:-PI/2},
  {x:26.5,y:0,z:-17,yaw:PI/2},
  {x:0,y:0,z:-41.5,yaw:0}
 ]
 export const starts=[
  {x:0,y:0,z:118,yaw:0},
  {x:0,y:0,z:114,yaw:0},
- {x:0,y:0,z:114,yaw:0},
+ {x:-4,y:12,z:41,yaw:0},
  {x:0,y:0,z:73.5,yaw:0},
  {x:0,y:0,z:13.6,yaw:0},
  {x:3.9*sin(416*.038),y:0,z:514,yaw:0}
@@ -47,11 +47,11 @@ export function hollow(q,x,z,margin=.5){
  const {u,v}=local(q,x,z)
  return abs(u)<max(wall+margin,q.wide+min(margin,1))&&v> -.2&&v<length+.2
 }
-// The same step, the same look, one place further.
-export function carry(i,{x,z,yaw,pitch,face,wolf,lyra}){
+// The same step, the same look, the same wounds, one place further.
+export function carry(i,{x,z,yaw,pitch,face,wolf,lyra,hp}){
  const a=ends[i],b=starts[i],turn=b.yaw-a.yaw
  const move=(o,near,far)=>{const {u,v}=local(a,o.x,o.z);return world(b,max(-2.2,min(2.2,u)),max(near,min(far,v)))}
- return {...move({x,z},4,8),yaw:yaw+turn,pitch,face:face-turn,wolf:wolf&&move(wolf,2,11),lyra:lyra&&move(lyra,2,11)}
+ return {...move({x,z},4,8),yaw:yaw+turn,pitch,hp,face:face-turn,wolf:wolf&&move(wolf,2,11),lyra:lyra&&move(lyra,2,11)}
 }
 // Keep a body that leaves the walkable part of a passage sliding along its wall.
 export function slide(open,a,ox,oz){

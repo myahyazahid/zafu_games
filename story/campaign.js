@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {freshSkins} from './fresh-skins.js'
-import {campaignSave,chapters} from './campaign-save.mjs'
+import {campaignSave,chapters,full} from './campaign-save.mjs'
 import village from './silent-village.js'
 import forest from './whispering-forest.js'
 import ruins from './forbidden-ruins.js'
@@ -318,6 +318,7 @@ async function enter(i,play,walking=false,view=null){
  }catch(e){console.error(e);await drop();await unmount();failed(i,play);return}
  finally{pace.held=false}
  if(view)live.chapter.stand(carry(i-1,view))
+ else ache()
  await painted()
  busy=false
  if(play)arrive(captured)
@@ -330,8 +331,14 @@ async function enter(i,play,walking=false,view=null){
   setTimeout(()=>{if(live===mine&&!busy)curtain(false,i)},1500)
  }
 }
+// A story continued before the first checkpoint of a chapter keeps the wounds it came in with.
+function ache(){
+ const v=db.current
+ if(v&&live&&v.chapter===index&&!v.checkpoint&&v.hp<full&&index>0&&index<4)live.chapter.stand({...live.chapter.view(),hp:v.hp})
+}
 function cross(i,view){
  if(busy)return
+ if(i<4&&view)db.wounded(view.hp)
  if(spare?.i===i&&spare.done)live.leaving=t=>swap(view,t)
  else{live.bus?.fade();live.leaving=keep;enter(i,true,true,view)}
 }
@@ -376,7 +383,7 @@ function title(view=''){
   v?'Chapter '+(v.chapter+1)+'  ◆  '+chapters[v.chapter].name+(v.checkpoint?'  ◆  '+v.checkpoint:''):
   'Lyra is gone. The road to the pass is burning.'
  if(v&&!v.completed)button('Continue',()=>{
-  if(index===v.chapter&&live){live.chapter.enter();begin()}else enter(v.chapter,true)
+  if(index===v.chapter&&live){live.chapter.enter();ache();begin()}else enter(v.chapter,true)
  })
  button('New story',()=>v||db.broken?title('confirm'):restart())
  button(label(),toggle)

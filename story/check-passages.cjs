@@ -2,7 +2,7 @@
 // Walks through each one with a held key and a turned camera, then compares both sides.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const {open}=require('./play-campaign.cjs')
-const last=['','Moon Basin','Broken Span','Ancient Corridor','Eclipse Gate','Broken Altar']
+const last=['','Shrine Echo','Broken Span','Ancient Corridor','Eclipse Gate','Broken Altar']
 async function limits(){
  const m=await import('./threshold-route.mjs')
  for(let i=0;i<6;i++){
@@ -22,7 +22,7 @@ async function limits(){
  const file=process.env.ZAFU_FILE||await require('./build-campaign.cjs')(true)
  const dir=path.resolve(__dirname,'../tmp/5d/passages-'+(process.argv[2]||0));fs.mkdirSync(dir,{recursive:true})
  for(const i of process.argv[3]?process.argv[3].split(',').map(Number):[0,1,2,3,4,5]){
-  const {b,p,errors,settled}=await open(file,{'zafu.campaign.v5.1':JSON.stringify({version:1,chapter:i,checkpoint:last[i],completed:false})})
+  const {b,p,errors,settled}=await open(file,{'zafu.campaign.v7.1':JSON.stringify({version:1,chapter:i,checkpoint:last[i],hp:250,completed:false})})
   // Saves the page as the player sees it and returns its mean brightness.
   const shot=async n=>{
    const url='data:image/jpeg;base64,'+(await p.screenshot({path:path.join(dir,i+'-'+n+'.jpg'),type:'jpeg',quality:86})).toString('base64')
@@ -38,9 +38,9 @@ async function limits(){
    // Bots reach the mouth. The held key does the rest in real time.
    await p.evaluate(async i=>{
     qa.freeze(true)
-    const goal=[s=>s.p.z<-33&&s.p.z>-36,s=>s.p.z<-87,s=>s.p.x>18&&s.p.z>-5.5,s=>s.p.x>18&&s.p.z>-7.4,s=>s.p.x>17.6,s=>s.p.z<-32.5][i]
+    const goal=[s=>s.p.z<-33&&s.p.z>-36,s=>s.p.z<-87,s=>s.p.x>18&&s.p.z>-5.5,s=>s.p.x<-43.5,s=>s.p.x>17.6,s=>s.p.z<-32.5][i]
     await bots({index:i,limit:60000,until:'('+goal+')(s)'});qa.keys.clear()
-    qa.face(({2:Math.PI,3:Math.PI,4:Math.PI/2}[i]||0)+.12);qa.draw(1/60)
+    qa.face(({2:Math.PI,3:-Math.PI/2,4:Math.PI/2}[i]||0)+.12);qa.draw(1/60)
    },i)
    // The next place is built while this one is on screen.
    await p.evaluate(()=>qa.freeze(false));await p.waitForFunction(()=>campaign.spare?.done,null,{timeout:90000})

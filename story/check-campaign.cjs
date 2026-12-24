@@ -2,8 +2,8 @@
 // Parts: resume, screens, memory, walk, early, haste, storage. Without one, all run in turn.
 const assert=require('node:assert/strict')
 const {open}=require('./play-campaign.cjs')
-const key='zafu.campaign.v5.1'
-const at=(chapter,checkpoint='')=>({[key]:JSON.stringify({version:1,chapter,checkpoint,completed:false})})
+const key='zafu.campaign.v7.1'
+const at=(chapter,checkpoint='')=>({[key]:JSON.stringify({version:1,chapter,checkpoint,hp:250,completed:false})})
 const click=(p,name)=>p.getByRole('button',{name,exact:true}).click()
 const playing=async(p,settled,i)=>{await settled(i);await p.waitForFunction(()=>qa.playing);await p.evaluate(()=>{qa.freeze(true)})}
 const parts={
@@ -49,7 +49,7 @@ const parts={
    assert(yard.hp>0);await playing(p,x.settled,1)
    assert(await p.evaluate(()=>qa.keys.has('KeyW')),'held key carried over')
    await p.keyboard.up('w');assert(await p.evaluate(()=>!qa.keys.has('KeyW')),'released key stops')
-   assert.deepEqual(await x.save(),{version:1,chapter:1,checkpoint:'',completed:false})
+   assert.deepEqual(await x.save(),{version:1,chapter:1,checkpoint:'',hp:Math.round(yard.hp),completed:false})
    // Death returns to the latest checkpoint of this chapter at full strength.
    const dead=await p.evaluate(async()=>{
     qa.state.p.hp=1;qa.keys.clear()
@@ -78,7 +78,7 @@ const parts={
    await click(p,'Back');await click(p,'New story')
    await click(p,'Cancel');assert.equal((await x.save()).chapter,2)
    await click(p,'New story');await click(p,'Replace and start over');await playing(p,x.settled,0)
-   assert.deepEqual(await x.save(),{version:1,chapter:0,checkpoint:'',completed:false})
+   assert.deepEqual(await x.save(),{version:1,chapter:0,checkpoint:'',hp:250,completed:false})
    assert.equal(await p.evaluate(()=>devices.filter(d=>d.state!=='closed').length),0)
    await p.keyboard.press('m')
    assert.equal(await p.evaluate(()=>devices.filter(d=>d.state!=='closed').length),1)
@@ -108,7 +108,7 @@ const parts={
  },
  // Two laps on foot, with the next place built in the background each time.
  async walk(file){
-  const x=await open(file,{[key]:'{"version":1,"chapter":0,"checkpoint":"Bakery Yard","completed":false}'}),{p}=x
+  const x=await open(file,{[key]:'{"version":1,"chapter":0,"checkpoint":"North Gate","hp":250,"completed":false}'}),{p}=x
   try{
    await p.setViewportSize({width:320,height:180});await click(p,'Continue');await playing(p,x.settled,0)
    const ready=()=>p.waitForFunction(()=>campaign.spare?.done,null,{timeout:90000}),ends=[]
@@ -129,7 +129,7 @@ const parts={
  },
  // The moments that can interrupt the next place: a pause, the title screen, a crossing before it is finished.
  async early(file){
-  const x=await open(file,{[key]:'{"version":1,"chapter":2,"checkpoint":"","completed":false}'}),{p}=x
+  const x=await open(file,{[key]:'{"version":1,"chapter":2,"checkpoint":"","hp":250,"completed":false}'}),{p}=x
   try{
    await click(p,'Continue');await playing(p,x.settled,2)
    const ready=()=>p.waitForFunction(()=>campaign.spare?.done,null,{timeout:90000})

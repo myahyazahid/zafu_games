@@ -318,10 +318,10 @@ const ready=init().catch(e=>{$('p').textContent='Unable to load the ruins.';thro
 // Position and view, so a crossing can continue the same step in the next place.
 function view(){
  const {p,wolf,lyra}=state,spot=o=>o&&{x:o.x,z:o.z}
- return {...spot(p),calm:!state.foes.some(f=>f.hp),yaw,pitch,face:p.yaw,wolf:spot(wolf),lyra:spot(lyra)}
+ return {...spot(p),hp:p.hp,calm:!state.foes.some(f=>f.hp),yaw,pitch,face:p.yaw,wolf:spot(wolf),lyra:spot(lyra)}
 }
 function stand({x,z,face,...o}){
- Object.assign(state.p,{x,z,yaw:face});yaw=o.yaw;pitch=o.pitch
+ Object.assign(state.p,{x,z,yaw:face,hp:o.hp||state.p.hp});yaw=o.yaw;pitch=o.pitch
  // Sound and picture settings may have changed since this place was built.
  muted=host.muted
  if(quality!==host.quality){quality=host.quality;resize()}

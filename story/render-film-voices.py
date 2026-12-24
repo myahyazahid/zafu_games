@@ -1,4 +1,4 @@
-"""Render the 23 v0.5 takes. python render-film-voices.py [take ...]
+"""Render the voice takes. python render-film-voices.py [take ...]
 Needs NumPy, ONNX Runtime, FFmpeg and the Kokoro files in tmp/kokoro (see README)."""
 from pathlib import Path
 import json, subprocess, sys
@@ -8,7 +8,10 @@ import onnxruntime as ort
 base = Path(__file__).resolve().parent
 models = base.parent / 'tmp/kokoro'
 RATE = 24000
-VOICES = {'Zafu': 'am_michael', 'Lyra': 'af_heart', 'Captain': 'am_onyx', 'Villager': 'am_echo'}
+VOICES = {'Zafu': 'am_michael', 'Lyra': 'af_heart', 'Captain': 'am_onyx', 'Villager': 'am_echo',
+          'Baker': 'am_puck', 'Woodcutter': 'am_fenrir', 'Eclipse Soldier': 'am_adam', 'Survivor': 'bf_isabella'}
+# Older voices: a lower, slower throat.
+THROAT = {'Survivor': .9, 'Woodcutter': .93, 'Eclipse Soldier': .92}
 # take, speed, pronunciation. Speaker and caption text stay in film-lines.json.
 TAKES = [
     ('V05-P01-1', .98, 'ʌv kˈɔɹs ju dˈɪd, bˈɪɡ bɹˈʌðəɹ.'),
@@ -34,6 +37,44 @@ TAKES = [
     ('V05-P22-1', .96, 'ðɪs tˈIm, tˈAk mI hˈænd.'),
     ('V05-P23-1', .88, 'ˈI hæv tə tˈɛl ðɛm wʌt ˈI dˈɪd.'),
     ('V05-P23-2', .90, 'wil tˈɛl ðɛm təɡˈɛðəɹ.'),
+    ('V09-P25-1', 1.02, 'jˈu hæv mI blˈʌd. lˈiv mI bɹˈʌðəɹ əlˈOn!'),
+    ('V09-P27-1', .96, 'hˈOld stˈɪl. ˈIv ɡˈɑt ju.'),
+    ('V09-P28-1', .82, 'zˈɑfu…?'),
+    ('V09-P28-2', .88, 'hˈA. ɪts mˈi.'),
+    ('V09-P28-3', .90, 'ju ʃˈʊdᵊnt hæv kˈʌm.'),
+    ('V09-P28-4', .92, 'ju ɹˈiᵊli θˈɔt ˈId lˈiv ju hˈɪɹ?'),
+    ('V09-P28-5', .86, 'jʊɹ hˈænd… ɪts ɡˈɛTɪŋ wˈɜɹs.'),
+    ('V09-P28-6', .90, 'ju wɜɹ lˈʊkɪŋ fɔɹ ə kjˈʊɹ, wˈɜɹᵊnt ju?'),
+    ('V09-P28-7', .86, 'ˈI θˈɔt ˈI kʊd sˈAv ju.'),
+    ('V09-P28-8', .88, 'wˌʌt dɪd ðA dˈu tə ju?'),
+    ('V09-P28-9', .84, 'hi jˈuzd mI blˈʌd tə ˈOpən ðə sˈil.'),
+    ('V09-P28-10', .90, 'ðˈɛn wi klˈOz ɪt.'),
+    ('V09-P28-11', .82, 'zˈɑfu…'),
+    ('V09-P28-12', .84, 'təɡˈɛðəɹ.'),
+    ('V09-P01-1', 1.0, 'θɹˈi dˈAz ɪn ðə hˈɪlz, ænd ju stˈɪl mˈAd ɪt bəfˈɔɹ klˈOzɪŋ.'),
+    ('V09-P01-2', .96, 'mI lˈɪTᵊl sˈɪstəɹ wʊd nˈɛvəɹ fəɹɡˈɪv mi. sˈAv ðə ʧˈɛɹi wˈʌn fɔɹ lˈIɹə.'),
+    ('V09-P02-1', .96, 'lˈIɹə? ˈI bɹˈɔt jʊɹ fˈAvəɹət.'),
+    ('V09-P02-2', .84, 'lˈIɹə…?'),
+    ('V09-P03-1', .94, 'kˈæptən? dˈɪd ju ɡˈɛt mI lˈɛTəɹ əbˌWt ðə fˈivəɹ?'),
+    ('V09-P03-2', .84, 'hˌu ˈɛls hæz sˈin jʊɹ nˈOts?'),
+    ('V09-P04-1', .82, 'ju ʃʊd hæv lˈɛft ðə pˈæst bˈɛɹid.'),
+    ('V09-P05-1', .88, 'ˌWəɹ ˈOld hˈIdɪŋ plˈAs.'),
+    ('V09-P06-1', .92, 'ðə fˈivəɹ stˈɑɹTᵻd ɪn dˈʌskhˌɑlO. ðə sˈAm blˈæk vˈAnz æz ɑn mI bɹˈʌðəɹz hˈænd.'),
+    ('V09-P06-2', .94, 'ði ˈOld bɹˈɪʤ. ˈI kæn ɡˈɛt ðɛɹ bI mˈɔɹnɪŋ.'),
+    ('V09-P08-1', .88, 'lˈIɹə. jˈu mˈAd ɪt ðˈɪs fˈɑɹ.'),
+    ('V09-P10-1', .98, 'dˈɪd sˈOlʤəɹz kˈʌm θɹu hˈɪɹ wɪð ə jˈʌŋ wˈʊmən?'),
+    ('V09-P10-2', .88, 'ðˈæt hˈænd… ju ʃˈʊdᵊnt hæv kˌʌm bˈæk.'),
+    ('V09-P10-3', .96, 'bˈæk? ˈIv nˈɛvəɹ bɪn hˈɪɹ.'),
+    ('V09-P11-1', .92, 'ˈizi. ˈIm nˌɑt ɡˌOɪŋ tə hˈɜɹt ju.'),
+    ('V09-P12-1', .90, 'ɪts ðə sˈAm mˈɑɹk.'),
+    ('V09-P14-1', 1.08, 'ðˈɛɹ! bI ðə wˈɛl!'),
+    ('V09-P15-1', .98, 'mI sˈɪstəɹ. wˈIt hˈɛɹ, sˈɪlvəɹ kɹˈɛsənt. hˈæv ju sˈin hɜɹ?'),
+    ('V09-P15-2', .94, 'ðɪs mˈɔɹnɪŋ. ðA tˈʊk hɜɹ θɹu ðə fˈɔɹəst, tə ði ˈOld sˈæŋkʧuˌɛɹi.'),
+    ('V09-P15-3', .94, 'ʃi ˈæskt əbˌWt ə bˈY hu əskˈApt ðɪs vˈɪlɪʤ sˌɛvəntˈin jˈɪɹz əɡˌO.'),
+    ('V09-P15-4', .96, 'wˌʌt bˈY?'),
+    ('V09-P15-5', .78, 'jˈu.'),
+    ('V09-P16-1', 1.02, 'ðə vˈɛsᵊl hæz ɹətˈɜɹnd! tˈAk hɪm əlˈIv!'),
+    ('V09-P16-2', .92, 'hˈOld ˈɑn, lˈIɹə.'),
 ]
 
 
@@ -62,11 +103,16 @@ if __name__ == '__main__':
             continue
         seq = [tokens[c] for c in ipa]
         speaker = lines[take]['speaker']
-        style = np.fromfile(models / (VOICES[speaker] + '.bin'), dtype=np.float32).reshape(-1, 256)
-        wave = session.run(None, dict(input_ids=np.array([[0, *seq, 0]], np.int64),
-                                      style=style[len(seq):len(seq) + 1],
-                                      speed=np.array([speed], np.float32)))[0].ravel()
+        style = np.fromfile(models / (VOICES[speaker.split(' · ')[0]] + '.bin'), dtype=np.float32).reshape(-1, 256)
+        # The two published files name the first input differently.
+        name = session.get_inputs()[0].name
+        wave = session.run(None, dict(style=style[len(seq):len(seq) + 1],
+                                      speed=np.array([speed / THROAT.get(speaker, 1)], np.float32),
+                                      **{name: np.array([[0, *seq, 0]], np.int64)}))[0].ravel()
         assert np.isfinite(wave).all() and abs(wave).max() > .01
+        if speaker in THROAT:
+            k = THROAT[speaker]
+            wave = np.interp(np.arange(0, len(wave) - 1, k), np.arange(len(wave)), wave)
         wave = finish(wave)
         # The villager speaks from behind a closed shutter.
         tone = ['-af', 'highpass=f=180,lowpass=f=2600,volume=1.25'] if speaker == 'Villager' else ['-af', 'highpass=f=65']

@@ -2,14 +2,15 @@
 // node story/check-films.cjs [CS01 ... CS05]. Without a name all five run in turn.
 const assert=require('node:assert/strict')
 const {open}=require('./play-campaign.cjs')
-const key='zafu.campaign.v5.1'
-const at=(chapter,checkpoint='')=>({[key]:JSON.stringify({version:1,chapter,checkpoint,completed:false})})
+const key='zafu.campaign.v7.1'
+const at=(chapter,checkpoint='')=>({[key]:JSON.stringify({version:1,chapter,checkpoint,hp:250,completed:false})})
 const click=(p,name)=>p.getByRole('button',{name,exact:true}).click()
 // Chapter, the checkpoint before the film, its length, its spoken lines and how to reach it.
 const films={
- CS01:{chapter:0,stop:'',length:60,lines:3,reach(){qa.start()}},
- CS02:{chapter:3,stop:'Lyra',length:25,lines:4,reach(){
-  qa.start('Lyra');const s=qa.state;s.p.z=9.55;s.input('free');for(let i=0;s.phase!=='film'&&i<2000;i++)qa.tick(1/120)
+ CS01:{chapter:0,stop:'',length:110,lines:11,reach(){qa.start()}},
+ CS02:{chapter:3,stop:'Lyra',mid:'Reunion',length:45,lines:12,reach(){
+  qa.start('Lyra');const s=qa.state;for(let i=0;i<60;i++)qa.tick(1/120);Object.assign(s.p,{x:-.3,z:-12.9});s.input('free');for(let i=0;s.phase!=='film'&&i<2000;i++)qa.tick(1/120)
+  if(window.voices)voices.length=0 // his line at the chain comes before the film
  }},
  CS03:{chapter:4,stop:'Mirror Hall',length:45,lines:5,reach(){
   qa.start('Mirror Hall');const s=qa.state;Object.assign(s.p,{x:0,z:9,yaw:Math.PI});Object.assign(s.lyra,{x:-1.25,z:10});for(let i=0;s.phase!=='film'&&i<200;i++)qa.tick(1/120)
@@ -23,7 +24,7 @@ const films={
  }}
 }
 async function run(name,file){
- const {chapter,stop,length,lines,reach}=films[name],x=await open(file,chapter?at(chapter,stop):{}),{p}=x
+ const {chapter,stop,mid=stop,length,lines,reach}=films[name],x=await open(file,chapter?at(chapter,stop):{}),{p}=x
  const go=()=>p.evaluate(`(${reach.toString().replace(/^reach/,'function')})()`)
  const time=()=>p.evaluate(()=>window.filmTime())
  const advance=s=>p.evaluate(s=>{for(let i=0;i<s*120&&window.filmTime()!==null;i++)qa.tick(1/120);qa.draw(1/60)},s)
@@ -33,7 +34,7 @@ async function run(name,file){
   // After the ending only the title screen is left, so places do not matter.
   const s=qa.state,at=o=>o&&!s.result&&{x:+o.x.toFixed(2),z:+o.z.toFixed(2),yaw:+o.yaw.toFixed(2)}
   return {phase:s.phase,stage:s.stage,result:s.result,pendant:s.pendant,mark:s.mark,given:s.transferred,broken:s.destroyed,hp:s.p.hp,p:at(s.p),lyra:at(s.lyra),wolf:at(s.wolf),
-   film:document.body.classList.contains('film'),fov:qa.camera.fov,far:qa.camera.far,save:localStorage.getItem('zafu.campaign.v5.1'),
+   film:document.body.classList.contains('film'),fov:qa.camera.fov,far:qa.camera.far,save:localStorage.getItem('zafu.campaign.v7.1'),
    memory:{...campaign.renderer.info.memory},screen:campaign.titled,objective:document.querySelector('#hint span').textContent}
  })
  async function load(){
@@ -105,7 +106,7 @@ async function run(name,file){
   assert.deepEqual(await x.save(),before)
   if(name==='CS05'){assert(before.completed);assert.match(await p.locator('#note').textContent(),/Story complete/)}
   else{
-   assert.equal(before.chapter,chapter);assert.equal(before.checkpoint,stop)
+   assert.equal(before.chapter,chapter);assert.equal(before.checkpoint,mid)
    await click(p,'Continue');await p.waitForFunction(()=>qa.playing);await p.evaluate(()=>qa.freeze(true));await go()
    assert(await time()<.3);await advance(length+1);assert.equal(await time(),null)
   }

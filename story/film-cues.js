@@ -5,27 +5,35 @@ const line=(at,id,more={})=>({at,line:id,until:at+Math.max(1.6,(more.to??lines[i
 const note=(at,until,text)=>({at,until,note:'['+text+']'})
 const sound=(at,name,heavy=false)=>({at,sound:name,heavy})
 export const films={
- CS01:{length:60,cues:[
-  note(.8,3.6,'Wheels creak. A bell far below.'),
-  note(12.8,15.2,'Two short whistles'),sound(13,'whistle'),
-  sound(16.3,'whistle'),
-  line(18.6,'V05-P01-1'),
-  line(26.2,'V05-P01-2'),
-  sound(29.9,'ring'),
-  note(33.3,35.6,'A cup drops.'),sound(33.7,'cup'),
-  note(36.6,39.6,'Something breathes in the dark.'),sound(36.6,'breath'),
-  sound(40.7,'slam',true),
-  note(42.2,45.4,'Fire. The bell breaks off mid-note.'),sound(42.2,'bell'),
-  line(52,'V05-P01-3'),
-  note(55.6,58,'No answer'),sound(54.6,'whistle')
+ CS01:{length:110,cues:[
+  note(.3,.85,'Rain. Shutters close.'),
+  line(1,'V09-P01-1'),
+  line(5,'V09-P01-2'),
+  sound(10.9,'creak'),
+  line(12,'V09-P02-1'),
+  sound(15.2,'glass'),
+  line(17.6,'V09-P02-2'),
+  note(20.1,21.9,'Earlier that day'),sound(20.4,'knock'),sound(22.7,'creak'),
+  line(24,'V09-P03-1'),
+  line(27.1,'V09-P03-2'),
+  sound(32.8,'paper'),
+  line(34.8,'V09-P04-1'),
+  sound(36.35,'snap'),sound(36.75,'cup'),
+  note(38.1,39.6,'Rain. Boots on wet stone.'),
+  sound(42,'cup'),
+  line(44.4,'V09-P05-1'),sound(45.4,'paper'),
+  sound(48.6,'paper'),
+  line(51.7,'V09-P06-1'),
+  sound(57.3,'paper'),line(58.5,'V09-P06-2'),
+  ...Array.from({length:40},(_,i)=>sound(+(65.3+i*.43).toFixed(2),'gallop')),
+  ...Array.from({length:9},(_,i)=>sound(+(82.6+i*.8).toFixed(2),'hoof')),
+  sound(90.6,'hoof'),sound(91.7,'hoof'),sound(92.8,'hoof'),
+  line(96.8,'V09-P08-1'),
+  sound(100.6,'ring')
  ]},
- CS02:{length:25,cues:[
-  line(.9,'V05-P12-1'),
-  line(3,'V05-P12-2'),
-  line(5.6,'V05-P12-3'),
-  note(9.2,12,'The crescent changes hands.'),sound(12.3,'bind'),
-  sound(16,'guard'),
-  line(20.9,'V05-P12-4')
+ CS02:{length:45,cues:[
+  ...[1,4,7,10,16,22,26,30,33,38,41,43].map((t,i)=>line(t,'V09-P28-'+(i+1))),
+  note(35.6,37.6,'Cloth pulls tight.'),sound(37.2,'guard')
  ]},
  CS03:{length:45,cues:[
   note(1.4,4.2,'A clasp opens. The mask comes away.'),sound(2.15,'guard'),

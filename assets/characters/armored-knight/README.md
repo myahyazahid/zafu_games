@@ -6,7 +6,7 @@ Source: [Armored Knight Character](https://sketchfab.com/3d-models/armored-knigh
 
 | | |
 | --- | --- |
-| Used in | G04, breed `sentinel` in [foes.mjs](../../../story/foes.mjs) |
+| Used in | G04 as the Executioner since Campaign V10, with darker iron and a new axe: [executioner.mjs](../../../story/executioner.mjs), [executioner-art.js](../../../story/executioner-art.js). Breed `sentinel` in Campaign V06 to V09 |
 | Active version | [runtime/armored-knight-v01.glb](runtime/armored-knight-v01.glb), 787,896 bytes, 19,998 triangles, 13,321 vertices, 15 bones |
 | Untouched original | [hasil/armored-knight-v01.glb](hasil/armored-knight-v01.glb), 2,803,528 bytes, 48,558 triangles |
 | Height in game | about 2.15 m |

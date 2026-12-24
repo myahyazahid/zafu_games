@@ -121,8 +121,10 @@ export function person(root,who,{rest=false}={}){
    }
    return api
   },
-  // Stretch the fingers flat.
-  open(i,k=1){for(const b of [...digits[i],...thumbs[i]])b.quaternion.slerp(parts[index.get(b)].rest,k);arms[i][2].updateMatrixWorld(true);return api},
+  // Point one limb bone at a place, so its end lies in that direction. For legs around a saddle.
+  point(bone,end,goal,k=1){aim(find(bone),find(end),goal,k);return api},
+  // Stretch the fingers flat, or only the first one.
+  open(i,k=1,one=false){for(const b of one?digits[i].slice(0,3):[...digits[i],...thumbs[i]])b.quaternion.slerp(parts[index.get(b)].rest,k);arms[i][2].updateMatrixWorld(true);return api},
   // Close the fingers into the palm.
   grip(i,k=1){
    const {f,n}=palms[i],axis=f.clone().cross(n).normalize()

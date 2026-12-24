@@ -36,7 +36,7 @@ export function chain(scene,get,count,size=.12){
   for(let i=0,j=0;i<n;i++){
    const want=(i+.5)/n*far[40];while(j<39&&far[j+1]<want)j++
    const u=(want-far[j])/(far[j+1]-far[j]||1);a.copy(pts[j]);b.copy(pts[j+1]);d.subVectors(b,a).normalize()
-   o.position.lerpVectors(a,b,u);o.quaternion.setFromUnitVectors(up,d);o.rotateY(i%2?PI/2:0);o.scale.setScalar(size);o.updateMatrix();bank.setMatrixAt(i,o.matrix)
+   o.position.lerpVectors(a,b,u);o.quaternion.setFromUnitVectors(up,d);o.rotateY(i%2?PI/2:0).rotateX(-PI/2);o.scale.setScalar(size);o.updateMatrix();bank.setMatrixAt(i,o.matrix)
   }
   bank.instanceMatrix.needsUpdate=true
  }

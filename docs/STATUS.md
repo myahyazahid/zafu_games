@@ -1,5 +1,11 @@
 # Status Zafu
 
+**5F.1 / Silent Village V15 and Campaign V11** - [Play chapter 1](../output/builds/silent-village-v15.html) / [Play the campaign](../output/builds/campaign-v11.html) / [Every area](../output/previews/silent-village-v15.jpg) / [Changes, checks and open points](../docs/environment/silent-village-v15.md). Duskhollow with a new 110-second opening, two ways through the market and the witness. V11 joins the new chapters 1, 2 and 4. Private review.
+
+**5F.2 / Whispering Forest V04** - [Play chapter 2](../output/builds/whispering-forest-v04.html) / [Every area](../output/previews/whispering-forest-v04.jpg) / [Changes, checks and open points](../docs/environment/whispering-forest-v04.md). The Cursed Hunt: two trails, the hunters' camp, the rescue on the bridge, the wolf duel and Spectral Fang. Private review.
+
+**5F.4 / The Prisoner V04 and Campaign V10** - [Play chapter 4](../output/builds/the-prisoner-v04.html) / [Play the campaign](../output/builds/campaign-v10.html) / [Every area](../output/previews/the-prisoner-v04.jpg) / [Changes, checks and open points](../docs/environment/the-prisoner-v04.md). New vertical prison, the Executioner, the release and a 45-second Reunion. Chapters 5 to 7 unchanged from V09. Private review.
+
 **5F.4 / The Prisoner v0.9** — [16 panels](storyboard/gerhana/the-prisoner-v01/index.html) · [Vertical map](storyboard/gerhana/the-prisoner-v01/map.svg) · [PDF](storyboard/gerhana/the-prisoner-v01/the-prisoner-v01.pdf) · [Claude handover](../handover.md). Design only. G04 targets 04:00 including a 45-second Reunion. Campaign V09 is the older playable build.
 
 **5F.3 / The Forbidden Ruins** — [16 panels](storyboard/gerhana/forbidden-ruins-v01/index.html) · [Map](storyboard/gerhana/forbidden-ruins-v01/map.svg) · [PDF](storyboard/gerhana/forbidden-ruins-v01/forbidden-ruins-v01.pdf) · [Claude handover](../handover.md). Design only. G03 targets 04:00 within 30:00.
