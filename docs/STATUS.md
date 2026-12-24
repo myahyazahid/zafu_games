@@ -1,5 +1,11 @@
 # Status Zafu
 
+**5F.4 / The Prisoner v0.9** — [16 panels](storyboard/gerhana/the-prisoner-v01/index.html) · [Vertical map](storyboard/gerhana/the-prisoner-v01/map.svg) · [PDF](storyboard/gerhana/the-prisoner-v01/the-prisoner-v01.pdf) · [Claude handover](../handover.md). Design only. G04 targets 04:00 including a 45-second Reunion. Campaign V09 is the older playable build.
+
+**5F.3 / The Forbidden Ruins** — [16 panels](storyboard/gerhana/forbidden-ruins-v01/index.html) · [Map](storyboard/gerhana/forbidden-ruins-v01/map.svg) · [PDF](storyboard/gerhana/forbidden-ruins-v01/forbidden-ruins-v01.pdf) · [Claude handover](../handover.md). Design only. G03 targets 04:00 within 30:00.
+
+**5F.2 / The Silent Guardian** — [G02 panels](storyboard/gerhana/whispering-forest-v01/index.html) · [Map](storyboard/gerhana/whispering-forest-v01/map.svg) · [PDF](storyboard/gerhana/whispering-forest-v01/whispering-forest-v01.pdf) · [PRD](PRD.md) · [Storyboard](storyboard/gerhana/index.html) · [63 draft lines](storyboard/gerhana/voice-v09.csv) · [Plan](TAHAPAN.md) · [Handover V5](../handover.md). Design only. G02 target 05:00. No permanent escort. Campaign V09 retains the original behavior.
+
 **5E / Campaign V09** - [Play](../output/builds/campaign-v09.html) / [Frames from the films](../output/previews/campaign-v09.jpg) / [Changes and checks](../docs/environment/campaign-v09.md). The five films remade with recorded motion and real assets, and full screen. Private review.
 
 **5D / Campaign V08** - [Play](../output/builds/campaign-v08.html) / [Health bars](../output/previews/campaign-v08.jpg) / [Changes and checks](../docs/environment/campaign-v08.md). A health bar above every enemy. Private review.

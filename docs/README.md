@@ -1,5 +1,13 @@
 # ZAFU · Wild Odyssey
 
+**5F.4 / The Prisoner v0.9** — [16 panels](storyboard/gerhana/the-prisoner-v01/index.html) · [Vertical map](storyboard/gerhana/the-prisoner-v01/map.svg) · [PDF](storyboard/gerhana/the-prisoner-v01/the-prisoner-v01.pdf) · [Claude handover](../handover.md). Design only. G04 targets 04:00 including a 45-second Reunion. Campaign V09 is the older playable build.
+
+**5F.3 / The Forbidden Ruins** — [16 panels](storyboard/gerhana/forbidden-ruins-v01/index.html) · [Map](storyboard/gerhana/forbidden-ruins-v01/map.svg) · [PDF](storyboard/gerhana/forbidden-ruins-v01/forbidden-ruins-v01.pdf) · [Claude handover](../handover.md). Design only. G03 targets 04:00 within 30:00.
+
+**5F.2 / The Silent Guardian** — [G02 panels](storyboard/gerhana/whispering-forest-v01/index.html) · [Map](storyboard/gerhana/whispering-forest-v01/map.svg) · [PDF](storyboard/gerhana/whispering-forest-v01/whispering-forest-v01.pdf) · [PRD](PRD.md) · [Storyboard](storyboard/gerhana/index.html) · [63 draft lines](storyboard/gerhana/voice-v09.csv) · [Plan](TAHAPAN.md) · [Handover V5](../handover.md). Design only. G02 target 05:00. No permanent escort. Campaign V09 retains the original behavior.
+
+**Chapter 1 / Duskhollow V01** - [Approved G01 concept](storyboard/gerhana/duskhollow-v01/index.html) / [Map](storyboard/gerhana/duskhollow-v01/map.svg) / [PDF](storyboard/gerhana/duskhollow-v01/duskhollow-v01.pdf). Design only. Campaign V09 is unchanged.
+
 **5E / Campaign V09** - [Play](../output/builds/campaign-v09.html) / [Frames from the films](../output/previews/campaign-v09.jpg) / [Changes and checks](../docs/environment/campaign-v09.md). The five films remade with recorded motion and real assets, and full screen. Private review.
 
 **5D / Campaign V08** - [Play](../output/builds/campaign-v08.html) / [Health bars](../output/previews/campaign-v08.jpg) / [Changes and checks](../docs/environment/campaign-v08.md). A health bar above every enemy. Private review.
@@ -34,9 +42,9 @@
 
 [The Crossing · 5C](../output/builds/journey-v01.html) · [Preview](../output/previews/journey-v01.jpg) · [Build dan pengujian](../story/README.md#5c--the-crossing)
 
-**Two Short Whistles · v0.5 design · v0.4 playable build**
+**Duskhollow · v0.9 design · Campaign V09 playable baseline**
 
-Zafu follows a gray wolf into the ruins to find Lyra. The deeper he goes, the more the evidence points back to him.
+A broken brooch and Lyra’s notes lead Zafu to the village that remembers his childhood.
 
 | Start here | Contents |
 | --- | --- |
@@ -44,10 +52,10 @@ Zafu follows a gray wolf into the ruins to find Lyra. The deeper he goes, the mo
 | [Current status](STATUS.md) | Playable milestone, cinematic previews and planned work |
 | [Character index](../assets/characters/README.md) · [Output catalog](../output/README.md) | Models, references, previews, builds and archives |
 | [Project structure and naming rules](../rules.md) | Folder map, asset versions, documentation and Git checklist |
-| [Interactive storyboard](storyboard/gerhana/index.html) | Seven chapters, 24 review beats and action blocking |
+| [Interactive storyboard](storyboard/gerhana/index.html) | Seven chapters, 41 panels and action blocking |
 | [Full script](storyboard/gerhana/alur.md) | Camera, action, dialogue and five major films |
-| [Planned English lines](storyboard/gerhana/voice-v05.csv) · [v0.4 recordings](storyboard/gerhana/voice.md) | 23 planned takes for the revised story |
-| [Product requirements](PRD.md) | Gameplay, 27-minute pacing, English-only presentation, 60 MB budget and tests |
+| [Planned English lines](storyboard/gerhana/voice-v09.csv) · [v0.4 recordings](storyboard/gerhana/voice.md) | 63 proposed English takes, not yet recorded |
+| [Product requirements](PRD.md) | Gameplay, 30:00 first-run target, English-only presentation, 60 MB budget and tests |
 | [Production roadmap](TAHAPAN.md) | Spirit Blade prototype, seven arena revisions and verification |
 | [Play the story build](../story/release/index.html) · [ZIP](../output/Zafu-v04.zip) | Seven chapters, English UI and a voiced opening sample |
 | [Test notes](../story/README.md) · [Size report](../story/size-report.json) | Reproducible build and browser checks |

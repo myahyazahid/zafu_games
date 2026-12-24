@@ -1,260 +1,79 @@
-# ZAFU · Wild Odyssey
-## Dua Siulan
+# Ringkasan alur · Duskhollow v0.9
 
-[Review visual interaktif](review-id.html) · 7 chapter · 24 panel · 27 menit waktu bermain yang direncanakan
+[Naskah kerja dan arahan kamera](alur.md) · [Lihat visual](index.html) · [Dialog Inggris](voice-v09.csv)
 
-Zafu mencari adiknya di tengah reruntuhan desa. Ia mengikuti jejak makhluk yang ia kira menculik Lyra. Jejak itu justru membawanya kembali ke malam yang hilang dari ingatannya.
+## G01 · The Silent Village / Duskhollow
 
-**Aturan visual.** Serigala abu-abu adalah hewan yang ditolong Lyra dan kemudian membawa liontinnya. Bulu gading dan cahaya hijau menandai perubahan yang dikendalikan Zafu. Bayangan hitam bermata ungu muncul saat ia kehilangan kendali. Syal hanya dipakai Zafu dalam wujud manusia.
+**Find out where they took Lyra.** Penculikan terbukti. Saksi mengenali Zafu sebagai anak yang lolos 17 tahun lalu. Lanjut ke Mountain Pass.
 
-**Petunjuk untuk review.** Perhatikan kapan kamu mulai curiga pada Zafu, apakah alasan Lyra menyerahkan diri cukup jelas, dan apakah dua siulan terasa alami saat dipakai dalam pertarungan. Panel konsep menunjukkan komposisi utama. Catatan kamera memuat detail adegan yang perlu ditambahkan saat produksi.
+- [00:00–00:10 · Dua pai untuk Lyra](index.html#panel-01) — Ikuti Zafu dari belakang melewati pasar yang mulai tutup. Pemburu itu membawa dua pai hangat. Penjual mengenali pesanan yang selalu ia bawa pulang untuk adiknya.
+- [00:10–00:20 · Rumah yang terlalu sunyi](index.html#panel-02) — Pintu terbuka. Zafu meletakkan dua pai di samping obat untuk tangannya. Botol biru pecah di bawah jendela. Ada jejak sepatu basah di lantai.
+- [00:20–00:32 · Tamu berseragam](index.html#panel-03) — Tampilkan “Earlier that day”. Lyra menutup buku pengobatan. Ia mengenali Captain dan membuka pintu. Dua penjaga bertopeng muncul dari sisi kusen.
+- [00:32–00:40 · Pesan di bawah meja](index.html#panel-04) — Lyra merobek satu halaman dan menyelipkannya di celah meja. Saat penjaga menariknya, ia mencengkeram bros Captain. Separuh bros jatuh di dekat botol yang pecah.
+- [00:40–00:51 · Celah rahasia](index.html#panel-05) — Zafu memungut pecahan logam. Ujung kertas menyembul dari tempat mereka dulu menyembunyikan uang. Ia menariknya perlahan. Bunga hitam kering jatuh ke tangannya.
+- [00:51–01:05 · Desa yang dihapus](index.html#panel-06) — Gambar telapak dalam catatan cocok dengan luka Zafu. Bros patah pas di atas lambang pada peta tua. Di peta kerajaan yang lebih baru, ruas jalan ke Duskhollow sudah hilang.
+- [01:05–01:30 · Jalan yang hilang](index.html#panel-07) — Zafu mengikat tas ke pelana. Tiga potongan perjalanan menunjukkan ia meninggalkan kota, menemukan patung tanpa kepala pada gambar Lyra, lalu menyeberangi jembatan tua.
+- [01:30–01:50 · Benang emas](index.html#panel-08) — Kuda berhenti di dekat gerobak tahanan yang as rodanya patah. Di sela roda tersangkut kain biru bersulam daun emas. Zafu mengenalinya. Jejak sepatu mengarah turun dari gerobak.
+- [01:50–02:20 · Jejak yang berbelok](index.html#panel-09) — Dua alur roda tua masih membekas di jalan. Jejak sepatu baru dan bekas seretan memotongnya di tikungan. Zafu mengikuti jejak yang masih segar menuju permukiman.
+- [02:20–02:41 · Orang asing yang mengenalmu](index.html#panel-10) — Zafu mengangkat tangan untuk menyapa. Penebang melihat bercak hitam, menjatuhkan kapak, lalu mundur ke rumah. Zafu mengenal nama desa dari peta, tetapi tidak mengenali tempat ini.
+- [02:41–03:00 · Di balik pintu lumbung](index.html#panel-11) — Ada orang berlutut di depan pintu. Urat hitam pada tangannya menyerupai luka Zafu. Saat ia berbalik, bayangan di dinding terlambat mengikuti tubuhnya.
+- [03:00–03:30 · Orang di balik kutukan](index.html#panel-12) — Satu warga terkutuk menyerang. Jika ditundukkan, asap hitam lepas dan ia jatuh bernapas. Zafu melihat tangannya sendiri. Jika dilewati, pemain melihat orang lain pulih di bawah kanopi menuju pasar.
+- [03:30–03:58 · Pasar yang berhenti](index.html#panel-13) — Seorang pedagang melipat kain yang sama terus-menerus. Lonceng retak berdentang sekali. Semua orang diam dan menoleh ke Zafu. Di atas kanopi, ubin jatuh dari atap.
+- [03:58–04:44 · Dua jalan keluar](index.html#panel-14) — Di jalan utama, seorang prajurit terjun dari atap setelah bayangannya lewat. Di jalur kiri, seorang penjaga memutari gerobak. Keduanya menuju cahaya lilin di jendela toko roti.
+- [04:44–05:28 · Saksi di balik jendela](index.html#panel-15) — Seorang perempuan tua membuka daun jendela dan menunjuk ke utara. Ia melihat sendiri Lyra pagi ini. Tangannya gemetar ketika mengenali luka Zafu. Pukulan keras di pintu memutus percakapan.
+- [05:28–06:30 · Gerbang utara](index.html#panel-16) — Prajurit mengenali Zafu dan mendapat perintah menangkapnya hidup-hidup. Seorang penjaga berat menahan tengah, seorang lagi masuk dari samping. Gerbang sudah terbuka sedikit karena rombongan Lyra baru lewat.
 
-**Kontrol usulan.** WASD bergerak, C sprint, Shift menghindar, Spasi melompat, F berinteraksi, J atau klik menembak, tahan lalu lepas untuk Solar Lance, E mengubah wujud, Q mengikat. Saat kendali berubah, tampilkan tombol baru di HUD. Tanda visual menggantikan isyarat suara jika audio dimatikan.
+## G02 · The Cursed Hunt / Whispering Forest
 
-## 1. Desa yang Membisu · The Silent Village
+**Follow Lyra’s trail through the forest.** Serigala menyelamatkan Zafu, kehilangan kendali lalu mengenalinya. Setelah ia menghilang, Spectral Fang terbuka. Lanjut ke Misty Canyon.
 
-**0:00–4:00 · Cari Lyra dan keluar dari desa.**
+- [06:30–07:15 · Sesuatu di atas sana](index.html#panel-17) — Cakaran, kawanan burung dan jejak sepatu membuat Zafu menengok ke punggung batu. Sosok penjaga samar menghilang sebelum kamp.
+- [07:15–08:15 · Perkemahan yang ditinggalkan](index.html#panel-18) — Jeruji bengkok dan lipatan obat biru memperkuat jejak Lyra. Stalker menjatuhkan diri dari pohon. Pemanah kamp menahan jalan ke air.
+- [08:15–10:35 · Penjaga yang berbalik](index.html#panel-19) — Serigala menjatuhkan pemanah di tebing sebelum membentengi Zafu. Asap hitam keluar dari bahu. Ia melarikan diri melewati patung dan menyerang di kolam.
+- [10:35–11:30 · Telapak yang ia ingat](index.html#panel-20) — Zafu menunjukkan sulaman Lyra. Serigala mengendus lalu menyandarkan dahinya ke telapak yang terluka. Cahaya turquoise mengalir ke bilah. Sekilas tangan kecil mengulang pose itu. Serigala menoleh ke ngarai dan menghilang di balik kabut.
 
-Zafu terbangun tanpa ingatan tentang semalam. Dari rumahnya, bekas cakar membelah jalan sampai ke menara lonceng. Seorang tetangga mengenalinya dan langsung lari.
+## G03 · The Forbidden Ruins / Mistfall · Temple Descent
 
-### [01 · Jejak di lumpur](review-id.html#panel-01)
+**Reach the cells beneath the temple.** Saat mengejar Lyra, Zafu menemukan tanda milik ibu dan ayahnya. Mengapa keluarganya pernah berada di kuil ini? Lanjut ke Temple Stairway.
 
-Kamera sejajar tanah. Tangan Zafu gemetar di sebelah cetakan kaki yang terlalu besar untuk serigala biasa.
+- [11:30–12:25 · Bulan sabit ibu](index.html#panel-21) — Tirai air terbuka ke kota di jurang. Satu alas patung kosong. Bunga hitam tumbuh di bawah relief serigala yang menjaga bulan sabit.
+- [12:25–14:25 · Dua jalan menuju pemanah](index.html#panel-22) — Warden of Ash bangkit. Di kiri, arsip menyimpan sketsa lingkaran terbelah buatan Lyra. Di kanan, jalur akar menghadap balkon pemanah.
+- [14:25–15:05 · Penjaga yang hilang](index.html#panel-23) — Batu tepi longsor. Serigala muncul dari kabut, mendorong Zafu ke batu kukuh lalu lenyap di balik pilar. Pada mural tampak orang tua membawa seorang anak dan bayi. Wajah anak rusak.
+- [15:05–15:30 · Perintah di tangga](index.html#panel-24) — Seorang perwira membawa gulungan perintah ke bawah. Percikan obat biru terlihat di pegangan tangga.
 
-**Gameplay** — Gerakkan kamera, bangun dengan F lalu ikuti jejak ke rumah. Sepotong syal merah tersangkut di kusen bagian dalam.
+## G04 · The Prisoner / Upper Gallery · Axe Chamber
 
-> Zafu · “Lyra? Kau di rumah?”
+**Free Lyra.** Zafu datang untuk menyelamatkan Lyra. Dari balik jeruji, Lyra lebih dulu membuka kesempatan untuk menyelamatkan kakaknya. Lanjut ke Ancient Corridor.
 
-### [02 · Pintu yang jebol](review-id.html#panel-02)
+- [15:30–17:00 · Suara dari bawah](index.html#panel-25) — Di bawah, Lyra membentak sipir. Di dekat sel ada tali pelepas beban. Kursi berpengikat dan saluran merah di lantai menghubungkan penjara dengan segel.
+- [17:00–18:10 · Tali di balik jeruji](index.html#panel-26) — Kapak menghancurkan pilar. Ketika Executioner bersiap menyerang lagi, Lyra menarik tali dan menjatuhkan beban di sampingnya.
+- [18:10–18:25 · Pengikat terakhir](index.html#panel-27) — Zafu berlutut. Ia menahan rantai dan mengungkit kait lantai dengan bilah. Besi menegang, lalu jatuh. Lyra duduk di sisinya.
+- [18:25–19:10 · Kain yang kembali](index.html#panel-28) — Zafu mencocokkan sobekan kain dengan ujung jubah. Lyra justru meraih tangannya yang menghitam. Ia menelusuri garis gelap dengan ibu jarinya. Lyra membalut pergelangan Zafu dengan kain biru. Perban di lengannya sendiri terlihat. Di belakang mereka, garis merah bergerak menuju koridor.
+- [19:10–19:30 · Pantulan ketiga](index.html#panel-29) — Dua saudara berjalan bersama. Sosok perwira muncul di cermin meski lorong di depan mereka masih kosong.
 
-Dari balik bahu, lihat pintu terlempar ke jalan. Menara yang patah jadi patokan arah.
+## G05 · The Betrayal / Mirror Hall
 
-**Gameplay** — Periksa engsel dan ambil kunci gerbang dari dapur. Di balik lemari terdengar seseorang menahan napas.
+**Stop the Captain.** Zafu menampung The Hollow. Serigala menstabilkan separuh segel lainnya. Captain memancing Zafu kembali. Lanjut ke Eclipse Gate.
 
-> Tetangga · “Jangan biarkan dia masuk lagi.”
+- [19:30–20:05 · Jejak sang komandan](index.html#panel-30) — Bayangan gerakan Zafu tertinggal sepersekian detik di kaca. Prajurit elite menjaga pintu menuju pusat aula.
+- [20:05–20:50 · Tujuh belas tahun lalu](index.html#panel-31) — Captain membuka topeng. Pecahan bros cocok. Dalam cermin, ayah Zafu membagi segel yang retak. Anak menampung The Hollow. Serigala menahan gejolaknya dan tetap menjaga tempat ritual. Orang tua menyembunyikan ingatan Zafu sebelum melarikan kedua anak.
+- [20:50–22:40 · Duel di antara cermin](index.html#panel-32) — Captain membelah jarak dengan tusukan. Pantulan mengulangnya sesaat kemudian. Saat kalah ia menjatuhkan cincin kendali, tetapi lantai sudah berdenyut.
+- [22:40–23:00 · Pintu ikut bergetar](index.html#panel-33) — Lyra melihat luka di tangannya terhubung dengan altar. Ia menunjukkan celah di antara bebatuan kepada Zafu.
 
-### [03 · Gang terakhir](review-id.html#panel-03)
+## G06 · The Hollow Guardian / Sanctuary
 
-Kamera melebar saat dua warga bermata ungu memotong jalan. Tali gerobak membentang di atas mereka.
+**Break the ritual ring.** Penjaga muncul sesaat untuk menahan perubahan. Zafu sendiri yang memutus cincin. Lanjut ke Broken Altar.
 
-**Gameplay** — Shift untuk mengelak. Tembak simpul tali dengan J atau klik agar gerobak melintang. Buka gerbang dengan F. Warga bisa dilewati tanpa dilukai.
+- [23:00–23:20 · Penjaga yang rusak](index.html#panel-34) — Patung yang seharusnya menjaga segel terbangun. Tarikan energi dari luka Lyra menyalakan cincin di dada Guardian.
+- [23:20–25:00 · Pecahkan pertahanan](index.html#panel-35) — Tangan raksasa menyapu pelataran dan meninggalkan retakan. Cincin menegang saat terkena tebasan.
+- [25:00–26:25 · Jangan beri makan segel](index.html#panel-36) — Saat The Hollow mencoba mengambil alih Zafu, penjaga muncul di rusuk luar dan menahan bayangan selama dua denyut. Lyra menunjuk cincin yang kini menyerap serangan.
+- [26:25–27:00 · Satu tebasan](index.html#panel-37) — Cincin terbelah di satu sisi. Zafu melompat, memotong sambungan dan mendarat. Hubungan Lyra dengan altar putus. Lantai runtuh.
 
-> Lonceng berdentang sekali. Dua siulan menjawab dari balik pepohonan.
+## G07 · The Final Escape / The Broken Span
 
-**Transisi** — Saat gerobak menutup gang, terdengar dua siulan pendek dari hutan. Itu panggilan rahasia Lyra.
+**Get Lyra to the ridge.** Keluarga selamat. Satu kedipan membuat nasib kutukan terbuka. Lanjut ke Credits.
 
-## 2. Yang Memburu · The Hunted
-
-**4:00–8:00 · Temukan sumber siulan di hutan.**
-
-Sobekan kain dari malam penyerangan tersangkut di semak. Sosok kelabu terus menjaga jarak sampai duri di punggungnya menegang. Setiap akar ditarik, ia dipaksa menerkam.
-
-### [04 · Di antara pinus](review-id.html#panel-04)
-
-Kamera rendah menyusuri kain yang robek. Dua mata bergerak berlawanan arah dengan langkah pemain.
-
-**Gameplay** — Ikuti kain biru dan dengarkan arah ranting patah. Periksa bekas sepatu Lyra di samping jejak serigala. Keduanya berjalan berdampingan.
-
-> Zafu · “Kau berjalan bersamanya?”
-
-### [05 · Tiga simpul](review-id.html#panel-05)
-
-Kilatan ungu menghubungkan bahu serigala dengan akar di tiga sisi arena.
-
-**Gameplay** — Pancing terkam ke balik batu, hindari dengan Shift lalu bidik simpul. Pecahkan ketiganya. Serangan ke tubuh serigala hanya membuatnya mundur.
-
-> Sesaat sebelum menerkam, terdengar tali menegang. Saat simpul terakhir putus, ia jatuh ke tanah.
-
-### [06 · Titipan](review-id.html#panel-06)
-
-Dalam hening, serigala menjatuhkan liontin ke telapak Zafu. Wajahnya terpantul di perak.
-
-**Gameplay** — Tekan F untuk membuka liontin. Sentuh ukiran di pintu dengan liontin dan ikuti serigala sampai ambang.
-
-> Suara Lyra dari liontin · “Kalau kau menemukannya, bawa dia padaku.”
-
-**Transisi** — Di balik liontin Lyra terukir bulan sabit. Bentuk yang sama ada pada pintu batu yang ditunjukkan serigala.
-
-## 3. Ruang Terlarang · The Forbidden Ruins
-
-**8:00–12:00 · Pelajari cara mengikuti jejak Lyra melewati jurang.**
-
-Sekte Gerhana menyimpan catatan tentang orang yang bisa berganti wujud. Di antara sketsa percobaan ada gambar bekas luka di tangan Zafu. Tubuhnya mengenali altar sebelum ia mengingatnya.
-
-### [07 · Nama yang dikikis](review-id.html#panel-07)
-
-Sorot kandang yang terbuka dari dalam, lalu catatan bergambar tangan dengan bekas luka yang sama.
-
-**Gameplay** — Gunakan F untuk memeriksa meja dan mengumpulkan urutan tiga simbol dari dinding kandang. Catatan tambahan mengungkap cara sekte memindahkan kutukan.
-
-> Catatan · “Subjek pertama mengenali suara adiknya.”
-
-### [08 · Tiga lingkaran](review-id.html#panel-08)
-
-Dari atas, cahaya bulan menembus celah cincin batu. Bayangan Zafu mulai bertelinga runcing.
-
-**Gameplay** — Putar cincin dengan F sampai bulan, cakar dan mata sejajar. Cahaya hijau membuka E untuk berubah dan Q untuk mengikat dengan akar.
-
-> Zafu · “Aku pernah melakukan ini.”
-
-### [09 · Menyeberang](review-id.html#panel-09)
-
-Kamera samping memperlihatkan kedua ujung jembatan. Spirit Wolf berbulu gading mengikuti aroma keemasan.
-
-**Gameplay** — Tekan E, lacak jejak yang hanya tampak sebagai roh dan lompat dengan Spasi dari tanda cakar. Jatuh mengembalikan pemain ke tepi aman.
-
-> Dua siulan pendek. Kali ini ada jawaban dari dalam penjara.
-
-**Transisi** — Aroma liontin berubah menjadi garis emas. Di ujungnya, dari balik jeruji, seseorang membalas siulan Zafu.
-
-## 4. Di Balik Jeruji · The Prisoner
-
-**12:00–16:00 · Bebaskan Lyra dan lolos bersama.**
-
-Lyra mengenali Zafu dalam wujud serigala. Ia tahu jalan keluar dan letak semua jebakan. Ketika ditanya berapa lama ia dikurung, ia justru meminta Zafu menjauhi cermin kuil.
-
-### [10 · Sel tanpa penjaga](review-id.html#panel-10)
-
-Jeruji membelah gambar. Lyra sudah mengulurkan tangan sebelum Zafu kembali menjadi manusia.
-
-**Gameplay** — Masuk lewat celah sebagai roh. Kembali menjadi manusia dengan E, lalu tarik tuas dari sisi dalam. Lyra menahan pintu kedua.
-
-> Lyra · “Matamu sudah kembali.”
-
-### [11 · Janji yang terputus](review-id.html#panel-11)
-
-Saat Zafu mengembalikan liontin, tanda gerhana di pergelangan Lyra berdenyut. Ia menarik lengan bajunya.
-
-**Gameplay** — Gunakan F untuk menyerahkan liontin. Ikuti Lyra ke jalan servis. Ia menunjukkan tanda kapur biru yang menandai jalur aman.
-
-> Zafu · “Siapa yang membawamu?” Lyra · “Nanti. Jangan lihat cerminnya.”
-
-### [12 · Jembatan gantung](review-id.html#panel-12)
-
-Kamera menghadap sepanjang jembatan. Lyra berlari ke kerekan saat para pengejar bermunculan.
-
-**Gameplay** — Tahan pengejar dengan Q dan putuskan tali pengikat memakai J setelah Lyra memberi aba-aba. Ia berlindung otomatis saat bahaya. Jika gagal, ulangi dari pangkal jembatan.
-
-> Lyra · “Sekarang!” Kayu patah. Di balik pintu terdengar suara sang kapten.
-
-**Transisi** — Jembatan di belakang mereka putus. Satu-satunya pintu yang tersisa mengarah ke ruang cermin.
-
-## 5. Malam yang Hilang · The Betrayal
-
-**16:00–20:00 · Buka ingatan Zafu dan putuskan kendali sang kapten.**
-
-Kapten yang dipercaya desa ternyata memimpin sekte. Ia memicu perubahan pertama Zafu. Lyra menyerahkan diri agar kutukan itu dipindahkan kepadanya. Sang kapten membutuhkan keduanya di kuil untuk membangunkan Guardian.
-
-### [13 · Topeng rusa](review-id.html#panel-13)
-
-Kapten menghadang di depan cermin. Di balik pelindung bahunya terlihat lambang penjaga desa.
-
-**Gameplay** — Hindari pantulan serangan. Sebagai roh, cari cermin beraroma Lyra. Kembali menjadi manusia dan dekatkan liontin ke bingkainya dengan F.
-
-> Kapten · “Kau masih mengira aku menculiknya?”
-
-### [14 · Jejak itu milikku](review-id.html#panel-14)
-
-Kembali ke malam kebakaran. Kamera mengulang bidikan pintu bab pertama dari dalam rumah. Syal merah tersangkut di cakar bayangan.
-
-**Gameplay** — Gerakkan pandangan dari cakar ke menara. F menyatukan kedua pecahan ingatan. Jika dilewati, ringkasan pengakuan tetap muncul.
-
-> Zafu · “Aku yang mendobrak pintu itu. Aku yang menghancurkan desa.”
-
-### [15 · Harga sebuah janji](review-id.html#panel-15)
-
-Lyra mengulurkan tangan kepada kapten. Di belakangnya, bayangan raksasa perlahan mengecil saat tanda ungu berpindah.
-
-**Gameplay** — Ikuti cahaya dari tubuh Zafu ke tangan Lyra. F mengembalikan pemain ke ruang cermin. Tujuan berubah menjadi menghentikan ritual.
-
-> Lyra · “Ambil darinya. Biar aku yang menanggungnya.”
-
-### [16 · Pedang sang kapten](review-id.html#panel-16)
-
-Kembali ke masa kini. Kapten menghantam lantai dan pedangnya tertancap. Tanda yang sama terukir di gagang.
-
-**Gameplay** — Miniboss. Pancing tebasan berat, hindari dengan Shift lalu gunakan Q untuk mengikat lengannya. Tahan J dan lepaskan ke gagang saat Lyra memecah ilusi.
-
-> Kapten · “Satu membawa wujudnya. Satu membawa kutukannya. Akhirnya kalian datang bersama.”
-
-**Transisi** — Saat pedang sang kapten pecah, tanda di lengan Lyra menyala. Gerhana menutup bulan. Batu di bawah kaki mereka mulai bergerak.
-
-## 6. Penjaga Gerhana · The Hollow Guardian
-
-**20:00–25:00 · Hancurkan pengikat ritual sebelum Zafu kehilangan kendali.**
-
-Guardian bangkit dan menarik kutukan dari Lyra. Serangan Zafu justru memperkuat bayangannya sendiri. Lyra memakai siulan mereka untuk membantunya mengenali dirinya.
-
-### [17 · Tubuh dari batu](review-id.html#panel-17)
-
-Kamera mundur sampai dua kepalan Guardian terlihat sekaligus. Cincin hitam di atasnya menyalurkan energi dari Lyra.
-
-**Gameplay** — Baca bayangan pukulan di lantai. Pilih tangan mana yang akan dilumpuhkan lebih dahulu. Titik aman berada sebelum arena.
-
-> Dua dentuman berbeda menandai serangan kiri dan kanan.
-
-### [18 · Pergelangan pertama](review-id.html#panel-18)
-
-Tangan menghantam batu. Retakan ungu terbuka sesaat di balik lapisan pelindung.
-
-**Gameplay** — Sebagai manusia, hindari hantaman lalu tekan Q ketika tangan tertancap. Bidik kristal dengan Solar Lance. Jika ikatan lepas, kerusakan tetap tersimpan selama duel.
-
-> Lyra · “Lihat tangannya, Kak!”
-
-### [19 · Gelombang kedua](review-id.html#panel-19)
-
-Kamera rendah memperlihatkan gelombang ungu melintasi lantai. Ada satu celah di bawah lengan bebas.
-
-**Gameplay** — Tekan E dan melesat dengan Shift melewati celah. Kembali menjadi manusia, ikat tangan kedua dan pecahkan kristalnya.
-
-> Suara monster terdengar semakin dekat meski Guardian mulai roboh.
-
-### [20 · Dua siulan](review-id.html#panel-20)
-
-Di cermin yang pecah, bayangan Zafu tumbuh menjadi serigala hitam. Lyra mengangkat liontin.
-
-**Gameplay** — Hentikan serangan. Ikuti dua denyut emas yang juga tampak saat audio mati. Tahan E sampai pantulan kembali tenang. Jika terlepas, ulangi momen ini saja.
-
-> Lyra · “Dengar aku. Dua pendek, ingat?” Zafu membalas siulan itu.
-
-### [21 · Bidikan terakhir](review-id.html#panel-21)
-
-Guardian berlutut. Garis dari pergelangan Lyra mengarah ke cincin di atas arena.
-
-**Gameplay** — Alihkan bidikan dari Guardian ke cincin hitam. Tahan dan lepas J saat Lyra membuka pelindungnya. Satu tembakan tepat memutus ritual.
-
-> Hening sejenak. Lyra · “Kak, lantainya!”
-
-**Transisi** — Cincin gerhana pecah. Lyra bisa bergerak lagi, tetapi retakan di langit-langit menjalar ke seluruh kuil.
-
-## 7. Sebelum Fajar · Escape
-
-**25:00–27:00 · Bawa Lyra keluar dan kembali ke bukit.**
-
-Keduanya berlari keluar saat kuil runtuh. Di bukit tempat Zafu terbangun, ia akhirnya bisa menatap desa dan mengingat apa yang terjadi.
-
-### [22 · Jangan lepaskan](review-id.html#panel-22)
-
-Kamera mengikuti mereka dari samping. Cahaya fajar membingkai jalur yang masih utuh.
-
-**Gameplay** — Sprint dengan C, lompat melewati retakan, lalu tekan F untuk menarik Lyra ke atas. Jika terjatuh, ulangi dari lengkungan terakhir.
-
-> Zafu · “Kali ini, pegang tanganku.”
-
-### [23 · Bukit yang sama](review-id.html#panel-23)
-
-Komposisi pembuka kembali. Serigala abu-abu duduk bersama mereka. Menara masih patah dan asap belum hilang.
-
-**Gameplay** — Kendali kembali untuk berjalan ke tepi bukit. Tekan F untuk duduk bersama Lyra. Beri pemain waktu melihat desa.
-
-> Zafu · “Aku harus cerita pada mereka.” Lyra · “Kita ceritakan bersama.”
-
-### [24 · Satu kedipan](review-id.html#panel-24)
-
-Kamera mendekati wajah Lyra. Saat Zafu menoleh ke desa, satu iris Lyra berubah menjadi gerhana ungu.
-
-**Gameplay** — Penutup singkat lalu kredit yang bisa dilewati. Simpan status tamat setelah pemain duduk. Jangan ulangi duel saat memuat ulang.
-
-> Dua siulan pendek. Sebelum layar hitam, terdengar geraman yang sangat pelan.
-
-**Transisi** — Layar gelap setelah kilatan di mata Lyra. Kredit menutup perjalanan, sementara nasib kutukan masih terbuka.
+- [27:00–27:45 · Lari bersama](index.html#panel-38) — Bayangan sisa ritual mengejar kedua kakak beradik. Tidak ada pengawal yang berlari di sisi Zafu.
+- [27:45–28:45 · Tiga jurang](index.html#panel-39) — Satu sisi lantai patah. Bayangan menerkam dari atas, lalu kabut menipis menuju fajar.
+- [28:45–29:20 · Tangan yang sama](index.html#panel-40) — Lyra terpeleset. Ia melihat kain biru di pergelangan Zafu dan meraih tangannya.
+- [29:20–30:00 · Pai ceri](index.html#panel-41) — Kedua kakak beradik berdiri di bukit. Lyra merapikan kain. Mereka memilih kembali membantu penduduk. Saat Zafu berpaling, satu mata Lyra berkedip ungu. Nasib penjaga dibiarkan terbuka.

@@ -8,6 +8,8 @@ const point=o=>o.getWorldPosition(new V()),bump=(t,a,b,c,d)=>ease(t,a,b)*(1-ease
 export function rescue(scene,rig,actor,blade,shadow,get){
  const Z=person(rig,'zafu'),L=sister(actor,scene,shadow,get),mark=ink(L,0),his=pendant(Z,get)
  const loose=get('crescent'),cuff=get('cuff');loose.scale.setScalar(.1);cuff.scale.setScalar(.15);scene.add(loose,cuff)
+ // Its shadow is too small to see, but would compile one more shader in the middle of the scene.
+ cuff.traverse(o=>{o.castShadow=false})
  const links=chain(scene,get,40,.11),tip=new T.Object3D();tip.position.set(0,1,0);blade.add(tip)
  const bladeRest=blade.quaternion.clone(),hook=new V(1.55,1.72,7.43),fallen=new V(.95,.05,7.95),view=new T.PerspectiveCamera(),q=new Q()
  const down=new V(0,-1,0),shafts=scene.getObjectsByProperty('name','Light shaft')

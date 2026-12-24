@@ -11,7 +11,8 @@ const last=['Bakery Yard','Moon Basin','Broken Span','Ancient Corridor','Eclipse
    await p.getByRole('button',{name:'Continue',exact:true}).click();await p.waitForFunction(()=>qa.playing)
    await p.evaluate(async i=>{
     qa.freeze(true)
-    const goal=[s=>s.p.z<-10,s=>s.p.z<-64&&!s.foes.some(f=>f.hp),s=>s.p.x>12,s=>s.p.x>12,s=>s.p.x>10,s=>s.p.z<-3][i]
+    // The next place is built once no enemy is left, or close to the way out.
+    const goal=[s=>s.p.z<-10,s=>s.p.z<-64&&!s.foes.some(f=>f.hp),s=>s.p.x>12&&(s.p.z>-28||!s.foes.some(f=>f.hp)),s=>s.p.x>12,s=>s.p.x>10,s=>s.p.z<-3][i]
     await bots({index:i,limit:60000,until:'('+goal+')(s)'});qa.keys.clear()
     window.log=[];let before=performance.now()
     const see=()=>{const t=performance.now();log.push({ms:t-before,i:campaign.index,state:campaign.spare?campaign.spare.done?2:1:0});before=t;requestAnimationFrame(see)}

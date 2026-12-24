@@ -1,5 +1,7 @@
 # Wolf · Serigala
 
+**v0.7 · [The Silent Guardian](../../../docs/karakter/spirit-wolf.md)** — [G02 visual](../../../docs/storyboard/gerhana/whispering-forest-v01/index.html). Reuse the gray rig only at story beats. Spectral Fang is a blade effect. Continuous escort notes below describe earlier builds.
+
 **Mirror Hall V05** - [Play](../../../output/builds/mirror-hall-v05.html) / [Review](../../../output/previews/mirror-hall-v05.html) / [Rig, credits and performance](../../../docs/environment/mirror-hall-v05.md). Caged wolf with five retargeted Soresa clips. Private review.
 
 **Mirror Hall V03** - [Play](../../../output/builds/mirror-hall-v03.html) / [Compare](../../../output/previews/mirror-hall-v03.html) / [Sources and build](../../../docs/environment/mirror-hall-v03.md). Armored King, Vermilune, animated memory wolf, cage, timber door, side mirrors and Lyra UAL motion. Private review.

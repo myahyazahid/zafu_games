@@ -1,5 +1,7 @@
 # The Hollow Guardian · Chapter 6
 
+> **G06 v0.7** — [Aturan penjaga](spirit-wolf.md) · [P34–37](../storyboard/gerhana/index.html#g06). Serigala menahan bayangan sekali saat krisis. Lepas serangan selama dua denyut visual dan serang cincin, tanpa tombol E wajib. Bagian di bawah merupakan arsip prototipe lama.
+
 [Model dan render V1](../../assets/characters/guardian/README.md) · [Naskah panel 17–21](../storyboard/gerhana/alur.md) · [Persyaratan dan uji G06](../PRD.md) · [Tahap 4F](../TAHAPAN.md)
 
 **Pilihan visual A, Ancient God.** Guardian berwajah patung dewa manusia, dengan tanduk sabit, mata ungu dan lingkaran gerhana di belakang kepala. Model V1 berhenti di pinggang. Pertarungan dirancang agar kedua tangannya bisa menjangkau arena tanpa memerlukan animasi berjalan.

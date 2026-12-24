@@ -1,5 +1,7 @@
 # English voice and subtitle script · v0.4
 
+> **Archive.** Earlier production reference. Use the [Duskhollow script](alur.md) and [V09 line list](voice-v09.csv) for new work.
+
 [Visual storyboard](index-v04.html) · [Cut timing and captions](alur-v04.md) · [Recording CSV](voice.csv)
 
 Use an English AI voice for every spoken line. Speak only the final column. Subtitle text matches the approved take. Speaker names are separate UI labels. P numbers identify panels. Play indicates an in-game line. Trigger in panel order, once per story event. Time each subtitle to the rendered clip during integration.

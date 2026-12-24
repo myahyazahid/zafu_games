@@ -1,5 +1,7 @@
 # ZAFU · Wild Odyssey — The Last Ride Home
 
+> **Archive.** Earlier production reference. Use the [Duskhollow script](alur.md) and [V09 line list](voice-v09.csv) for new work.
+
 **CS01 replacement treatment · 90 seconds · English · review draft**
 
 The [v0.5 shot list](alur.md#1-the-silent-village) uses a 60-second edit. Preserve this 90-second v0.4 treatment and its source clips for recutting. The following notes describe v0.4. The current build still contains the 20-second preview. Keep CS02 for the door inspection. The player should know Lyra is Zafu’s sister, recognize their signal and understand why he heads for the village. Keep the identity of the beast hidden.
