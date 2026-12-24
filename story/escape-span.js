@@ -8,7 +8,7 @@ const seam=z=>gaps.some(g=>abs(z-g)<1.5)
 export async function causeway(scene,shade){
  const hall=await precinct(scene,shade,kit=>{
   const {add,block,bar,arch,column,torch,ring,drum,thorn,stone,rock,fire,paint,trim,bone,dusk,iron,gold,rng}=kit
-  for(let z=36;z<=517;z+=12){
+  for(let z=36;z<=514;z+=12){
    if(gaps.some(g=>abs(g-z)<5))continue
    const x=center(z),w=width(z)+1.08,high=z>327||z<180
    const gate=arches.some(([,k])=>abs(k-z)<=6)
@@ -132,7 +132,7 @@ export async function causeway(scene,shade){
   for(let j=0;j<320;j++){
    const z=rng()*34,x=(3.72+4*rng())*(j%2?1:-1)
    add(stone,rock,dusk,x,-.25,z,.27+rng(),.33+rng()*.4,.62,.3)
-   for(let i=0;i<3;i++)add(thorn,paint,i?0xa26837:0xd69d47,x,.18,z+i*.13,.07,.29+rng()*.32,.042,rng()-.5)
+   rng();rng();rng();rng();rng();rng()
   }
  })
  const [map,normalMap]=await Promise.all([tiles,relief].map(src=>new T.TextureLoader().loadAsync(src)))
@@ -195,46 +195,7 @@ export async function causeway(scene,shade){
   distant.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false})))
  }
  const ridge=new T.Group();scene.add(ridge)
- const houses=pool(box,new T.MeshLambertMaterial(),1800,ridge)
- const roofs=pool(new T.ConeGeometry(1,1,4),new T.MeshLambertMaterial(),140,ridge)
- const pine=new T.ConeGeometry(1,1,26,3, true)
- const pos=pine.attributes.position
- for(let i=0;i<pos.count;i++){
-  const r=.78+.22*cos(i%27*PI)
-  pos.setXYZ(i,pos.getX(i)*r,pos.getY(i)+.09*sin((i%27)*6.1),pos.getZ(i)*r)
- }
- pine.computeVertexNormals()
- const woods=pool(pine,new T.MeshLambertMaterial(),720,ridge)
- const lamps=pool(box,new T.MeshBasicMaterial(),524,ridge)
- for(let j=0;j<95;j++){
-  const x=sin(j*37)*21,z=-8-(j*13%31),y=-4.48+.78*cos(j*3.7)
-  const h=j===0?9.8:1.7+.81*cos(j)
-  put(houses,j%2?0xba8153:0xd6a971,x,y,z,2,h,1.76)
-  for(const side of [-1,1]){
-   put(houses,0x503237,x+side*.92,y,z+.89,.126,h,.126)
-   put(houses,0x523333,x+side*.49,y+h/2-.43,z+.93,.55,.76,.08)
-   put(lamps,0xffdaa3,x+side*.49,y+h/2-.43,z+.98,.33,.53,.04)
-  }
-  put(houses,0x56363a,x,y+h/2,z,2.27,.17,2.05)
-  put(houses,0x634347,x+.63,y+h/2+.92,z-.38,.32,1.53,.31)
-  if(j===0){
-   for(let k=1;k<6;k++){
-    put(houses,0x59393a,x,y+h/2-k*1.17,z,2.21,.123,1.98)
-    put(lamps,0xffd873,x,y+h/2-k*1.17-.57,z+.92,.25,.66,.09)
-   }
-   put(houses,0x704237,x,y+h/2+2,z,.09,2.53,.09)
-   put(houses,0x9d2824,x+.41,y+h/2+3,z,.77,.47,.1)
-  }
-  put(roofs,0x713d34,x,y+h/2+.72,z,1.82,1.66,1.6,0,.785)
-
- }
- put(houses,0x615044,0,-8.16,-24,55,6,42)
- for(let j=0;j<190;j++){
-  const x=(5.56+abs(sin(j*8.3))*15)*(j%2?1:-1),z=32-j*13%68
-  const h=3.5+2.26*sin(j*42.2),y=z<0?-5.5:0
-  put(houses,0x51373a,x,y+h*.32,z,.29,h,.3)
-  for(let i=0;i<3;i++)put(woods,[0x30293b,0x374449,0x4c6055][i],x,y+h*(.51+i*.245),z,h*(.37-i*.072),h*.78,h*(.41-i*.07),0,j)
- }
+ ridge.name='Escape ridge';sky.name='Escape sky';distant.name='Escape distance'
  const light=new T.PointLight(0xff9c51,19,7);scene.add(light)
  return (s,sun)=>{
   hall(s,sun)
@@ -244,7 +205,7 @@ export async function causeway(scene,shade){
   distant.position.z=max(0,p.z-6)
   light.position.set(center(p.z-5)+1,2.4,p.z-5)
   for(const a of pieces)a.count=0
-  for(let z=max(1,Math.floor(p.z)-42);z<=min(519,Math.floor(p.z)+17);z++){
+  for(let z=max(1,Math.floor(p.z)-42);z<=min(514,Math.floor(p.z)+17);z++){
    if(seam(z))continue
    const x=center(z),w=width(z),side=half(z)
    const end=s.rescued?77:s.front

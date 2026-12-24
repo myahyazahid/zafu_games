@@ -1,3 +1,4 @@
+import {breathe} from './pace.js'
 import {releaseEffect} from './village-release.js'
 import {edge} from './village-effects.js'
 import * as T from 'three'
@@ -6,9 +7,13 @@ import {unzlibSync} from 'three/addons/libs/fflate.module.js'
 import {bytesOf} from './bytes.js'
 
 const V=T.Vector3,Q=T.Quaternion,{sin,cos,PI}=Math
-export function unpack(input){
- const data=unzlibSync(bytesOf(input))
- return new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'')
+// Models are packed text. The browser unpacks them beside the game, not in the middle of a frame.
+export async function unpack(input){
+ await breathe()
+ const packed=new Blob([bytesOf(input)]).stream().pipeThrough(new DecompressionStream('deflate'))
+ const data=await new Response(packed).arrayBuffer()
+ await breathe()
+ return new GLTFLoader().parseAsync(data,'')
 }
 const stride=69
 export function motions(){
@@ -231,6 +236,7 @@ export function create(g,index,bank,clips,scene,shadow,executioner=false){
 }
 export async function villageCast(scene,shadow){
  const all=await Promise.all([...guardData,...castData].map(unpack))
+ await breathe()
  const clips=motions()
  const units=all.slice(2).map((g,i)=>create(g,i,all,clips,scene,shadow))
  return (s,dt,camera)=>units.forEach((draw,i)=>draw(s.cast?s.cast[i]:i<2?s.foes[i]:s.locals[i-2],dt,s,camera))
@@ -239,6 +245,7 @@ export async function villageCast(scene,shadow){
 
 export async function prisonCast(scene,shadow,axe){
  const [sword,shield,body,elite,second,head]=await Promise.all([...guardData,...castData,castData[0],axe].map(unpack))
+ await breathe()
  const clips=motions(),bank=[sword,shield]
  const draw=[create(body,0,bank,clips,scene,shadow),create(elite,1,bank,clips,scene,shadow),create(second,0,[head,shield],clips,scene,shadow,true)]
  return (s,dt,camera)=>draw.forEach((pose,i)=>pose(s.cast[i],dt,s,camera))

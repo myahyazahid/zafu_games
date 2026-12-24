@@ -281,7 +281,7 @@ export async function town(root,ground,shade,materials,wall,yard=false){
   }
   for(let k=0;k<38;k++)ash.push([x,y,z,rnd()*7,rnd()*1.44])
  })
- ruin.add(fire)
+ fire.name='Street fire';ruin.add(fire)
  const sparks=new T.BufferGeometry(),positions=new T.BufferAttribute(new Float32Array(ash.length*3),3)
  sparks.setAttribute('position',positions)
  const embers=new T.Points(sparks,new T.PointsMaterial({map:shade,color:new T.Color(4,1.02,.056),transparent:true,blending:T.AdditiveBlending,size:.084,depthWrite:false}))

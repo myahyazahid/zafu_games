@@ -9,7 +9,9 @@ export function hunt(s,emit,resolve,stagger){
  s.bond=false;s.pendant='wolf';s.phase=squad?null:'ambush'
  p.wolfCD=0;p.unbound=!squad
  function spawn(role,x,z,hp,cd){
-  const f=enemy(x,z,foes.length,true)
+  // Reuse the lowest free id. A strike marks who it has hit in one 32-bit mask.
+  let id=0;while(foes.some(f=>f.id===id))id++
+  const f=enemy(x,z,id,true)
   Object.assign(f,{role,hp,max:hp,cd,yaw:bearing(f,p),recover:0,r:role==='wolf'?.9:.62})
   foes.push(f)
   return f
@@ -219,6 +221,8 @@ export function hunt(s,emit,resolve,stagger){
  }
  function tick(dt){
   lane=down(lane,dt);clock+=dt
+  // Guests share the same turn: nobody else starts a swing during theirs.
+  if(foes.some(f=>f.hp&&f.breed&&(f.wind||f.swing)))lane=max(lane,.2)
   if(s.phase==='recognition'){
    s.recognition=clock
    const w=s.wolf
@@ -226,7 +230,7 @@ export function hunt(s,emit,resolve,stagger){
    move(w,w.yaw,max(-dt*4,min(dt*6,distance(w,p)-2.35)))
    if(clock>=1.68&&s.pendant==='wolf'){s.pendant='zafu';emit('pendant',p)}
    if(clock>=2.25){
-    phase('flank');s.bond=true;p.unbound=false;w.cd=1.25;w.rush=0;p.hp=min(100,p.hp+35)
+    phase('flank');s.bond=true;p.unbound=false;w.cd=1.25;w.rush=0;p.hp=min(p.maxHp,p.hp+35)
     appear('stalker',275);emit('unlock',p)
    }
    return
@@ -253,7 +257,7 @@ export function hunt(s,emit,resolve,stagger){
   }
   if(s.chapter?.advance){s.chapter.advance(dt,spawn,phase);return}
   if(s.phase==='ambush'&&!foes.some(f=>f.hp)&&p.hp&&foes.every(f=>f.dead>.72)){
-   phase('duel');appear('wolf',540);p.hp=min(100,p.hp+25)
+   phase('duel');appear('wolf',540);p.hp=min(p.maxHp,p.hp+25)
   }
  }
  return {tick,dash,recognize}

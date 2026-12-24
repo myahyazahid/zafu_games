@@ -63,11 +63,9 @@ export async function hall(scene,shade){
    for(const r of [4.15,4.46])bar(r*sin(a),.017,13+r*cos(a),r*.089,.021,.052,brass,0,a)
    if(i%3===0)add(thorn,paint,brass,4.27*sin(a),.018,13+4.27*cos(a),.079,.019,i%9?.28:.71,0,a)
   }
-  block(0,5,74,16,11,1,dusk)
   block(5,4,-21.45,20,8,1)
   block(9,4,-12.48,10,8,1)
-  deck(9,0,-17,10,8);block(14,4,-17,1,8,9,dusk)
-  sigil(13.38,2,-17,1)
+  deck(9,0,-17,10,8)
   for(const z of [-19.6,-14.4])torch(11,0,z)
  })
  const ornament=(await unpack(relics.frame)).scene

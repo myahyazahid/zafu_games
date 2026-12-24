@@ -21,7 +21,7 @@ const path=require('node:path'),fs=require('fs'),assert=require('node:assert/str
    const intro=at>0
    qa.start(intro?'':name==='escape'?'Broken Altar':name==='stress'?'Eclipse':'Guardian')
    const s=qa.state,f=s.boss,p=s.p
-   if(intro)s.film=s.time=at
+   if(intro){s.arrive();s.film=s.time=at}
    else if(name==='escape'){s.gate=1;s.clock=s.time=4}
    else if(name==='primary'){p.z=5;s.time=1}
    else {

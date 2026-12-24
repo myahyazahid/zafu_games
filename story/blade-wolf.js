@@ -31,7 +31,7 @@ export async function wolfArt(scene,mesh,shadow,model=null,slot=-1){
  const animate=wolfMotion(root)
  return function draw(s,dt,camera,lean){
   const {p,time,foes,shot,phase}=s
-  const w=slot<0?s.wolf||s.cross||foes.find(f=>f.role==='wolf'&&!f.shadow):foes[slot]?.shadow?foes[slot]:null
+  const w=slot<0?s.wolf||s.cross||foes.find(f=>f.role==='wolf'&&!f.shadow):foes.find(f=>f.shadow&&!f.breed&&f.slot===slot)
   smoke.visible=false
   root.visible=base.visible=jewel.visible=!!w&&!(w.dead>.68)
   if(mist&&!root.visible)mist({},camera,false)

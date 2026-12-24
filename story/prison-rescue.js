@@ -1,137 +1,117 @@
 import * as T from 'three'
-const {sin,cos,PI,min,max}=Math
-const {smoothstep:ease,lerp}=T.MathUtils,V=T.Vector3,Q=T.Quaternion
-const point=o=>o.getWorldPosition(new V())
-function aimJoint(bone,end,goal,weight){
- const pos=point(bone),from=point(end).sub(pos).normalize(),to=goal.clone().sub(pos).normalize()
- const parent=bone.parent.getWorldQuaternion(new Q())
- const turn=new Q().setFromUnitVectors(from,to)
- const dest=parent.clone().invert().multiply(turn).multiply(parent).multiply(bone.quaternion)
- bone.quaternion.slerp(dest,weight)
-}
-function arm(rig,id,goal,k){
- const upper=rig.getObjectByName('UpperArm'+id),elbow=rig.getObjectByName('Forearm'+id),hand=rig.getObjectByName('Hand'+id)
- const a=point(upper),v=goal.clone().sub(a),d=max(.02,v.length()),dir=v.normalize()
- const l=point(elbow).distanceTo(a),m=point(hand).distanceTo(point(elbow))
- const u=min(l,(l*l-m*m+d*d)/(2*d))
- const pole=new V(0,-1,id==='L'?-.4:.4)
- pole.addScaledVector(dir,-pole.dot(dir)).normalize()
- const bend=a.addScaledVector(dir,u).addScaledVector(pole,Math.sqrt(max(0,l*l-u*u)))
- aimJoint(upper,elbow,bend,k);aimJoint(elbow,hand,goal,k)
-}
-export function rescue(scene,rig,actor,blade,shadow){
- const root=new T.Group(),B={},foot=shadow()
- actor.traverse(o=>{if(o.isBone)B[o.name]=o;if(o.isMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}})
- actor.scale.setScalar(1.55);root.add(actor);scene.add(root)
- const hand=rig.getObjectByName('HandL'),right=rig.getObjectByName('HandR')
- const control=new T.PerspectiveCamera(),grip=new V(),tip=new T.Object3D()
- tip.position.set(0,1,0);blade.add(tip)
- const bladeRest=blade.quaternion.clone()
- const wrist=new T.Object3D();wrist.position.set(-.047,-.109,0);B.ElbowL.add(wrist)
- const mark=new T.Group();B.ElbowL.add(mark)
- const black=new T.MeshBasicMaterial({color:0x35112f})
- for(let i=0;i<3;i++){
-  const m=new T.Mesh(new T.TorusGeometry(.036,.008,5,15),black)
-  m.rotation.set(1.33,.17,-.31);m.position.set(-.026-i*.004,-.051-i*.017,0);mark.add(m)
+import {person} from './people.js'
+import {sister,pendant,chain} from './sister.js'
+import {ink} from './film-kit.js'
+const {sin,PI}=Math,{smoothstep:ease}=T.MathUtils,V=T.Vector3,Q=T.Quaternion
+const point=o=>o.getWorldPosition(new V()),bump=(t,a,b,c,d)=>ease(t,a,b)*(1-ease(t,c,d))
+// CS02 · Reunion, and Lyra in the prison before and after it.
+export function rescue(scene,rig,actor,blade,shadow,get){
+ const Z=person(rig,'zafu'),L=sister(actor,scene,shadow,get),mark=ink(L,0),his=pendant(Z,get)
+ const loose=get('crescent'),cuff=get('cuff');loose.scale.setScalar(.1);cuff.scale.setScalar(.15);scene.add(loose,cuff)
+ const links=chain(scene,get,40,.11),tip=new T.Object3D();tip.position.set(0,1,0);blade.add(tip)
+ const bladeRest=blade.quaternion.clone(),hook=new V(1.55,1.72,7.43),fallen=new V(.95,.05,7.95),view=new T.PerspectiveCamera(),q=new Q()
+ const down=new V(0,-1,0),shafts=scene.getObjectsByProperty('name','Light shaft')
+ function swing(goal,k){
+  const from=point(tip).sub(point(blade)).normalize(),to=goal.clone().sub(point(blade)).normalize(),up=blade.parent.getWorldQuaternion(new Q())
+  blade.quaternion.slerp(up.clone().invert().multiply(new Q().setFromUnitVectors(from,to)).multiply(up).multiply(blade.quaternion),k);blade.updateMatrixWorld(true)
  }
- for(let i=0;i<3;i++){
-  const pts=[]
-  for(let j=0;j<13;j++){
-   const u=j/12,a=i*2.09+u*4+.23*sin(19*u)
-   pts.push(new V(-.045*u+.043*cos(a),.045-.156*u,.044*sin(a)))
-  }
-  mark.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),16,.005,4),black))
- }
- const bronze=new T.MeshStandardMaterial({color:0xe1a553,metalness:.5,roughness:.33})
- const cuff=new T.Mesh(new T.TorusGeometry(.083,.022,7,24),bronze)
- const clasp=new T.Mesh(new T.BoxGeometry(.119,.135,.079),bronze)
- const latch=new T.Mesh(new T.BoxGeometry(.084,.092,.083),new T.MeshBasicMaterial({color:0x82ffef}))
- const links=new T.InstancedMesh(new T.TorusGeometry(.054,.013,6,12),bronze,17)
- links.frustumCulled=false;scene.add(links,cuff,clasp,latch)
- const dummy=new T.Object3D(),hook=new V(1.55,1.72,7.43)
- let phase=0,last
- function pose(s,camera,dt){
+ return (s,camera,dt)=>{
   const {lyra:l,p,time}=s,t=s.action,f=s.film,active=s.phase!=='play',film=s.phase==='film'
-  const stand=ease(t,1.8,2.72),kneel=s.free?1-stand:1
-  const contact=ease(t,.35,.89)*(1-ease(t,2.32,2.8))
-  const gift=film?ease(f,7,9)*(1-ease(f,13,15)):0
-  if(last!==s){last=s;phase=0}
-  if(l.walk)phase+=dt*12
-  const stride=l.walk?sin(phase):0
-  root.position.set(l.x,.01-.205*kneel+.023*stride*stride,l.z)
-  root.rotation.y=film?-.93+.96*ease(f,15,17.3)+2.66*ease(f,21,25):l.yaw-.85*ease(t,1.6,2.8)*(s.stage===4?0:1)
-  B.Head.rotation.set(.4*kneel-.27*contact+.037*sin(time*2),-.32+.15*sin(time*1.5)+.75*ease(f,20,23),-.055+.08*sin(time))
-  B.Spine.rotation.x=.19*kneel+.028*sin(time*2.8)+.11*gift+(l.walk?.09:0)
-  for(const [id,k] of [['L',-1],['R',1]]){
-   B['Thigh'+id].rotation.x=-1.1*kneel+.54*stride*k
-   B['Knee'+id].rotation.x=1.41*kneel+.63*max(0,-stride*k)
-   B['Arm'+id].rotation.set(-.09-.43*stride*k-(k<0?1.11*kneel+.51*contact+1.39*gift+.91*(ease(f,15,17)-ease(f,19,22)):1.13*contact+.44*gift),0,-k*.16)
-   B['Elbow'+id].rotation.x=-.19-.29*kneel-.69*gift
-  }
-  mark.visible=s.mark
-  if(film&&f>14){B.ElbowL.rotation.x-=.8*(ease(f,14,17)-ease(f,19,22))}
-  foot.position.set(l.x,.018,l.z);foot.scale.setScalar(1.6)
+  const rise=s.free?ease(t,1.75,2.8):0,contact=bump(t,.35,.89,2.3,2.8)
   blade.quaternion.copy(bladeRest);blade.visible=!(film||p.evade||active&&t>2.24)
-  const W=point(wrist),key=W.clone().add(new V(-.052,-.012,.04))
+  s.placeCrescent=j=>{j.visible=false}
+  if(!active){
+   L.follow(l,time,dt)
+   if(!s.free)L.play('Crouch_Idle_Loop',time)
+   L.end()
+  }else{
+   const turn=film?-.93+3.6*ease(f,23.4,25):l.yaw+(-.93-l.yaw)*ease(t,1.6,2.8)
+   // She takes one step closer before she touches his face.
+   const near=film?ease(f,4.9,6)*(1-.45*ease(f,8.7,9.6))*(1-.5*ease(f,23.2,24.6)):0
+   L.stand(l.x-.24*near,0,l.z+.18*near,turn).begin().play('Crouch_Idle_Loop',time).play('Idle_Loop',time,rise)
+   if(film)L.play('Walk_Loop',.45+1.3*(f-4.9),.8*bump(f,4.9,5.2,5.6,6))
+   if(film)L.play('Idle_Talking_Loop',f+1,.7*Math.max(bump(f,.8,1.1,1.8,2.4),bump(f,20.8,21.3,22.8,23.4)))
+   L.end()
+  }
+  if(!s.free){
+   // The iron holds her wrist up and out.
+   L.hand(0,point(L.chest).add(new V(.24,.02,.2)),1-.4*contact,{pole:new V(.4,-1,.5),fingers:new V(-.4,.8,.3),palm:new V(-1,-.3,0)}).look(new V(p.x,1.5,p.z),ease(6-Math.hypot(p.x-l.x,p.z-l.z),0,3),.9)
+  }
+  const wrist=()=>point(L.arms[0][2]).lerp(point(L.arms[0][1]),.14)
   if(active){
-   const bow=ease(t,.14,.61)*(1-ease(t,1.92,2.74))
-   rig.rotation.y=p.yaw+.12*bow+.32*gift
-   rig.position.y-=.14*bow
-   rig.getObjectByName('Spine').rotation.x+=.34*bow
-   const spine=rig.getObjectByName('Spine')
-   const shoulders={getWorldPosition:out=>out.copy(point(rig.getObjectByName('UpperArmL'))).lerp(point(rig.getObjectByName('UpperArmR')),.5)}
-   aimJoint(spine,shoulders,point(spine).add(new V(.035,1,-.04)),ease(t,2,2.78))
-   const leftGoal=key.clone().add(new V(-.023,.017,0))
-   leftGoal.lerp(new V(.12,1.04,8.33),ease(t,1.52,2.31))
-   arm(rig,'L',film?new V(.04,1.14,8.32):leftGoal,film?gift:contact)
-   const drive=ease(t,.58,1.16)*(1-ease(t,1.73,2.25))
-   arm(rig,'R',new V(-.15,.82,8.74),drive)
-   const bladeGoal=key.clone().add(new V(0,-.12+.19*ease(t,1.16,1.59),.13))
-   aimJoint(blade,tip,bladeGoal,drive)
-   blade.rotateY(.76*ease(t,1.23,1.59)*(1-ease(t,1.65,2.2)))
-   if(t>1.63&&t<2.71)aimJoint(B.ArmL,wrist,point(hand),.91*contact)
-   if(gift)aimJoint(B.ArmL,wrist,point(hand),gift*.81)
+   // Zafu puts his weapon stance down and moves like a brother.
+   const own=film?1-ease(f,24.4,25):ease(t,.05,.5)
+   Z.begin().play('Idle_Loop',time+.9)
+   if(film)Z.play('Idle_Talking_Loop',f,.6*bump(f,2.9,3.3,4.7,5.3))
+   else Z.play('Crouch_Idle_Loop',time,.75*bump(t,.14,.61,1.9,2.74))
+   Z.end(own)
+   if(!film){
+    const bow=bump(t,.14,.61,1.9,2.74);Z.bend(Z.chest,.3*bow).look(wrist(),bow,1)
+    const key=wrist();Z.hand(0,key.clone().add(new V(-.03,-.07,.05)),contact,{pole:new V(-.6,-1,.2),fingers:new V(.7,.3,-.5),palm:new V(.2,1,.2)}).grip(0,.5*contact)
+    const drive=bump(t,.58,1.16,1.73,2.25);Z.hand(1,new V(-.3,.98,8.86),drive,{pole:new V(-.4,-1,.6)})
+    swing(key.clone().add(new V(.02,-.1+.2*ease(t,1.16,1.59),.12)),drive)
+    L.look(t<1.2?key:point(Z.head),1-.4*rise,.9)
+   }
   }
-  const drop=ease(t,1.56,2.32)
-  grip.copy(key).lerp(point(hand),contact*(1-ease(t,1.53,1.68))*.7).lerp(new V(.85,.08,7.92),drop)
-  cuff.position.copy(W).lerp(grip,drop);cuff.rotation.set(1.19+drop*.39,0,.35)
-  clasp.position.copy(grip);clasp.rotation.z=1.23*drop
-  latch.position.copy(grip);latch.position.x-=.056+.26*ease(t,1.56,1.83)
-  latch.position.z+=.052;latch.rotation.z=-1.64*drop
-  latch.visible=clasp.visible=cuff.visible=links.visible=s.stage!==4||l.z>0
-  for(let i=0;i<17;i++){
-   const u=i/16
-   dummy.position.lerpVectors(hook,grip,u)
-   dummy.position.y=max(.055,dummy.position.y-sin(PI*u)*(.27+.14*sin(t*12)*contact))
-   const dir=grip.clone().sub(hook)
-   dir.y-=PI*cos(PI*u)*(.27+.14*sin(t*12)*contact)
-   dummy.quaternion.setFromUnitVectors(new V(0,1,0),dir.clone().normalize())
-   dummy.rotateY(i%2?1.16:.12)
-   dummy.scale.set(.65,Math.max(.65,dir.length()/1.54),1)
-   dummy.updateMatrix();links.setMatrixAt(i,dummy.matrix)
-  }
-  links.instanceMatrix.needsUpdate=true
-  s.placeCrescent=j=>{
-   if(!film&&!s.mark)return
-   const transfer=ease(f,8.6,12.6)
-   if(!transfer)return
-   const chest=point(B.Spine).add(new V(.155*sin(root.rotation.y),.215,.155*cos(root.rotation.y)))
-   const path=point(hand).lerp(W,ease(f,9,11))
-   j.position.lerp(path,ease(f,8.6,9.6)).lerp(chest,ease(f,11.2,12.6))
-   j.scale.setScalar(.65)
-  }
-  if(!active)return
-  const u=ease(t,0,.62)
-  const eye=new V(.58,1.33,10.12),focus=new V(.045,1.02,8.31)
+  // A shaft of light would cut across his face in the two close shots.
+  const close=film&&(f>=2.9&&f<5.4||f>=19.4&&f<20.6);for(const o of shafts)o.visible=!close
+  let free=0
   if(film){
-   const cut=ease(f,5.5,8),close=ease(f,13,16),turn=ease(f,20,25)
-   eye.set(.42-.44*cut-.49*close,1.49+.08*cos(f*.57),9.73-.05*cut+.037*close)
-   eye.lerp(new V(-1.4,1.9,11.35),turn)
-   focus.set(.06+.29*close,1.29-.21*gift-.09*close,8.29)
+   const eyes=w=>point(w.head).add(new V(0,.08,0)),zf=Z.facing(Z.chest),lf=L.facing(L.chest)
+   // Eyes find each other, drop to the crescent, then to the wrist.
+   const gem=bump(f,8.7,9.5,12.5,13.4),hurt=bump(f,14.4,15.2,19.2,20.4)
+   const between=point(Z.chest).lerp(point(L.chest),.5).add(new V(0,-.06,.1))
+   Z.look(eyes(L).lerp(between,gem).lerp(wrist(),hurt*.5),(1-ease(f,24.2,24.8))*(1-.35*gem),.85)
+   L.look(eyes(Z).lerp(between,gem*.9).lerp(wrist(),hurt*.75),(1-.8*ease(f,22.9,23.8))*(1-.35*gem-.2*hurt),1)
+   L.bend(L.head,.03*sin(f*1.5),0,.07*bump(f,5.4,6,7.8,8.6))
+   // "I know your eyes." Her hand comes up to his cheek.
+   const touch=bump(f,5.5,6.5,8.1,8.9),cheek=point(Z.head).add(new V(.1,-.03,-.1))
+   L.hand(1,cheek,touch,{pole:new V(-.2,-1,-.7),fingers:new V(-.55,.8,.25),palm:new V(-.8,-.1,.6)}).open(1,.85*touch)
+   // He unfastens the crescent, lays it in her palm, and she closes it at her collar.
+   const own=his.getWorldPosition(new V()),place=L.moon.getWorldPosition(new V())
+   const take=bump(f,8.9,9.6,11.4,12.1),lift=ease(f,9.7,10.6)
+   Z.hand(0,own.clone().addScaledVector(zf,.07).add(new V(0,-.09,0)).lerp(between.clone().addScaledVector(zf,-.12).add(new V(0,.03,0)),lift),take,{pole:new V(-.5,-1,.6),fingers:new V(.45,.75,-.35).lerp(new V(.8,.15,-.55),lift),palm:zf.clone().negate().lerp(down,lift)}).grip(0,.35*take)
+   const hold=bump(f,9.8,10.6,13,13.9),wear=ease(f,11.5,12.4)
+   const bowl=between.clone().addScaledVector(lf,-.1).add(new V(0,-.05,0)),collar=place.clone().addScaledVector(lf,.07).add(new V(0,-.08,0))
+   L.hand(0,bowl.lerp(collar,wear),hold,{pole:new V(.6,-1,.3),fingers:lf.clone().lerp(new V(-.35,.85,-.2),wear),palm:new V(0,1,0).lerp(lf.clone().negate(),wear)}).open(0,.9*hold*(1-wear)).grip(0,.3*hold*wear)
+   free=f>9.55&&f<12.5?1:0
+   if(free){
+    const a=Z.palm(0,.03,.1),b=L.palm(0,.025,.08);loose.position.copy(own).lerp(a,ease(f,9.55,9.75)).lerp(b,ease(f,10.7,11.1)).lerp(place,ease(f,12.1,12.5))
+    loose.rotation.set(-.9*bump(f,10.3,10.7,11.5,12.2),actor.rotation.y+PI*(1-ease(f,10.7,11.6)),0)
+   }
+   // The mark burns up her forearm. She holds it with the other hand.
+   const raise=bump(f,14.3,15.4,19.6,20.8),arm=point(L.chest).addScaledVector(lf,.27).add(new V(.05,-.03,.1))
+   L.hand(0,arm.add(new V(0,.004*hurt*sin(f*39),0)),raise,{pole:new V(.6,-1,.4),fingers:new V(-.5,.62,.25),palm:new V(-.5,-.1,-.8)}).grip(0,.45*raise)
+   const hold2=bump(f,15.2,16,19.8,20.7);L.bend(L.chest,.12*hurt)
+   L.hand(1,point(L.arms[0][1]).lerp(point(L.arms[0][2]),.42).add(new V(-.05,-.05,-.03)),hold2,{pole:new V(-.4,-1,-.5),fingers:new V(.7,.25,.55),palm:new V(.2,.3,.9)}).grip(1,.7*hold2)
+   // "Don't look in the mirror." She takes his arm.
+   const plead=bump(f,20.6,21.5,23,23.8);L.hand(1,point(Z.arms[0][1]).add(new V(.05,.03,-.03)),plead,{pole:new V(-.2,-1,-.6),fingers:new V(-.8,.2,.5),palm:new V(0,-.7,.6)}).open(1,plead).grip(1,.45*plead)
   }
-  camera.position.lerp(eye,u)
-  const look=control;look.position.copy(camera.position);look.lookAt(focus)
-  camera.quaternion.slerp(look.quaternion,u)
+  his.visible=film?f<9.55:!s.free;L.moon.visible=film?f>=12.5:s.free;loose.visible=!!free
+  mark(film?.02+.98*ease(f,14,18.8):s.mark?1:0,film?bump(f,14.2,15.6,18.6,21):0)
+  if(film&&f<14)mark(0)
+  // The cuff opens and drops with its chain.
+  const drop=ease(t,1.56,2.05),w=wrist(),along=point(L.arms[0][2]).sub(point(L.arms[0][1])).normalize()
+  cuff.position.copy(s.free?fallen:w);if(s.free&&active&&!film){cuff.position.copy(w).lerp(fallen,drop);cuff.position.y=Math.max(.05,w.y-9.8*Math.max(0,t-1.56)**2/2)}
+  cuff.quaternion.setFromUnitVectors(new V(0,0,1),along).slerp(q.setFromEuler(new T.Euler(PI/2,0,.6)),s.free?drop:0)
+  links.visible=cuff.visible=s.stage!==4||l.z>0
+  if(links.visible)links.hang(hook,cuff.position,s.free?.1+.75*drop:.26+.05*sin(t*14)*contact)
+  if(!active)return
+  const u=ease(t,0,.62),eye=new V(.58,1.33,10.12),focus=new V(.045,1.02,8.31)
+  if(film){
+   // All angles stay on one side of the two of them.
+   const shot=(from,to,a,b,c=a,d=b)=>{const u=ease(f,from,to);eye.set(...a).lerp(new V(...c),u);focus.set(...b).lerp(new V(...d),u)}
+   const W=point(L.arms[0][2]).lerp(point(L.arms[0][1]),.3)
+   if(f<2.9)shot(0,2.9,[.42,1.5,9.73],[.06,1.29,8.29],[.38,1.5,9.62])
+   else if(f<5.4)shot(2.9,5.4,[.8,1.5,8.34],[-.27,1.44,8.46],[.72,1.5,8.34])
+   else if(f<8.9)shot(5.4,8.9,[-.06,1.54,9.26],[.3,1.44,8],[-.03,1.53,9.12])
+   else if(f<13.7)shot(8.9,13.7,[.5,1.52,9.36],[.04,1.2,8.24],[.36,1.45,9.02],[.1,1.24,8.18])
+   else if(f<17.1)shot(13.7,17.1,[-.5,1.62,9.72],[.36,1.24,8],[-.36,1.55,9.4])
+   else if(f<19.4){eye.set(W.x+.05,W.y+.16,W.z+.5);focus.copy(W)}
+   else if(f<20.6)shot(19.4,20.6,[.74,1.5,8.34],[-.27,1.44,8.46],[.68,1.5,8.34])
+   else if(f<23)shot(20.6,23,[-.05,1.54,9.2],[.38,1.46,8],[-.02,1.53,9.02])
+   else shot(23,25,[-1.1,1.8,10.9],[.2,1.2,8.29],[-1.4,1.9,11.35],[.06,1.2,8.29])
+  }
+  camera.position.lerp(eye,u);view.position.copy(camera.position);view.lookAt(focus);camera.quaternion.slerp(view.quaternion,u)
  }
- return pose
 }

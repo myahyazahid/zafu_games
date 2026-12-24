@@ -1,0 +1,117 @@
+{
+ "V05-P01-1": {
+  "speaker": "Lyra",
+  "text": "Of course you did, big brother.",
+  "seconds": 1.86
+ },
+ "V05-P01-2": {
+  "speaker": "Captain",
+  "text": "How’s the hand?",
+  "seconds": 1.35
+ },
+ "V05-P01-3": {
+  "speaker": "Zafu",
+  "text": "Lyra? Where are you?",
+  "seconds": 1.48
+ },
+ "V05-P02-1": {
+  "speaker": "Villager",
+  "text": "Lock it. Don’t let him back in.",
+  "seconds": 1.97
+ },
+ "V05-P03-1": {
+  "speaker": "Zafu",
+  "text": "Two short whistles. That’s her.",
+  "seconds": 1.87
+ },
+ "V05-P06-1": {
+  "speaker": "Zafu",
+  "text": "You were trying to bring me to her.",
+  "seconds": 1.84
+ },
+ "V05-P07-1": {
+  "speaker": "Zafu",
+  "text": "That scar… it’s mine.",
+  "seconds": 1.53
+ },
+ "V05-P12-1": {
+  "speaker": "Lyra",
+  "text": "Zafu?",
+  "seconds": 0.79
+ },
+ "V05-P12-2": {
+  "speaker": "Zafu",
+  "text": "How did you know it was me?",
+  "seconds": 1.58
+ },
+ "V05-P12-3": {
+  "speaker": "Lyra",
+  "text": "I know your eyes.",
+  "seconds": 1.15
+ },
+ "V05-P12-4": {
+  "speaker": "Lyra",
+  "text": "Whatever happens, don’t look in the mirror.",
+  "seconds": 2.26
+ },
+ "V05-P13-1": {
+  "speaker": "Captain",
+  "text": "You still think I took her?",
+  "seconds": 1.94
+ },
+ "V05-P14-1": {
+  "speaker": "Captain",
+  "text": "I opened the cage. You tore through the village.",
+  "seconds": 2.9
+ },
+ "V05-P14-2": {
+  "speaker": "Zafu",
+  "text": "Those tracks… they were mine.",
+  "seconds": 1.76
+ },
+ "V05-P15-1": {
+  "speaker": "Lyra",
+  "text": "Take it out of him. Give it to me.",
+  "seconds": 1.95
+ },
+ "V05-P15-2": {
+  "speaker": "Captain",
+  "text": "Then give me your hand.",
+  "seconds": 1.56
+ },
+ "V05-P16-1": {
+  "speaker": "Captain",
+  "text": "One bears the shape. The other bears the curse.",
+  "seconds": 2.87
+ },
+ "V05-P17-1": {
+  "speaker": "Lyra",
+  "text": "Its hands, Zafu!",
+  "seconds": 1.23
+ },
+ "V05-P20-1": {
+  "speaker": "Lyra",
+  "text": "Listen to me. Two short ones, remember?",
+  "seconds": 2.42
+ },
+ "V05-P21-1": {
+  "speaker": "Lyra",
+  "text": "Zafu, the floor!",
+  "seconds": 1.1
+ },
+ "V05-P22-1": {
+  "speaker": "Zafu",
+  "text": "This time, take my hand.",
+  "seconds": 1.64
+ },
+ "V05-P23-1": {
+  "speaker": "Zafu",
+  "text": "I have to tell them what I did.",
+  "seconds": 2.14
+ },
+ "V05-P23-2": {
+  "speaker": "Lyra",
+  "text": "We’ll tell them together.",
+  "seconds": 1.37
+ }
+}

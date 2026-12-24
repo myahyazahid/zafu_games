@@ -1,29 +1,31 @@
 import {battle,enemy,bearing,distance,delta,move} from './blade-combat.mjs'
+import {company,turns} from './foes.mjs'
+import {arriving,leaving,spawn,target} from './threshold-route.mjs'
 const {min,max,abs,hypot,sin,cos,PI}=Math
 const clamp=(v,a,b)=>min(b,max(a,v))
 export const cover=[[-4.3,49,.89],[4.3,49,.89],[-5.9,20,.87],[5.9,20,.87],[-5.9,8,.87],[5.9,8,.87]]
 export const floor=()=>0
 export const near=s=>s.stage===1&&s.p.z<10
 export function clear(x,z,r=0){
- const lane=z<72-r&&z> -21+r&&abs(x)<(z>26?6.7:z>0?8:3.7)-r
- const turn=z< -13-r&&z> -21+r&&x>0&&x<14-r
+ const lane=z<73.5-r&&z> -21+r&&abs(x)<(z>26?6.7:z>0?8:3.7)-r
+ const turn=z< -13-r&&z> -21+r&&x>0&&x<13.5-r
  if(abs(z-26)<.55+r&&abs(x)>2.53-r||abs(z)<1+r&&abs(x)>2.2-r)return false
- return (lane||turn)&&!cover.some(([X,Z,R])=>hypot(x-X,z-Z)<R+r)
+ return arriving(3,x,z,r)||leaving(4,x,z,r)||(lane||turn)&&!cover.some(([X,Z,R])=>hypot(x-X,z-Z)<R+r)
 }
 function visible(p,f){
- if(!f||f.hidden||abs(f.z-p.z)>20||p.x>10)return false
+ if(!f||f.hidden||f.arrive||abs(f.z-p.z)>20||p.x>10)return false
  const n=Math.ceil(distance(p,f)*3)
  for(let i=1;i<n;i++)if(!clear(p.x+(f.x-p.x)*i/n,p.z+(f.z-p.z)*i/n,.04))return false
  return true
 }
 export function aim(s){
  const {p}=s
- if(s.stage===4)return p.z< -16||p.x>4?{x:13,z:-17}:{x:0,z:-18}
+ if(s.stage===4)return p.z< -16||p.x>4?target(4):{x:0,z:-18}
  if(s.stage>=2&&!s.foes.some(f=>f.hp))return {x:0,z:-3}
  return p.lock||s.foes.filter(f=>f.hp).sort((a,b)=>distance(p,a)-distance(p,b))[0]||{x:0,z:6}
 }
 export function journey(emit,checkpoint=''){
- let s,contact
+ let s,contact,guests,queue
  const blank={hidden:true,hp:0,dead:2}
  function constrain(a,angle,d){
   const r=a.r||.35,ox=a.x-d*sin(angle),oz=a.z-d*cos(angle)
@@ -88,6 +90,7 @@ export function journey(emit,checkpoint=''){
  }
 
  function entrance(f,dt,resolve){
+  if(guests.act(f,dt,resolve))return true
   if(!f.boss)return false
   contact=resolve
   const {p}=s
@@ -113,8 +116,14 @@ export function journey(emit,checkpoint=''){
   }
   return true
  }
+ const wave=[
+  {role:'stalker',x:-3.25,z:48,hp:235,slot:0,cd:.16,at:61,gap:0,say:'pair'},
+  {role:'raider',x:3.25,z:47,hp:265,slot:1,cd:.43,at:61},
+  {breed:'bronze',type:'mirror',at:61,d:5}
+ ]
  function advance(dt,spawn){
   const {p,foes}=s
+  guests.tick(dt)
   if(!p.hp)return
   const e=s.echo
   if(e&&foes[0]?.hp){
@@ -123,16 +132,15 @@ export function journey(emit,checkpoint=''){
     if(!e.wind){e.swing=.32;contact(e);emit('echo',e)}
    }else if((e.swing-=dt)<=0)s.echo=null
   }else s.echo=null
-  if(s.stage===0&&!foes.length&&p.z<61){
-   s.cast[0]=spawn('stalker',-3.25,48,235,.16)
-   s.cast[1]=spawn('raider',3.25,47,265,.43)
-   for(const f of foes)f.constrain=constrain
-   emit('pair',p)
-  }
+  if(s.stage===0)queue.tick(dt,s,e=>{
+   if(e.breed)return guests.bring(e)
+   if(e.say)emit(e.say,p)
+   return s.cast[e.slot]=Object.assign(spawn(e.role,e.x,e.z,e.hp,e.cd),{constrain})
+  })
   if(s.stage===2&&!foes.length){
    s.cast[2]=Object.assign(spawn('raider',0,5.7,1080,.79),{boss:true,enraged:true,constrain,r:.71})
   }
-  if(foes.length&&foes.every(f=>!f.hp&&f.dead>.93)){
+  if((s.stage||queue.done)&&foes.length&&foes.every(f=>!f.hp&&f.dead>.93)){
    foes.length=0;p.hp=min(p.maxHp,p.hp+40);p.lock=null;s.echo=null
    if(s.stage===0){s.stage=1;emit('hall',p)}
    else {s.stage=3;s.gate=0;emit('broken',s.cast[2])}
@@ -167,9 +175,11 @@ export function journey(emit,checkpoint=''){
  p.maxHp=250
  p.hp=p.maxHp
  s.stage=max(0,({'Mirror Hall':1,Captain:2,'Eclipse Gate':4})[checkpoint]||0)
+ guests=company(s,emit,{constrain,clear:(x,z,r)=>clear(x,z,r)&&z>27+r})
+ queue=turns(wave)
  s.cast=[blank,blank,blank];s.phase='play';s.leading=s.bond=true;p.unbound=false
  s.pendant='lyra';s.destroyed=s.transferred=s.stage>=2;s.film=s.destroyed?45:0;s.gate=s.stage===4?3:0
- Object.assign(p,{x:0,z:[68,22,9,9,4][s.stage]})
+ Object.assign(p,{x:0,z:[spawn(3).z,22,9,9,4][s.stage]})
  s.wolf=Object.assign(enemy(1.65,p.z+.45,0,true),{role:'wolf',yaw:PI,cd:0,r:.42,recover:0,rush:0,constrain})
  s.lyra={x:-1.3,z:p.z+1,yaw:PI,walk:false,speed:0,stride:0,weight:0,r:.29,constrain}
  s.captain=Object.assign(enemy(0,5.7,2,true),{role:'raider',boss:true,yaw:0})

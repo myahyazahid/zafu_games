@@ -1,9 +1,12 @@
 import {battle,bearing,distance,enemy,delta} from './blade-combat.mjs'
+import {company} from './foes.mjs'
+import {spawn} from './threshold-route.mjs'
 const {min,max,abs,sin,cos,PI}=Math
 export const gaps=[398,218,62]
 export const arches=[['Broken Altar',506],['First Arch',424],['Ember Gallery',338],['Storm Arch',244],['Skybridge',156],['Last Arch',88],['Together',53]]
-export const center=z=>z<98?0:3.9*sin((z-98)*.038)
-export const width=z=>z<=36?7.1:4.65+.66*sin(.069*z)
+export const center=z=>z<98?0:3.9*sin((min(z,514)-98)*.038)
+// The road starts inside the passage from the sanctuary, which is straight and narrow.
+export const width=z=>z>514?2.65:z<=36?7.1:4.65+.66*sin(.069*z)
 export const edge=60.55
 export const gap=z=>gaps.some(g=>abs(z-g)<1.45)
 export const half=z=>z>285&&z<300?-1:z>113&&z<126?1:0
@@ -16,15 +19,16 @@ export const aim=s=>{
 const clamp=(x,a,b)=>max(a,min(b,x))
 const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)}
 export function journey(emit=()=>{},checkpoint=''){
- let s,next=0
+ let s,guests,next=0
  function constrain(o){
-  o.z=clamp(o.z,s.phase==='slip'?edge-2.1:7,514)
+  o.z=clamp(o.z,s.phase==='slip'?edge-2.1:7,525.4)
   if(s.phase==='slip')o.z=min(o.z,edge-.14)
   const w=width(o.z)-.36
   o.x=clamp(o.x,center(o.z)-w,center(o.z)+w)
  }
- const visible=(p,f)=>!!f.hp&&distance(p,f)<17&&!f.entering
- function enter(f,dt){
+ const visible=(p,f)=>!!f.hp&&distance(p,f)<17&&!f.entering&&!f.arrive
+ function enter(f,dt,resolve){
+  if(guests.act(f,dt,resolve))return true
   if(!f.entering)return false
   const t=f.entering
   t.u=min(1,t.u+dt/.68)
@@ -39,16 +43,27 @@ export function journey(emit=()=>{},checkpoint=''){
   w.rush=.44;w.cd=1.7;emit('rush',w)
  }
  const waves=[489,449,385,354,324,277,258,207,175,146,106,80]
+ // Hounds break out of the bridge and reapers come through the sky between the wolves.
+ const guest={1:'hound',3:'reaper',5:'hound',7:'reaper',9:'hound',10:'reaper'}
  function advance(dt,spawn){
+  guests.tick(dt)
   if(s.phase!=='play'||!p.hp)return
   for(let j=s.foes.length-1;j>=0;j--){
    const f=s.foes[j]
    if(f.z>p.z+18||f.dead>.68)s.foes.splice(j,1)
   }
   if(next<waves.length&&p.z<=waves[next]&&s.foes.length<2){
-   const sign=next%2?-1:1,z=p.z-9
+   const sign=next%2?-1:1,breed=guest[next],ahead=breed==='reaper'?12:10
+   if(breed){
+    let z=p.z-ahead
+    while(gap(z)||gap(z+1.6)||gap(z-1.6))z-=1
+    const to={x:center(z)+(half(z)?-half(z)*1.7:sign*1.1),z}
+    if(guests.bring({breed,type:breed==='hound'?'erupt':'glide',span:breed==='hound'?.85:1.15,hp:breed==='reaper'?170:128,to}))next++
+    return
+   }
+   const z=p.z-9
    const f=spawn('wolf',center(z)+sign*6,z,128,.06)
-   Object.assign(f,{id:s.foes[0]===f?0:1-s.foes[0].id,shadow:true,constrain,pattern:next%3===1?2:0,
+   Object.assign(f,{slot:+s.foes.some(o=>o!==f&&o.slot===0),shadow:true,constrain,pattern:next%3===1?2:0,
     entering:{from:f.x,to:center(z)+sign*1.34,z,u:0},floor:3.5})
    f.yaw=bearing(f,p);next++
    emit('ambush',f)
@@ -84,7 +99,8 @@ export function journey(emit=()=>{},checkpoint=''){
  }
  s=battle('hunt',emit,{units:[],constrain,advance,dash,visible,awake:()=>true,entrance:enter})
  const {p,input,tick}=s
- const index=max(0,arches.findIndex(([n])=>n===checkpoint)),z=arches[index][1]
+ guests=company(s,emit,{constrain,clear:(x,z,r=0)=>safe(x,z)&&abs(x-center(z))<width(z)-.36-r})
+ const index=max(0,arches.findIndex(([n])=>n===checkpoint)),z=index?arches[index][1]:spawn(5).z
  while(next<waves.length&&waves[next]>z)next++
  Object.assign(p,{hp:250,maxHp:250,z,x:center(z),inv:1.28,unbound:false})
  const w=Object.assign(enemy(p.x+2.2,z-.52,0,true),{role:'wolf',yaw:PI,recover:0,rush:0,cd:0,span:.32})

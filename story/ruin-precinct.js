@@ -236,7 +236,6 @@ export async function precinct(scene,shade,custom=null){
   if(x>5&&x<18)block(x,-1,-45.5,3.86,8,1,dusk)
   if(i%2)torch(x,-4,-53)
  }
- block(22,-9,-8.8,10,9,1,iron)
  // Engraved threshold, cage bolts and split parapet.
  for(const s of [-1,1]){
   for(const h of [.62,2.74])for(let j=-3;j<=3;j++)
@@ -259,15 +258,17 @@ export async function precinct(scene,shade,custom=null){
   add(stone,rock,0x575367,side*(13+1.3*cos(j*3)),-7,-41+j*3.6,4.2,9+h,4.35,.12,j)
  }
  // A repeated crest leads around the dogleg and into the temple.
- for(const [x,y,z,angle] of [[.8,-1.76,-53.78,0],[22,-9.6,-9.39,PI]]){
+ for(const [x,y,z,angle] of [[.8,-1.76,-53.78,0],[22,-6.32,-9.72,PI]]){
   for(let j=0;j<3;j++){
-   const radius=1.36-j*.16
+   const radius=(angle?.8:1.36)-j*.16
    add(ring,j===1?fire:paint,j===1?gold:trim,x,y,z,radius,radius,1,0,angle)
   }
   for(const side of [-1,1]){
-   add(thorn,fire,gold,x+.18*side,y,z,.068,.64,.08,-side*.48)
+   add(thorn,fire,gold,x+.18*side,y,z,.068,angle?.38:.64,.08,-side*.48)
+   // The lower crest hangs over the open doorway, so its pillars stand wider.
+   if(angle){column(x+side*3.55,-12,z,.36,5.6);torch(x+side*3.35,-12,z-1.1);continue}
    column(x+side*2.34,y-2.4,z,.41,5.8)
-   torch(x+side*1.64,y-2.39,z+(angle?-1:1))
+   torch(x+side*1.64,y-2.39,z+1)
   }
  }
  for(const side of [-1,1]){

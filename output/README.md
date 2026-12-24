@@ -30,6 +30,22 @@
 
 [Sound Room V2](previews/sound-room-v02.html) - [63 cleaned WAV clips and cue sheet](packages/amvs-sfx-v01.zip). Private AMVs review only. Rebuild with `python -I story/prepare-amvs.py <source.mp4>` then `node story/build-sound-room.cjs --amvs`. Requires FFmpeg, NumPy and SciPy. Stereo 44.1 kHz, 16-bit PCM. Match the loudest 200 ms at -19 dB K-weighted with a -2 dB oversampled peak ceiling. Layered cues retain sounds from the original mix.
 
+**5E / Campaign V09** - [Play](../output/builds/campaign-v09.html) / [Frames from the films](../output/previews/campaign-v09.jpg) / [Changes and checks](../docs/environment/campaign-v09.md). The five films remade with recorded motion and real assets, and full screen. Private review.
+
+**5D / Campaign V08** - [Play](../output/builds/campaign-v08.html) / [Health bars](../output/previews/campaign-v08.jpg) / [Changes and checks](../docs/environment/campaign-v08.md). A health bar above every enemy. Private review.
+
+**5D / Campaign V07** - [Play](../output/builds/campaign-v07.html) / [Six places between the chapters](../output/previews/campaign-v07.jpg) / [Changes and checks](../docs/environment/campaign-v07.md). No stop between chapters, a walk into the arena. Private review.
+
+**5D / Campaign V06** - [Play](../output/builds/campaign-v06.html) / [Eleven new enemies](../output/previews/campaign-v06.jpg) / [Changes and checks](../docs/environment/campaign-v06.md). At most two monsters alive at once. Private review.
+
+**5E / Campaign V05** - [Play](../output/builds/campaign-v05.html) / [Film frames, spoilers](../output/previews/campaign-v05.jpg) / [Films, voices and checks](../docs/environment/campaign-v05.md). Five films, 190 seconds, and 23 English lines. Private review.
+
+**5D / Campaign V04** - [Play](../output/builds/campaign-v04.html) / [Six passages](../output/previews/campaign-v04.jpg) / [Changes and checks](../docs/environment/campaign-v04.md). Connected maps, no black screen between chapters. Private review.
+
+**5D / Campaign V02** - [Play](../output/builds/campaign-v02.html) / [Mountain Pass](../output/previews/campaign-v02.jpg) / [Changes and checks](../docs/environment/campaign-v02.md). Wider pass, solid walls. Private review.
+
+**5D / Campaign V01** - [Play](../output/builds/campaign-v01.html) / [Frames with spoilers](../output/previews/campaign-v01.jpg) / [Tests and build](../docs/environment/campaign-v01.md). G01-G07 as one story with 250 HP and one save. Private review. First-player pacing open.
+
 **5D / G07 - The Final Escape V01** - [Play](../output/builds/the-escape-v01.html) / [Frames with spoilers](../output/previews/the-escape-v01.html) / [Tests and build](../docs/environment/the-escape-v01.md). Standalone private review, 250 HP.
 
 **5D / G06 · The Hollow Guardian V01** — [Play](../output/builds/hollow-guardian-v01.html) / [Frames](../output/previews/hollow-guardian-v01.html) / [Tests and build](../docs/environment/hollow-guardian-v01.md). Guardian V2, optional wrist stagger, two calls and the ring finisher. Zafu has 250 HP. Private standalone review. First-run pacing remains open.

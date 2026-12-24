@@ -1,10 +1,12 @@
 import * as T from 'three'
-import motion from '../assets/characters/lyra/runtime/lyra-ual-v03.json'
+import {person} from './people.js'
+import {sister} from './sister.js'
+import {scar,cuts,ink,flames} from './film-kit.js'
+const point=o=>o.getWorldPosition(new T.Vector3())
 const {PI,sin,cos}=Math,V=T.Vector3,ease=T.MathUtils.smoothstep
-export function betrayal(scene,rig,actor,blade,shadow,model){
- const B={},foot=shadow(),memory=new T.Group()
- actor.traverse(o=>{if(o.isBone)B[o.name]=o;if(o.isMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}})
- actor.scale.setScalar(1.55);scene.add(actor,memory)
+// CS03 · Betrayal. A mask comes off, a memory comes back and the mark changes hands.
+export function betrayal(scene,rig,actor,blade,shadow,model,get,captain){
+ const Z=person(rig,'zafu'),L=sister(actor,scene,shadow,get),palm=scar(Z),mark=ink(L,0),memory=new T.Group();scene.add(memory)
  const root=model.beast.scene
  memory.add(root)
  root.traverse(o=>{
@@ -33,14 +35,9 @@ export function betrayal(scene,rig,actor,blade,shadow,model){
   mixer.clipAction(T.AnimationClip.findByName(model.beast.animations,name)).play())
  const shade=shadow()
  shade.scale.set(2.75,4.15,1);memory.add(shade)
- const red=new T.PointLight(0xff5624,48,10);red.position.set(0,3,-1);memory.add(red)
- const wood=new T.MeshStandardMaterial({color:0x873620}),iron=new T.MeshStandardMaterial({color:0x232139})
- const house=new T.Group();memory.add(house)
+ // The number of lights must not change, or every shader in the hall is built again mid-film.
+ const red=new T.PointLight(0xff5624,0,10);red.position.set(0,3,-1);scene.add(red)
  const cage=new T.Group(),door=new T.Group();memory.add(cage,door)
- function box(parent,x,y,z,w,h,d,m){
-  const o=new T.Mesh(new T.BoxGeometry(w,h,d),m)
-  o.position.set(x,y,z);parent.add(o);return o
- }
  const base=new T.Group();memory.add(base)
  const bars=model.cage.scene
  bars.scale.set(4.5,2.12,4.5);bars.position.set(0,0,-4.02);cage.add(bars)
@@ -62,60 +59,57 @@ export function betrayal(scene,rig,actor,blade,shadow,model){
  timber.traverse(o=>{if(/collider/i.test(o.name))o.visible=false})
  timber.scale.set(3.02,1.92,2.1);timber.position.set(1.434*3.02,0,6.922*2.1)
  door.add(timber)
- const band=new T.Mesh(new T.TorusGeometry(.32,.085,9,34),new T.MeshStandardMaterial({color:0x080517,roughness:.24}))
- memory.add(band)
- const curse=new T.MeshBasicMaterial({color:0xff7970})
- const orb=new T.Mesh(new T.IcosahedronGeometry(.043),curse)
- scene.add(orb)
- const paw=root.getObjectByName('leg_fl_c')
- const hand=rig.getObjectByName('HandL'),wrist=new T.Object3D()
- wrist.position.set(-.043,-.102,0);B.ElbowL.add(wrist)
- const scar=new T.Group()
- for(let j=-1;j<=1;j++){
-  const cut=new T.Mesh(new T.OctahedronGeometry(.009),curse)
-  cut.position.x=j*.023;cut.rotation.z=.42;cut.scale.y=5.8-Math.abs(j);scar.add(cut)
- }
- scene.add(scar)
- const motes=new T.InstancedMesh(new T.OctahedronGeometry(.019),curse,22),o=new T.Object3D()
- scene.add(motes);motes.frustumCulled=false
- for(const side of [-1,1]){
-  for(let j=0;j<7;j++)box(house,side*(2.05+j*.38),1.91,-.88,.372,3.82,.27,j%3?wood:iron)
-  box(house,side*1.98,1.9,-.72,.26,3.8,.38,iron)
- }
- box(house,0,3.64,-.72,5,.42,.5,wood)
+ const band=get('cuff');band.scale.setScalar(.62);band.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.setHex(0x3a3340)}});memory.add(band)
+ const paw=root.getObjectByName('leg_fl_c'),pelt=root.getObjectByProperty('isSkinnedMesh',true)
+ const bind=pelt.skeleton.boneInverses[pelt.skeleton.bones.indexOf(paw)].clone().invert()
+ const wound=cuts(pelt,new V().setFromMatrixPosition(bind).add(new V(0,.05,.03)),new V(0,1,0),new V(0,0,1),.17)
+ // Fire runs along the joined hands while the mark crosses over.
+ const pulse=flames(7,0xff7a5a);scene.add(pulse.mesh);const spark=new T.PointLight(0xff4a24,0,2.6);scene.add(spark)
 
  const fade=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({transparent:true,color:0x070613,depthWrite:false,depthTest:false}))
  fade.renderOrder=1000;scene.add(fade)
- const pos=o=>o.getWorldPosition(new V())
+const bump=(t,a,b,c,d)=>ease(t,a,b)*(1-ease(t,c,d))
  return (s,camera,dt)=>{
-  const f=s.film,l=s.lyra,film=s.phase==='film',u=ease(f,24,31)*(1-ease(f,38,41))
-  const sample=(frames,cycle,i)=>{
-   const n=frames.length,k=(cycle%1)*n,j=Math.floor(k)
-   return T.MathUtils.lerp(frames[j][i],frames[(j+1)%n][i],k-j)
+  const f=s.film,l=s.lyra,film=s.phase==='film',eyes=w=>point(w.head).add(new V(0,.08,0))
+  // She comes to his side, and turns to him when the Captain asks for a hand.
+  const come=film?ease(f,28.9,30.6)*(1-ease(f,40.6,42.4)):0,say=film?bump(f,24,24.4,26.6,27.4):0
+  L.follow(l,s.time,dt)
+  if(film){
+   const walk=bump(f,28.9,29.3,30.2,30.6)+bump(f,40.6,41,42,42.4)
+   L.stand(l.x+.82*come,0,l.z+.4*come,l.yaw-.75*come)
+   L.play('Idle_Talking_Loop',f+.4,.85*say).play('Walk_Loop',f*1.15,.8*Math.min(1,walk))
   }
-  const gait=l.stride/(PI*2),jog=ease(l.speed,3.4,6.6)
-  const channel=i=>T.MathUtils.lerp(sample(motion.Idle_Loop,s.time*.32,i),T.MathUtils.lerp(sample(motion.Walk_Loop,gait,i),sample(motion.Jog_Fwd_Loop,gait,i),jog),l.weight)
-  actor.position.set(l.x,Math.max(-.028,(channel(0)-.87)*.63),l.z);actor.rotation.y=l.yaw
-  B.Head.rotation.set(.13*sin(s.time),.27*sin(s.time*.77),-.18*u)
-  for(const [id,k] of [['L',-1],['R',1]]){
-   const i=k<0?1:5
-   B['Thigh'+id].rotation.x=channel(i)*.86
-   B['Knee'+id].rotation.x=channel(i+1)*.87
-   B['Arm'+id].rotation.set(channel(i+2)*.8-.12-(k<0?1.42*u:0),0,-k*.16)
-   B['Elbow'+id].rotation.x=channel(i+3)*.74-.25*u
-  }
-  foot.position.set(l.x,.021,l.z);foot.scale.setScalar(1.58)
-  s.placeCrescent=j=>j.position.copy(pos(B.Spine)).add(new V(.168*sin(l.yaw),.22,.168*cos(l.yaw)))
+  L.end();s.placeCrescent=j=>{j.visible=false}
   blade.visible=!film&&!s.p.evade
-  memory.visible=film&&f>=6&&f<23
-  motes.visible=orb.visible=film&&f>31&&f<40
-  scar.visible=s.transferred||film&&f>16
-  if(scar.visible){
-   scar.position.copy(f>=38?pos(wrist):pos(hand))
-   scar.position.z+=.044;scar.scale.setScalar(.95);scar.quaternion.copy(camera.quaternion)
-  }
+  memory.visible=film&&f>=6&&f<23;red.intensity=memory.visible?48:0
   fade.visible=film&&f>11.26&&f<12.02
+  const cross=film?ease(f,32.2,37.6):+s.transferred,hot=film?bump(f,31.6,32.4,37.6,39):0
+  mark(.42+.58*cross,hot);wound(0);palm(0)
+  pulse.mesh.visible=hot>.01;spark.intensity=1.7*hot
   if(!film)return
+  // Zafu stands as himself until the Captain draws. He opens his palm to see the scar.
+  const own=1-ease(f,40.6,42)
+  if(own){
+   const show=bump(f,18.3,19,21.2,21.7),give=bump(f,29.8,31.1,38,39.3),shame=bump(f,21,21.8,23.4,24.4)
+   Z.begin().play('Idle_Loop',s.time).play('Idle_Talking_Loop',f,.45*bump(f,19.3,19.7,21,21.6)).end(own)
+   const both=point(Z.chest).lerp(point(L.chest),.5).add(new V(.02,-.17,-.16))
+   Z.hand(0,new V(-.24,1.2,8.6),show,{pole:new V(-.8,-1,.2),fingers:new V(.2,.45,-.85),palm:new V(-.35,.7,.55)}).open(0,show)
+   if(give){
+    Z.hand(0,both.clone().add(new V(.09,0,.06)),give,{pole:new V(-.1,-1,.7),fingers:new V(-.75,.05,-.6),palm:new V(.1,1,-.15)}).open(0,.9*give).grip(0,.3*give)
+    L.hand(0,both.clone().add(new V(-.1,.045,-.05)),give,{pole:new V(-.4,-1,-.4),fingers:new V(.8,-.05,.55),palm:new V(-.1,-1,.15)}).open(0,.8*give).grip(0,.45*give)
+   }
+   const heart=.8*say;L.hand(1,point(L.chest).add(new V(-.02,-.02,-.24)),heart,{pole:new V(-.4,-1,.3),fingers:new V(.8,.5,.1),palm:new V(-.2,0,1)}).open(1,.6*heart)
+   const face=captain(),down=both
+   Z.look(face.clone().lerp(point(Z.arms[0][2]),bump(f,18.2,18.8,20.9,21.7)).lerp(new V(0,.2,7.4),shame).lerp(eyes(L),bump(f,24.2,24.8,27.4,28.4)).lerp(down,.8*give),own,.95)
+   L.look(face.clone().lerp(eyes(Z),bump(f,18.6,19.4,23,24)).lerp(down,.75*give).lerp(eyes(Z),bump(f,37.6,38.3,39.6,40.4)),1-ease(f,42,43),.95)
+   const flinch=hot*.004;Z.bend(Z.chest,.05*hot+flinch*sin(f*37));L.bend(L.chest,.07*hot+flinch*sin(f*41))
+   if(f>31){
+    const w=point(L.arms[0][2]),e=point(L.arms[0][1]),h=Z.palm(0,.02,.05)
+    for(let i=0;i<7;i++){const u=(i/7+f*.45)%1,p=h.clone().lerp(w.clone().lerp(e,.5),ease(f,31.8,37.4)*u);pulse.at(i,p.x,p.y-.02,p.z,.1*sin(PI*u)+.001,.17*sin(PI*u)+.001)}
+    pulse.mesh.instanceMatrix.needsUpdate=true;pulse.tick(f,.75*hot);spark.position.copy(h).add(new V(0,.25,-.1))
+    palm(.9*(1-cross))
+   }else if(f>18&&f<23)palm(.95)
+  }
   const at=(x,y,z,X,Y,Z)=>{camera.position.set(x,y,z);camera.lookAt(X,Y,Z)}
   if(f<6)at(s.captain.x+.46+.25*ease(f,1,4.7),2.11,7.74,s.captain.x-.07,2.04-.31*ease(f,2.6,5.4),5.95)
   else if(f<23){
@@ -123,7 +117,7 @@ export function betrayal(scene,rig,actor,blade,shadow,model){
    const open=ease(f,8.2,10.8)
    cage.position.y=4.28*open
    base.visible=cage.visible=band.visible=f<11.64
-   house.visible=door.visible=!cage.visible
+   door.visible=f>=11.64
    door.position.set(0,.058,-.58+.21*burst)
    door.rotation.x=burst*PI*.495
    band.position.set(0,1.74+4.28*open,-1.67)
@@ -147,22 +141,17 @@ export function betrayal(scene,rig,actor,blade,shadow,model){
    root.scale.setScalar(1.53)
    if(f<19){
     if(f<11.64)at(.55-.53*open,1.34,4.47-1.21*open,0,1.28,-1);else if(f<13.88)at(-3.13,1.08,-1.36,0,1.36,z+.82);else at(.37,1.3,5.07,0,1.46,0)
-    const h=pos(paw)
-    scar.position.copy(paw.localToWorld(new V(.018,.073,.14)));scar.scale.setScalar(1.43)
-    if(f>17)at(h.x+.34,h.y+.46,h.z+1.36,h.x,h.y,h.z)
-    scar.quaternion.copy(camera.quaternion)
+    if(f>17){const h=point(paw);wound(.9);at(h.x+.3,h.y+.3,h.z+1.05,h.x,h.y+.05,h.z)}
    }
-   else {const h=pos(hand);at(h.x-.36,h.y+.16,h.z+.51,h.x,h.y,h.z);scar.quaternion.copy(camera.quaternion)}
+   else if(f<21.3){
+    const h=Z.palm(0);at(-.66,1.62,8.98,h.x,h.y,h.z)
+   }else at(-.52+.08*ease(f,21.3,23),1.5,7.72,.02,1.42,9)
   }else if(f<39){
-   orb.position.copy(pos(hand)).lerp(pos(wrist),ease(f,32,38));orb.position.y+=.41*sin(PI*ease(f,32,38))
-   for(let i=0;i<22;i++){
-    const k=i*.0455,a=s.time*6+i*1.73
-    o.position.copy(orb.position);o.position.x+=.15*k*cos(a);o.position.y+=.18*k*sin(a);o.position.z+=.16*k*cos(2*a)
-    o.scale.set(.6,1.8,1);o.rotation.z=a;o.updateMatrix();motes.setMatrixAt(i,o.matrix)
-   }
-   motes.instanceMatrix.needsUpdate=true
-   at(-.92,1.52,5.02+.84*u,-.54,1.2,8.13)
-  }else at(2.69,1.55,10.58,0,1.92,4.43)
+   if(f<28.1)at(-.9-.08*ease(f,23,28),1.5,6.8+.12*ease(f,23,28),-1.44,1.4,8)
+   else if(f<30.9)at(-.62,1.72,8.34-.16*ease(f,28.1,30.9),.04,1.84,5.9)
+   else if(f<33.6)at(-1.05,1.5,6.2+.3*ease(f,30.9,33.6),-.45,1.22,8.4)
+   else{const h=Z.palm(0);at(h.x+.42-.12*ease(f,33.6,38),h.y+.46,h.z-1.05,h.x-.08,h.y+.04,h.z)}
+  }else at(2.9-.12*ease(f,39,45),1.7,11.1-.25*ease(f,39,45),.05,1.72,4.43)
   if(fade.visible){fade.material.opacity=1-ease(Math.abs(f-11.64),.08,.38);fade.quaternion.copy(camera.quaternion);fade.position.copy(camera.position);fade.translateZ(-.16)}
  }
 }

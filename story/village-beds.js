@@ -2,6 +2,7 @@ import {bytesOf} from './bytes.js'
 
 // Decode once per audio context. Web Audio schedules the loops independently
 // of frame rate. The same automation is also used by the offline capture.
+const decoded={}
 export async function villageBeds(ctx){
  const levels={},targets={},sources=[]
  const lengths={wind:20.35,fire:8.55,wood:13.3,depth:16.2,score:32}
@@ -19,8 +20,9 @@ export async function villageBeds(ctx){
   src.connect(node).connect(master)
   sources.push(()=>src.start(ctx.currentTime,src.loopStart+offset))
  }
- const buffers=await Promise.all(Object.entries(bedData).map(async([name,encoded])=>
+ const buffers=decoded[ctx.sampleRate]||await Promise.all(Object.entries(bedData).map(async([name,encoded])=>
   [name,await ctx.decodeAudioData(bytesOf(encoded).buffer)]))
+ decoded[ctx.sampleRate]=buffers
  for(const [name,buf] of buffers)loop(name,buf,name==='score'?1.1:0)
  const beat=ctx.createBuffer(1,Math.round(ctx.sampleRate*1.35),ctx.sampleRate)
  const data=beat.getChannelData(0)
@@ -39,13 +41,15 @@ export async function villageBeds(ctx){
   targets[name]=v
   levels[name].setTargetAtTime(v,t,seconds)
  }
- return function update({village,fire,forest,threat},t=ctx.currentTime){
+ return function update({village,fire,forest,threat,voice=false},t=ctx.currentTime){
   fade('wind',.17-.06*forest,.45,t)
-  fade('fire',fire*.20,.18,t)
+  // Make room for a spoken line.
+  const room=voice?.5:1
+  fade('fire',fire*.20*room,.18,t)
   fade('wood',forest*.22,.45,t)
   fade('depth',.07+.05*village,.45,t)
-  fade('score',village*(.44-.125*threat),.36,t)
-  fade('pulse',threat*village*.38,threat?.13:.57,t)
+  fade('score',village*(.44-.125*threat)*room,voice?.12:.36,t)
+  fade('pulse',threat*village*.38*room,threat?.13:.57,t)
  }
 }
 export function mixAt(state){

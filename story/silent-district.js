@@ -4,8 +4,10 @@ import {villageAssets} from './village-assets.js'
 import {makeVillage} from './village.js'
 import {districtKit} from './district-kit.js'
 import {mountain} from './mountain-pass.js'
-import {clear,height,clamp} from './journey-map.mjs'
+import {height,clamp} from './journey-map.mjs'
+import {open} from './pass-route.mjs'
 import {battle,bearing,distance,delta} from './blade-combat.mjs'
+import {company,turns,living,cap} from './foes.mjs'
 
 export const elevation=z=>height(37.5-z)
 export async function district(scene,shade){
@@ -46,14 +48,17 @@ export async function district(scene,shade){
  for(const side of [-1,1]){
   for(let n=0;n<10;n++){
    add(box,0x463243,side*(10+n*.58),2,20.45,.65,5,.6)
-   add(box,0x392529,side*(n*.72),1.55,61,.75,3.4,.38)
   }
   add(box,0x402332,-7+side*1.83,1.9,22.5,.32,4,.6)
  }
  add(box,0x502a1b,-7,3.68,22.5,4.45,.29,.7)
  flush()
+ // Closes the street behind the player. The opening looks past it for one shot.
+ for(const side of [-1,1])for(let n=0;n<10;n++)add(box,0x392529,side*(n*.72),1.55,61,.75,3.4,.38)
+ flush().name='Rear fence'
  for(let j=-8;j<=8;j++){
-  add(tools.ico,0x594451,j*3-(j<=0?5:-3),1.4,16,3.45,5+rand(-1,2),3)
+  // This ridge closes the view from the village. Keep it behind the trail's own cliffs.
+  add(tools.ico,0x594451,j*3-(j<=0?6.3:-3.4),1.4,17.6,3.45,5+rand(-1,2),1.1)
  }
  flush()
  // A warm trail turns east immediately beyond the bakery. Keep the return wall
@@ -106,7 +111,7 @@ export async function district(scene,shade){
  function bounds(a,angle,d){
   const ox=a.x-Math.sin(angle)*d,oz=a.z-Math.cos(angle)*d
   if(a.z<20||oz<20){
-   const valid=(x,z)=>z>=20?Math.abs(x)<2.12:clear(x,37.5-z)
+   const valid=(x,z)=>z>=20?Math.abs(x)<2.12:open(x,37.5-z)
    if(!valid(a.x,oz))a.x=ox
    if(!valid(a.x,a.z))a.z=oz
    return
@@ -118,7 +123,7 @@ export async function district(scene,shade){
   if(a!==state.p)a.z=Math.max(23.3,a.z)
  }
  function visible(a,b){
-  if(a.hidden||b.hidden||a.entering||b.entering)return false
+  if(a.hidden||b.hidden||a.entering||b.entering||b.arrive)return false
   const angle=bearing(a,b),probe={x:a.x,z:a.z}
   for(let n=.22;n<distance(a,b);n+=.22){
    const x=a.x+Math.sin(angle)*n,z=a.z+Math.cos(angle)*n
@@ -127,13 +132,22 @@ export async function district(scene,shade){
   }
   return true
  }
- let state,locals,exit
+ let state,locals,exit,guests,queue
+ function clear(x,z,r=0){
+  if(z<24||z>54)return false
+  for(const [a,b] of [[0,0],[r,0],[-r,0],[0,r],[0,-r]]){
+   const q={x:x+a,z:z+b}
+   village.limit(q,q.x,q.z,false)
+   if(q.x!==x+a||q.z!==z+b||q.x<(q.z>38?-5.5:q.z>25&&q.z<30?-8:-9.5)||q.x>5.45)return false
+  }
+  return true
+ }
  // Commit the landing before takeoff. Sidesteps, jumps, parries and retreats
  // all use the same contact rules as a grounded sweep.
  function entrance(f,dt,resolve,emit){
   const p=state.p
+  if(guests.act(f,dt,resolve))return true
   if(f.hidden){
-   if(p.z>f.trigger||p.z<22)return true
    f.hidden=false
    const side=p.x< -3?-1:1
    const elite=f.role==='raider'
@@ -161,14 +175,35 @@ export async function district(scene,shade){
   village.reset([])
   prepare()
   exit=''
-  state=battle(true,emit,{constrain:bounds,visible,entrance,units:[
-   {role:'stalker',x:.65,z:40,hp:150,trigger:43},
-   {role:'raider',x:.5,z:26,hp:175,trigger:30}
-  ],awake(f,p){return !f.hidden&&p.z>21}})
-  Object.assign(state.p,{x:0,z:52})
-  for(const f of state.foes)f.hidden=true
+  state=battle(true,emit,{constrain:bounds,visible,entrance,units:[],advance,awake(f,p){return !f.hidden&&p.z>21}})
+  Object.assign(state.p,{x:0,z:52,hp:250,maxHp:250})
   locals=state.locals=[0,1].map(i=>({hp:42,max:42,r:.45,freed:false,fall:0,hidden:true,trigger:i?36:49,x:i?-4.6:-2.45,z:i?32:44,yaw:0,wait:.4,wind:0,swing:0,stun:0}))
+  const hidden={hidden:true,hp:0,dead:2}
+  state.cast=[hidden,hidden,...locals]
+  guests=company(state,emit,{constrain:bounds,clear})
+  guests.rest('troll',2.9,30.2,-2.2,'wake')
+  // One after another down the street. The villagers count towards the same limit.
+  queue=turns([
+   {role:'stalker',hp:150,at:43},
+   {breed:'orc',type:'run',at:39.5,d:4.2,far:9,pace:7.2},
+   {breed:'troll',type:'wake',at:33.5},
+   {role:'raider',hp:175,type:'mist',at:29.5,d:3.6}
+  ])
   return state
+ }
+ function advance(dt,spawn){
+  const p=state.p
+  guests.tick(dt)
+  if(p.z<22.5)return
+  queue.tick(dt,state,e=>{
+   if(e.breed)return guests.bring(e)
+   const make=q=>{
+    const f=Object.assign(spawn(e.role,q.x,q.z,e.hp,.1),{constrain:bounds})
+    state.cast[+(e.role==='raider')]=f
+    return f
+   }
+   return e.type?guests.bring(e,make):Object.assign(make({x:.65,z:40}),{hidden:true})
+  })
  }
  function tick(dt,emit){
   const p=state.p
@@ -179,7 +214,7 @@ export async function district(scene,shade){
   for(const f of locals){
    if(f.freed){f.fall+=dt;continue}
    if(f.hidden){
-    if(p.z>f.trigger||p.z<22)continue
+    if(p.z>f.trigger||p.z<22||living(state)>=cap)continue
     f.hidden=false;f.yaw=bearing(f,p)
    }
    const d=distance(f,p),a=p.attack
@@ -236,7 +271,7 @@ export async function district(scene,shade){
  function restore(route){
   prepare()
   exit=route
-  Object.assign(state.p,{x:0,z:19,hp:100})
+  Object.assign(state.p,{x:0,z:19,hp:state.p.maxHp})
  }
- return {start,tick,draw,prepare,restore,get exit(){return exit},cameraLimit:village.cameraLimit}
+ return {kit,start,tick,draw,prepare,restore,get exit(){return exit},cameraLimit:village.cameraLimit}
 }

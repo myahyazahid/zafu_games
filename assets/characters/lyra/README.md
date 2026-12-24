@@ -14,6 +14,12 @@ Referensi Tripo V1 · [Depan](../tripo-v1/lyra/lyra-front.png) · [Menghadap kir
 
 SHA-256 · `31abe07f5922a8a741efd0881245e9c6257d2cf026d924a4fa8d80b1f973f9ea`
 
+## Runtime 5E
+
+[Lyra V2 untuk game](runtime/lyra-v02.glb) · 1.121.824 byte, 57 sendi termasuk jari, kepang dan rok. Bentuk dan warna sama dengan V1. Dipakai semua bab sejak [Campaign V09](../../../docs/environment/campaign-v09.md). SHA-256 9B92CA72FBA3D517B750303DEF5D5DFD40C0A1038640C535124CD615F493F23D.
+
+Rangka dibuat ulang di Blender. Gerakan ada di [assets/films](../../films/README.md).
+
 ## Runtime 4D
 
 [Lyra V1 untuk game](runtime/lyra-v01.glb) · 1.105.936 byte, 19.466 segitiga, 11 tulang. SHA-256 05F954EFA5E24CAB01761CF69CFED2B0152AAD4DCFAA95E31C6C0AC79BCACA71.

@@ -17,10 +17,11 @@ const assert=require('node:assert/strict')
   const events=[]
   qa.listen(name=>events.push(name))
   for(const sprint of [false,true]){
-   qa.start();qa.resume();qa.face(0);qa.keys.add('KeyW')
+   // The opening film plays first, so skip it.
+   qa.start();qa.resume();window.dispatchEvent(new KeyboardEvent('keydown',{code:'Enter'}));if(qa.film)throw Error('The film did not end');qa.face(0);qa.keys.add('KeyW');const from=qa.state.p.z
    if(sprint)qa.keys.add('KeyC')
    for(let i=0;i<72;i++)qa.tick(1/120)
-   if(qa.state.p.z>50)throw Error('No movement')
+   if(qa.state.p.z>from-1.5)throw Error('No movement')
    qa.keys.clear()
   }
   qa.state.input('slash')
@@ -70,7 +71,7 @@ const assert=require('node:assert/strict')
     if(j===38&&f.hp!==31)throw Error('Expected exactly one hit '+f.hp)
    }
    qa.draw(.016)
-   if(!f.freed||f.hp||f.fall<3||f.wind||f.swing||s.p.hp!==100)throw Error('Curse recovery failed '+JSON.stringify(f))
+   if(!f.freed||f.hp||f.fall<3||f.wind||f.swing||s.p.hp!==250)throw Error('Curse recovery failed '+JSON.stringify(f))
    if(!qa.scene.getObjectByName('District actor '+(2+i)).visible)throw Error('Body vanished')
   }
   qa.start();qa.resume()
@@ -106,7 +107,7 @@ const assert=require('node:assert/strict')
   }
   st.p.z=51
   for(let j=0;j<95;j++)qa.tick(1/120)
-  if(units.some(u=>u.hidden||u.entering)||st.p.hp!==100)throw Error('retreat')
+  if(units.some(u=>u.hidden||u.entering)||st.p.hp!==250)throw Error('retreat')
   for(const guard of [false,true]){
    qa.start();qa.resume()
    const s=qa.state
@@ -117,7 +118,7 @@ const assert=require('node:assert/strict')
     if(j<51)s.p.z-=.05
     if(j===33){s.input('lock');if(s.p.lock)throw Error('air lock')}
    }
-   if(s.p.hp!==(guard?100:88))throw Error('landing '+guard+' '+s.p.hp)
+   if(s.p.hp!==(guard?250:238))throw Error('landing '+guard+' '+s.p.hp)
   }
   for(const route of ['gate','yard']){
    qa.start();qa.resume()
@@ -147,7 +148,7 @@ const assert=require('node:assert/strict')
   qa.state.foes[0].hidden=false
   qa.state.input('slash')
   for(let i=0;i<36;i++)qa.tick(1/120)
-  if(qa.state.foes[0].hp===150||qa.state.p.hp!==100)throw Error('no blade contact or bad reset')
+  if(qa.state.foes[0].hp===150||qa.state.p.hp!==250)throw Error('no blade contact or bad reset')
   return results
  }))
  console.log('Counter route',await run(()=>{

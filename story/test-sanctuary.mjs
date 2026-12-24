@@ -8,6 +8,7 @@ function run(side,skip,miss){
  let release=false,second=false,opening=false
  for(let i=0;i<60000&&!s.result;i++){
   const a=aim(s),d=distance(p,a)
+  if(s.phase==='enter')s.steer(Math.PI,true,true)
   if(s.phase==='film'){assert.equal(p.hp,250);assert.equal(f.wind,0)}
   if(s.phase==='play'&&!s.freeze){
    const flank=side===f.side&&f.wind&&f.wind<.49
@@ -62,6 +63,12 @@ for(const action of ['sweep','reverse','fracture','hammer','hook']){
 }
 for(const skip of [false,true]){
  const s=journey()
+ assert.equal(s.phase,'enter');s.input('skip');s.input('slash');assert.equal(s.phase,'enter')
+ s.steer(0,true,true);for(let i=0;i<120;i++)s.tick(dt)
+ assert(s.p.z<25.2&&Math.abs(s.p.x)<2.31,'the passage is closed behind')
+ s.steer(Math.PI,true,true)
+ for(let i=0;i<900&&s.phase==='enter';i++)s.tick(dt)
+ assert.equal(s.phase,'film');assert.equal(s.film,0)
  if(skip)s.input('skip')
  while(s.phase==='film')s.tick(dt)
  assert.equal(s.p.hp,250)

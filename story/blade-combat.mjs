@@ -26,7 +26,7 @@ export const moves=[
 ]
 export function battle(pack=false,emit=()=>{},chapter=null){
  const hunting=pack==="hunt"
- const p={x:0,z:4,y:0,r:.36,yaw:PI,hp:100,vy:0,energy:100,meter:0,
+ const p={x:0,z:4,y:0,r:.36,yaw:PI,hp:100,maxHp:100,vy:0,energy:100,meter:0,
   guard:0,guardCD:0,evade:0,dashCD:0,air:false,inv:0,stun:0,bind:0,power:0,counter:0,
   chain:0,grace:0,buffer:0,hold:0,held:false,attack:null,lock:null,run:0}
  const foes=pack?[]:[enemy(0,-2,0,false)]
@@ -145,7 +145,7 @@ export function battle(pack=false,emit=()=>{},chapter=null){
    emit(p.guard?'parry':'perfect',f);p.guard=0;return false
   }
   if(p.inv)return false
-  p.hp=max(0,p.hp-(f.role==="raider"?17:f.shadow?9:f.role==="wolf"?(f.action==="charge"?23:15):pack?12:19));p.evade=0;p.inv=.58;p.stun=.2;p.chain=p.buffer=0;p.attack=null;p.held=false
+  p.hp=max(0,p.hp-(f.power??(f.role==="raider"?17:f.shadow?9:f.role==="wolf"?(f.action==="charge"?23:15):pack?12:19)));p.evade=0;p.inv=.58;p.stun=.2;p.chain=p.buffer=0;p.attack=null;p.held=false
   state.combo=0;emit('hurt',p,undefined,f);return true
  }
  function tick(dt){
@@ -211,8 +211,8 @@ export function battle(pack=false,emit=()=>{},chapter=null){
     f.kind=f.seq++%2;f.duration=f.wind=(f.kind?.48:.61)*(!pack&&f.hp<=f.max*.5?.81:1);emit(f.kind?'thrust':'sweep',f)
    }else if(pack)move(f,f.yaw+PI/2,dt*.84)
   }
-  for(const f of foes)if(f.hp&&!f.hidden&&!f.entering){
-   for(const g of foes)if(g.hp&&!g.hidden&&!g.entering&&g.id<f.id){
+  for(const f of foes)if(f.hp&&!f.hidden&&!f.entering&&!f.arrive){
+   for(const g of foes)if(g.hp&&!g.hidden&&!g.entering&&!g.arrive&&g.id<f.id){
     const gap=f.r+g.r-distance(f,g)
     if(gap>0)move(f,bearing(g,f),gap)
    }

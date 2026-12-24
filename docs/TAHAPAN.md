@@ -118,6 +118,8 @@ Chrome headless on Intel UHD, 300 measured frames after 60 warm-up frames, full 
 
 ## 5D — Convert the campaign in order
 
+[Campaign V09](../output/builds/campaign-v09.html) remakes the five films of 5E and adds full screen. [What changed](environment/campaign-v09.md). [Campaign V08](../output/builds/campaign-v08.html) adds a health bar above every enemy. [What changed](environment/campaign-v08.md). [Campaign V07](../output/builds/campaign-v07.html) joins the chapters without a stop, through six different places, and adds the walk into the arena. [What changed](environment/campaign-v07.md). [Campaign V06](../output/builds/campaign-v06.html) adds eleven guest enemies, at most two alive at once. [Enemies and entrances](environment/campaign-v06.md). [Campaign V05](../output/builds/campaign-v05.html) adds the five films and 23 voiced lines of 5E. [Films and voices](environment/campaign-v05.md). [Campaign V04](../output/builds/campaign-v04.html) joins G01–G07 with one save and 250 HP. [Tests, build and open items](environment/campaign-v01.md). First-player pacing remains open.
+
 Build each chapter with its connecting route. Check its single objective, enemy pressure, recovery and exit before moving on. Time each first run against the [pacing table](PRD.md#first-run-pacing).
 
 | Test | Arena | Playable milestone |

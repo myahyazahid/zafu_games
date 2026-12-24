@@ -2,6 +2,12 @@ import {villageBeds} from './village-beds.js'
 import {edge,sparks} from './village-effects.js'
 import {villageAudio} from './village-samples.js'
 import * as T from 'three'
+import {filmKit} from './film-kit.js'
+import {breathe} from './pace.js'
+import {dialogue} from './dialogue.js'
+import {filmSound,filmSounds} from './film-sounds.js'
+import {threshold} from './threshold.js'
+import {passed} from './threshold-route.mjs'
 import {journey,clear,aim,floor} from './mirror-route.mjs'
 import {hall} from './mirror-hall-art.js'
 import {betrayal} from './mirror-memory.js'
@@ -11,11 +17,16 @@ import {loadWolf} from './wolf.js'
 import {bladePlayer} from './blade-art.js'
 import {unpack} from './village-cast.js'
 import {bearing,delta} from './blade-combat.mjs'
+import {foeCast} from './foe-cast.js'
+import {foeCue,nameOf} from './foes.mjs'
+// One mounted chapter. The host owns the page, renderer, audio device, save slot and
+// what follows the exit, so the same code runs alone (solo.js) and in campaign.js.
+export default function chapter(host){
 const clamp=T.MathUtils.clamp
-const $=s=>document.querySelector(s),canvas=$('canvas'),scene=new T.Scene()
+const $=s=>(host.page||document).querySelector(s),canvas=host.renderer.domElement,scene=new T.Scene()
 const camera=new T.PerspectiveCamera(51,16/9,.045,100)
-const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'})
-let quality=1
+const renderer=host.renderer
+let quality=host.quality
 function resize(){
  const k=Math.min(1280/innerWidth,720/innerHeight,1)*quality
  renderer.setSize(innerWidth*k,innerHeight*k,false)
@@ -46,7 +57,7 @@ function shadow(){
  const mesh=new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:shade,transparent:true,depthWrite:false,color:0x100c20,opacity:.75}))
  mesh.rotation.x=-Math.PI/2;scene.add(mesh);return mesh
 }
-let lastBar,lastLife,map,state,hero,guards,playing=false,frozen=false,yaw=0,pitch=.24,acc=0,feedback=0,muted=false,audio
+let lastBar,lastLife,map,state,hero,guards,guests,playing=false,frozen=false,yaw=0,pitch=.24,acc=0,feedback=0,muted=host.muted,audio
 const keys=new Set(),step=1/120
 const fx=sparks(scene),trail=edge(scene,0x2fe7ff),base=new T.Vector3(),tip=new T.Vector3()
 let cue,edgeMesh,record,beds,bedClock=0
@@ -65,15 +76,16 @@ function speak(actor,action){
  sound('voice',{role,action})
 }
 function event(name,obj,i,source){
+ if(foeCue(name,obj,sound))return
  if(name==='pair'){say('Break their formation.');return}
- if(name==='hall'){save('Mirror Hall');say('Captain  ·  You still think I took her?');return}
+ if(name==='hall'){save('Mirror Hall');talk.say('V05-P13-1');return}
  if(name==='truth'){keys.clear();return}
  if(name==='duel'){keys.clear();yaw=0;pitch=.24;save('Captain');say('Parry the blade. Dodge the echo.');sound('parry');return}
  if(name==='steel'||name==='echo'){
   if(name==='steel')fx.burst('hit',obj,state.p)
   sound(name==='steel'?'parry':'dash');return
  }
- if(name==='broken'){say('Captain  ·  One bears the shape. The other bears the curse.');sound('slam',true);fx.burst('parry',obj,state.p);return}
+ if(name==='broken'){talk.say('V05-P16-1');sound('slam',true);fx.burst('parry',obj,state.p);return}
  if(name==='exit'){save('Eclipse Gate');return}
  if(name==='shield'||name==='stone'){
   if(name==='shield'){$('#status').textContent='Guarded · Parry or flank';feedback=.64}
@@ -97,28 +109,31 @@ function event(name,obj,i,source){
  sound(name,obj.role==='raider')
 }
 const checkpointKey='zafu.chapter.v5.mirror.1'
-let saved='',session=false,caption=0,arrival=0
+let saved='',session=false,arrival=0
 try{
- const record=localStorage.getItem(checkpointKey)
+ const record=host.store.getItem(checkpointKey)
  if(['Mirror Hall','Captain','Eclipse Gate','complete'].includes(record))saved=record
 }catch{session=true}
 function save(route){
  saved=route
- try{localStorage.setItem(checkpointKey,route)}catch{session=true}
+ try{host.store.setItem(checkpointKey,route)}catch{session=true}
 }
-function say(text){
- $('#caption').textContent=text;caption=2.38
-}
+// Voices, captions and film cues. Spoken lines are listed in film-lines.json.
+const voices=['V05-P13-1','V05-P14-1','V05-P14-2','V05-P15-1','V05-P15-2','V05-P16-1']
+const talk=dialogue($('#caption'),(name,heavy)=>filmSounds.includes(name)?audio&&!muted&&filmSound(audio,name):sound(name,heavy))
+const say=talk.note
 function start(checkpoint=''){
- arrival=caption=0;$('#caption').textContent=''
+ arrival=0;talk.clear()
  bedClock=0;trail(-1);fx.draw(1);state=journey(event,checkpoint);state.crescentSocket=crescentSocket;yaw=0;pitch=.24;acc=feedback=0
 }
+function enter(){start(host.campaign&&saved!=='complete'?saved:'')}
 function resume(){
- keys.clear();playing=true
+ keys.clear();playing=true;talk.mute(muted)
  if(!TEST_BUILD)canvas.requestPointerLock?.()?.catch(()=>{})
  $('main').hidden=true;$('#hud').hidden=false
  if(!muted)try{
-  audio??=new AudioContext();audio.resume()
+  audio??=host.audio();audio.resume()
+  talk.open(audio,voices)
   if(!cue){
    cue=villageAudio(audio)
    villageBeds(audio).then(update=>{beds=update;update(mixAt(state))}).catch(console.error)
@@ -137,6 +152,7 @@ function menu(mode){
   start(saved);resume()
  })
  option(mode==='title'?'Enter the hall':'Restart hall',()=>{save('');start();resume()})
+ host.options(option,mode)
 }
 function steer(){
  const r=+keys.has('KeyD')-keys.has('KeyA'),f=+keys.has('KeyW')-keys.has('KeyS')
@@ -146,13 +162,15 @@ function tick(dt){
  if(!playing)return
  if(arrival){
   arrival-=dt
-  if(arrival<=0)menu('end')
+  if(arrival<=0){playing=false;if(!host.leave(view()))menu('end')}
   return
  }
  if(keys.has('ArrowRight')||keys.has('ArrowLeft'))state.p.lock=null
  if(state.p.lock)yaw+=delta(Math.PI-bearing(state.p,state.p.lock)-yaw)*(1-Math.exp(-dt*10))
  yaw+=(+keys.has('ArrowRight')-keys.has('ArrowLeft'))*dt*2.6
  steer()
+ const before=state.film||0
+ if(state.phase==='film'&&talk.skip(keys.has('Space'),dt))state.input('skip')
  state.tick(dt)
  if(!state.freeze){
   state.impact=Math.max(0,(state.impact||0)-dt)
@@ -174,12 +192,13 @@ function tick(dt){
 
  if((bedClock-=dt)<=0){
   bedClock=.08
-  if(beds)beds(mixAt(state))
+  if(beds)beds({...mixAt(state),voice:talk.speaking})
  }
- feedback-=dt;caption-=dt
- if(caption<=0)$('#caption').textContent=''
+ feedback-=dt
+ if(state.phase==='film')talk.film('CS03',before,state.film)
+ else talk.tick(dt)
  if(!p.hp)menu('death')
- else if(state.stage===4&&p.x>12&&p.z< -13&&!p.y&&!p.evade){arrival=1.7;p.run=0;save('complete')}
+ else if(state.stage===4&&passed(4,p)&&host.open()){arrival=host.campaign?.001:1.7;if(!host.campaign)p.run=0;save('complete')}
 }
 function draw(dt){
  const {p,time}=state
@@ -203,7 +222,7 @@ function draw(dt){
  camera.position.copy(target).addScaledVector(ray,Math.max(.32,arm-.06))
  camera.lookAt(target)
  p.floor=h
- hero(p,dt,time);guards(state,dt,camera);details(state,camera,dt);companion(state,dt,camera,false)
+ hero(p,dt,time);guards(state,dt,camera);guests(state,dt,camera);details(state,camera,dt);companion(state,dt,camera,false)
  const a=p.attack
  if(a&&a.t>=a.contact*.36&&a.t<a.contact+.105){
   edgeMesh.localToWorld(base.set(0,.38,0));edgeMesh.localToWorld(tip.set(0,1.6,0))
@@ -216,7 +235,7 @@ function draw(dt){
  $('#hint b').style.transform='rotate('+(Math.atan2(goal.x-p.x,p.z-goal.z)-yaw)+'rad)'
  $('#hint span').textContent=state.stage>=3?'Reach the sanctuary':'Defeat the Captain'
  const enemy=goal.hp?goal:null
- const bar=enemy?(enemy.boss?'THE CAPTAIN':'ELITE KNIGHT')+'<i style="width:'+100*enemy.hp/enemy.max+'%"></i>':''
+ const bar=enemy?(nameOf(enemy)||(enemy.boss?'THE CAPTAIN':'ELITE KNIGHT'))+'<i style="width:'+100*enemy.hp/enemy.max+'%"></i>':''
  $('#skills').textContent=(state.bond?'E  Wolf Dash  '+(p.wolfCD?p.wolfCD.toFixed(1):'◆')+'     ·     ':'')+'R  Eclipse  '+(p.power?'◆':p.meter+'%')
  if(bar!==lastBar){$('#hunt').innerHTML=bar;lastBar=bar}
  const life=`Zafu<small>${p.hp} / ${p.maxHp} HP</small><i style="--fill:${100*p.hp/p.maxHp}%"></i><i style="--fill:${Math.round(p.energy)}%"></i>`
@@ -224,7 +243,6 @@ function draw(dt){
  const film=state.phase==='film',t=state.film
  document.body.classList.toggle('film',film&&playing)
  $('#foot').hidden=state.phase!=='play';$('#skills').hidden=state.phase!=='play'
- if(film)$('#caption').textContent=t<1?'':t<6?'Captain  ·  You still think I took her?':t<11?'Captain  ·  I opened the cage.':t<17?'Captain  ·  You tore through the village.':t<23?'Zafu  ·  Those tracks… they were mine.':t<31?'Lyra  ·  Take it out of him. Give it to me.':t<37?'Captain  ·  Then give me your hand.':''
  if(feedback<=0)$('#status').textContent=state.phase!=='play'?'':state.echo?.wind?'Dodge the echo':enemy?.boss&&enemy.recover?'Counter now':session?'Session only':''
  renderer.render(scene,camera)
 }
@@ -238,7 +256,7 @@ window.onkeydown=e=>{
   if(e.code==='Tab')e.preventDefault()
   if(arrival)return
   keys.add(e.code);steer()
-  if(e.code==='KeyM'){muted=!muted;if(muted)audio?.suspend();else if(audio)audio.resume();else resume()}
+  if(e.code==='KeyM'){muted=host.muted=!muted;talk.mute(muted);if(muted)audio?.suspend();else if(audio)audio.resume();else resume()}
   if(controls[e.code])state.input(controls[e.code])
  }
 }
@@ -256,32 +274,58 @@ function frame(now){
   const dt=clamp(elapsed,.001,.066)
   acc+=dt
   while(acc>=step){tick(step);acc-=step}
-  draw(dt)
+  // Changing the resolution clears the canvas, so it comes before drawing.
   slow=elapsed>.039?slow+1:Math.max(0,slow-1)
-  if(slow>=18&&quality===1){quality=.75;resize()}
+  if(slow>=18&&quality===1){quality=host.quality=.75;resize()}
+  draw(dt)
  }
- requestAnimationFrame(frame)
+ host.frame(frame)
 }
 async function init(){
  const parse=unpack
- const [level,player,blade,squad]=await Promise.all([hall(scene,shade),parse(heroData),parse(crystalData),mirrorCast(scene,shadow)])
+ const [level,player,blade,[squad,film]]=await Promise.all([hall(scene,shade),parse(heroData),parse(crystalData),filmKit('relic').then(async get=>[await mirrorCast(scene,shadow,get),get])])
+ await breathe()
+ await Promise.all([threshold(scene,3,'start',shade),threshold(scene,4,'end',shade)])
+ await breathe()
  const [model,beast,cage,door]=await Promise.all([loadWolf(),parse(relics.beast),parse(relics.cage),parse(relics.door)])
  const mesh=(parent,g,color)=>{const o=new T.Mesh(g,new T.MeshBasicMaterial({color}));parent.add(o);return o}
+ await breathe()
  companion=await wolfArt(scene,mesh,shadow,model,-1)
+ await breathe()
  const lyra=await parse(lyraData)
+ await breathe()
  crescentSocket=player.scene.getObjectByName('Chest')
 
+ guests=await foeCast(scene,shadow)
  scene.traverse(o=>{if(o.isSkinnedMesh)o.castShadow=false})
+ await breathe()
  map=level;hero=bladePlayer(scene,player,blade,shadow);guards=squad;edgeMesh=scene.getObjectByName('Crystal Elemental Sword')
- details=betrayal(scene,player.scene,lyra.scene,edgeMesh,shadow,{beast,cage,door})
- start();draw(.016);menu('title')
- // Compile skinned guard materials before the first ambush.
- const units=scene.children.filter(o=>o.name.startsWith('District actor'))
- for(const o of units)o.visible=true
- renderer.compile(scene,camera)
- for(const o of units)o.visible=false
- if(TEST_BUILD)window.qa={aim,floor,scene,villageBeds,mixAt,get bedsReady(){return !!beds},get audioState(){return audio?.state},villageAudio,listen(fn){record=fn},start,resume,draw,tick,keys,camera,map,renderer,get state(){return state},get playing(){return playing},
+ await breathe()
+ details=betrayal(scene,player.scene,lyra.scene,edgeMesh,shadow,{beast,cage,door},film,squad.eyes)
+ enter();draw(.016);
+ await host.warm(scene,camera)
+ if(!host.campaign)menu('title')
+ if(TEST_BUILD)window.qa={voices:()=>talk.ready.length,aim,floor,scene,villageBeds,mixAt,get bedsReady(){return !!beds},get audioState(){return audio?.state},villageAudio,listen(fn){record=fn},start,resume,draw,tick,keys,camera,map,renderer,get state(){return state},get playing(){return playing},
   freeze(v){frozen=v},face(a){yaw=a}}
- requestAnimationFrame(frame)
+ host.frame(frame)
 }
-init().catch(e=>{$('p').textContent='Unable to load the hall.';throw e})
+const ready=init().catch(e=>{$('p').textContent='Unable to load the hall.';throw e})
+// Position and view, so a crossing can continue the same step in the next place.
+function view(){
+ const {p,wolf,lyra}=state,spot=o=>o&&{x:o.x,z:o.z}
+ return {...spot(p),calm:!state.foes.some(f=>f.hp),yaw,pitch,face:p.yaw,wolf:spot(wolf),lyra:spot(lyra)}
+}
+function stand({x,z,face,...o}){
+ Object.assign(state.p,{x,z,yaw:face});yaw=o.yaw;pitch=o.pitch
+ // Sound and picture settings may have changed since this place was built.
+ muted=host.muted
+ if(quality!==host.quality){quality=host.quality;resize()}
+ for(const k of ['wolf','lyra'])if(state[k]&&o[k])Object.assign(state[k],o[k],{yaw:face})
+}
+return {ready,scene,view,stand,enter,resume,menu,keys,get playing(){return playing},
+ stop(){
+  playing=false;keys.clear();audio?.close();audio=null
+  window.onkeydown=window.onkeyup=window.onmouseup=window.onblur=window.onresize=document.onpointerlockchange=null
+  canvas.onmousedown=canvas.onmousemove=canvas.oncontextmenu=null
+ }}
+}

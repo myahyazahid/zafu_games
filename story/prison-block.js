@@ -1,4 +1,3 @@
-import {Reflector} from 'three/addons/objects/Reflector.js'
 import * as T from 'three'
 import {precinct} from './ruin-precinct.js'
 import {width,cover} from './prison-route.mjs'
@@ -83,7 +82,6 @@ export async function prison(scene,shade){
   for(let z=111;z>=-45;z-=6)bay(0,z,width(z),z< -10)
   for(let z=-45;z<=-15;z+=6)bay(22,z,4,true)
   for(const [x,z,r] of cover)column(x,0,z,r,7.91)
-  block(0,4,114.27,13,8,.72,dusk)
   for(const z of [84,54,18,-12]){
    const r=width(z+1)
    for(const s of [-1,1]){
@@ -126,21 +124,20 @@ export async function prison(scene,shade){
    if(i%2)torch(X,0,-53)
   }
   block(-4.6,3.5,-51,1,7,6,dusk);block(26.4,3.5,-51,1,7,6,dusk)
-  block(22,3,-10,8,7,2,dusk)
   for(const s of [-1,1]){
-   column(22+s*1.86,0,-11.29,.26,4.3)
-   if(s>0)for(const radius of [1.74,1.61])add(ring,paint,s>0?brass:steel,22,1.87,-11.19,radius,radius,.75)
+   column(22+s*3.42,0,-11.6,.26,5.2)
+   if(s>0)for(const radius of [2.95,2.78])add(ring,paint,brass,22,2.35,-11.62,radius,radius,.9)
    for(let i=0;i<9;i++){
     const a=i*PI/9
-    add(thorn,paint,brass,22+1.81*s*cos(a),1.87+1.81*s*sin(a),-11.21,.069,.184,.075,a-PI/2)
+    add(thorn,paint,brass,22+3.08*s*cos(a),2.35+3.08*s*sin(a),-11.62,.069,.184,.075,a-PI/2)
    }
   }
-  for(const s of [-1,1])torch(22+s*2.1,0,-12.4)
+  for(const s of [-1,1])torch(22+s*3.3,0,-12.7)
  })
  // A soft pool under each brazier and broken bars of cold light on the flagstones.
- const mirror=new Reflector(new T.CircleGeometry(1.6,48),{textureWidth:384,textureHeight:216,multisample:0,color:0x6689ad,clipBias:.002})
- mirror.position.set(22,1.87,-11.13);mirror.rotation.y=PI;mirror.visible=false
- scene.add(mirror)
+ // The great mirror has no glass. A thin sheet of light marks where the reflections begin.
+ const sheen=new T.Mesh(new T.CircleGeometry(2.72,48),new T.MeshBasicMaterial({map:shade,color:0x7fc4ff,transparent:true,opacity:.3,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
+ sheen.position.set(22,2.35,-11.55);scene.add(sheen)
  const lit=new T.Group();scene.add(lit)
  const poolMat=new T.MeshBasicMaterial({map:shade,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0xff7525,opacity:.44})
  const shaftMat=poolMat.clone();shaftMat.color.setHex(0x6cc7ff);shaftMat.opacity=.19;shaftMat.side=T.DoubleSide
@@ -152,9 +149,9 @@ export async function prison(scene,shade){
   if(z<0||z%12===3)continue
   for(let k=-1;k<2;k++){
    const beam=new T.Mesh(pane,shaftMat)
-   beam.rotation.z=.65;beam.position.set(-2.1+k*.51,3.45,z-.5)
+   beam.name='Light shaft';beam.rotation.z=.65;beam.position.set(-2.1+k*.51,3.45,z-.5)
    beam.scale.set(k===0?1.6:.69,10,1);lit.add(beam)
-   const slat=new T.Mesh(pane,shaftMat);slat.rotation.order='YXZ'
+   const slat=new T.Mesh(pane,shaftMat);slat.name='Light shaft';slat.rotation.order='YXZ'
    slat.rotation.set(-PI*.5,.51,0)
    slat.position.set(.06+k*.63,.02,z-.5);slat.scale.set(.54,5.43,1)
    lit.add(slat)
@@ -165,7 +162,7 @@ export async function prison(scene,shade){
  pool.position.set(-.7,2.3,8.85);scene.add(flame,blue,pool)
  return (s,sun)=>{
   draw(s,sun)
-  mirror.visible=s.stage===4&&s.p.x>18&&s.p.z> -30
+  sheen.material.opacity=.3*T.MathUtils.smoothstep(abs(s.p.z+11.55),1,7)
   for(const m of lit.children)m.visible=abs(m.position.z-s.p.z)<28&&s.p.x<12
   const {p,time}=s,c=p.x>14?22:0
   flame.position.set(c+3,1.7,p.z-2);flame.intensity=8+sin(time*11)

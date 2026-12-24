@@ -1,4 +1,6 @@
 import {battle,enemy,bearing,distance,delta,move} from './blade-combat.mjs'
+import {company,turns} from './foes.mjs'
+import {arriving,leaving,spawn,target} from './threshold-route.mjs'
 const {min,max,abs,hypot,sin,cos,PI}=Math
 const clamp=(v,a,b)=>min(b,max(a,v))
 export const cover=[[-3.9,98,.89],[3.9,90,.89],[-4,74,.92],[4,65,.92],[-4.9,42,1],[4.9,33,1]]
@@ -9,12 +11,12 @@ export const near=s=>s.stage===3&&distance(s.p,cell)<2.35&&!s.p.y&&!s.p.evade&&!
 export function clear(x,z,r=0){
  const lane=z<114-r&&z> -54+r&&abs(x)<width(z)-r
  const turn=z> -54+r&&z< -46-r&&x>0&&x<26-r
- const stair=x>18+r&&x<26-r&&z> -54+r&&z< -9-r
+ const stair=x>18+r&&x<26-r&&z> -54+r&&z< -11.2-r
  if(x<12&&([84,54,18,-12].some(k=>abs(z-k)<.58+r&&abs(x)>2.34-r)||abs(z-12)<.3+r&&abs(x)>1.33-r||abs(z-7.1)<.38+r&&x>1.28-r))return false
- return (lane||turn||stair)&&!cover.some(([X,Z,R])=>hypot(x-X,z-Z)<R+r)
+ return arriving(2,x,z,r)||leaving(3,x,z,r)||(lane||turn||stair)&&!cover.some(([X,Z,R])=>hypot(x-X,z-Z)<R+r)
 }
 function visible(p,f){
- if(!f||f.hidden||abs(f.z-p.z)>20||p.x>10)return false
+ if(!f||f.hidden||f.arrive||abs(f.z-p.z)>20||p.x>10)return false
  const n=Math.ceil(distance(p,f)*3)
  for(let i=1;i<n;i++)if(!clear(p.x+(f.x-p.x)*i/n,p.z+(f.z-p.z)*i/n,.04))return false
  return true
@@ -22,14 +24,14 @@ function visible(p,f){
 export function aim(s){
  const {p}=s
  if(s.stage===4){
-  if(p.x>20||p.x>18&&p.z> -46)return {x:22,z:-10}
+  if(p.x>20||p.x>18&&p.z> -46)return target(3)
   if(p.z< -48||p.x>5)return {x:22,z:-50}
   return {x:0,z:-51}
  }
  return p.lock||s.foes.filter(f=>f.hp).sort((a,b)=>distance(p,a)-distance(p,b))[0]||cell
 }
 export function journey(emit,checkpoint=''){
- let s
+ let s,guests,queue
  const blank={hidden:true,hp:0,dead:2}
  function constrain(a,angle,d){
   const r=a.r||.35,ox=a.x-d*sin(angle),oz=a.z-d*cos(angle)
@@ -96,30 +98,35 @@ export function journey(emit,checkpoint=''){
   }
  }
 
+ const waves=[[
+  {role:'stalker',x:-1,z:92,hp:151,slot:0,cd:.38,at:103,turn:.88,say:'whistle'},
+  {breed:'sentinel',type:'stand',at:97}
+ ],[
+  {role:'stalker',x:2.5,z:63,hp:180,slot:0,cd:.22,at:73,gap:0,say:'pair'},
+  {role:'raider',x:-2.4,z:58,hp:190,slot:1,cd:.66,at:73},
+  {breed:'minotaur',type:'run',at:73,from:{x:0,z:56.4},to:{x:0,z:61.5},pace:7}
+ ],[
+  {role:'raider',x:0,z:33,hp:610,slot:2,cd:.38,at:45,say:'axe'}
+ ]]
  function advance(dt,spawn){
   const {p,foes}=s
+  guests.tick(dt)
   function add(role,x,z,hp,slot,cd){
    const f=spawn(role,x,z,hp,cd)
    f.constrain=constrain;f.slot=slot;s.cast[slot]=f
    if(slot===2){f.r=.87;f.boss=true;f.enraged=true}
    return f
   }
-  if(s.stage<3&&!foes.length&&p.z<[103,73,45][s.stage]){
-   if(s.stage===0){
-    const guard=add('stalker',-1,92,151,0,.38)
-    guard.yaw=Math.PI;guard.turn=.88;emit('whistle',p)
-   }else if(s.stage===1){
-    add('stalker',2.5,63,180,0,.22)
-    add('raider',-2.4,58,190,1,.66)
-    emit('pair',p)
-   }else{
-    add('raider',0,33,610,2,.38)
-    emit('axe',p)
-   }
-  }
-  if(foes.length&&foes.every(f=>!f.hp&&f.dead>1)){
-   foes.length=0;s.cast=[blank,blank,blank];s.stage++
-   p.hp=min(100,p.hp+30);p.lock=null
+  if(s.stage<3)queue.tick(dt,s,e=>{
+   if(e.breed)return guests.bring(e)
+   const f=add(e.role,e.x,e.z,e.hp,e.slot,e.cd)
+   if(e.turn){f.yaw=Math.PI;f.turn=e.turn}
+   if(e.say)emit(e.say,p)
+   return f
+  })
+  if(queue.done&&foes.length&&foes.every(f=>!f.hp&&f.dead>1)){
+   foes.length=0;s.cast=[blank,blank,blank];s.stage++;queue=turns(waves[s.stage]||[])
+   p.hp=min(p.maxHp,p.hp+30);p.lock=null
    emit(['','block','yard','clearCell'][s.stage],p)
   }
   ally(dt)
@@ -135,7 +142,8 @@ export function journey(emit,checkpoint=''){
    if(distance(l,p)>6.4)Object.assign(l,clear(target.x,target.z,.4)?target:{x:p.x,z:p.z})
   }
  }
- function entrance(f,dt){
+ function entrance(f,dt,resolve){
+  if(guests.act(f,dt,resolve))return true
   if(f.turn>0){
    f.turn-=dt;f.yaw+=delta(bearing(f,s.p)-f.yaw)*dt*5
    return true
@@ -149,9 +157,12 @@ export function journey(emit,checkpoint=''){
  s=battle('hunt',emit,{units:[],gallery:false,prison:true,forest:true,constrain,advance,entrance,visible,deflect,dash,awake:()=>true})
  const {p,input,tick}=s
  s.stage=max(0,['','Cell Block','Axe Hall','Lyra','Ancient Corridor'].indexOf(checkpoint))
+ guests=company(s,emit,{constrain,clear:(x,z,r)=>clear(x,z,r)&&z>([80,55,19][s.stage]||0)+r})
+ queue=turns(waves[s.stage]||[])
+ if(!s.stage)guests.rest('sentinel',-4.6,88.4,1.35,'stand')
  s.cast=[blank,blank,blank];s.phase='play';s.leading=s.bond=true;p.unbound=false
  s.free=s.mark=s.stage===4;s.pendant=s.free?'lyra':'zafu';s.film=s.free?25:0;s.action=s.free?2.8:0
- Object.assign(p,{x:0,z:[108,78,51,13,4][s.stage]})
+ Object.assign(p,{x:0,z:[spawn(2).z,78,51,13,4][s.stage],hp:250,maxHp:250})
  s.wolf=Object.assign(enemy(1.65,p.z+.45,0,true),{role:'wolf',yaw:PI,cd:0,r:.42,recover:0,rush:0,constrain})
  s.lyra={...cell,yaw:0,walk:false,r:.29,constrain}
  if(s.free)Object.assign(s.lyra,{x:-1.3,z:5,yaw:PI})

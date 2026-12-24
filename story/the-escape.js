@@ -2,19 +2,30 @@ import {villageBeds} from './village-beds.js'
 import {edge,sparks} from './village-effects.js'
 import {villageAudio} from './village-samples.js'
 import * as T from 'three'
+import {filmKit} from './film-kit.js'
+import {homecoming} from './escape-ridge.js'
+import {breathe} from './pace.js'
+import {dialogue} from './dialogue.js'
+import {filmSound,filmSounds} from './film-sounds.js'
+import {threshold} from './threshold.js'
 import {journey,edge as lip,center,width,arches,half,gaps,near,aim} from './escape-route.mjs'
 import {causeway} from './escape-span.js'
-import {epilogue} from './escape-ending.js'
+import {epilogue,homeward} from './escape-ending.js'
 import {wolfArt} from './blade-wolf.js'
 import {loadWolf} from './wolf.js'
 import {bladePlayer} from './blade-art.js'
 import {unpack} from './village-cast.js'
 import {bearing,delta} from './blade-combat.mjs'
+import {foeCast} from './foe-cast.js'
+import {foeCue,nameOf} from './foes.mjs'
+// One mounted chapter. The host owns the page, renderer, audio device, save slot and
+// what follows the exit, so the same code runs alone (solo.js) and in campaign.js.
+export default function chapter(host){
 const clamp=T.MathUtils.clamp
-const $=s=>document.querySelector(s),canvas=$('canvas'),scene=new T.Scene()
+const $=s=>(host.page||document).querySelector(s),canvas=host.renderer.domElement,scene=new T.Scene()
 const camera=new T.PerspectiveCamera(51,16/9,.045,100)
-const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'})
-let quality=1
+const renderer=host.renderer
+let quality=host.quality
 function resize(){
  const k=Math.min(1280/innerWidth,720/innerHeight,1)*quality
  renderer.setSize(innerWidth*k,innerHeight*k,false)
@@ -45,7 +56,7 @@ function shadow(){
  const mesh=new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:shade,transparent:true,depthWrite:false,color:0x100c20,opacity:.75}))
  mesh.rotation.x=-Math.PI/2;scene.add(mesh);return mesh
 }
-let lastBar,lastLife,map,state,hero,playing=false,frozen=false,yaw=0,pitch=.24,acc=0,feedback=0,muted=false,audio
+let settle=0,lastBar,lastLife,map,state,hero,guests,playing=false,frozen=false,yaw=0,pitch=.24,acc=0,feedback=0,muted=host.muted,audio
 const keys=new Set(),step=1/120
 const fx=sparks(scene),trail=edge(scene,0x2fe7ff),base=new T.Vector3(),tip=new T.Vector3()
 let cue,edgeMesh,record,beds,bedClock=0
@@ -61,17 +72,18 @@ function mixAt(s){
  return {forest:(.06+.58*day)*fade,fire:.44*(1-day)*fade,village:(.91-.58*day)*fade,threat:+s.foes.some(f=>f.hp&&f.wind)}
 }
 function event(name,obj,i,source){
+ if(foeCue(name,obj,sound))return
  if(name==='save'){save(i);say(i+'  ·  Checkpoint');return}
  if(name==='land'||name==='ambush'){sound(name==='land'?'slam':'dash');state.impact=.1;return}
  if(name==='falling'){sound('fall');return}
- if(name==='slip'){say('Lyra  ·  Zafu!');sound('slam',true);return}
- if(name==='pull'){keys.clear();say('Zafu  ·  This time, take my hand.');return}
+ if(name==='slip'){say('[The stone breaks under Lyra.]');sound('slam',true);return}
+ if(name==='pull'){keys.clear();talk.say('V05-P22-1');return}
  if(name==='rescued'){save('Together');keys.clear();yaw=0;pitch=.24;sound('bind');return}
  if(name==='complete'){
   if(!completed){completed=true;save('complete')}
   keys.clear();return
  }
- if(name==='credits'){menu('credits');return}
+ if(name==='credits'){talk.clear();menu('credits');return}
  if(name==='whistle'){if(audio&&!muted)whistle(audio,i);return}
  if(name==='rush'||name==='assist'){sound('dash');fx.burst('parry',obj,state.p);return}
  if(name==='cut'||name==='hurt')sound('voice',{role:'zafu',action:name==='hurt'?'hit':i===4?'heavy':'attack'})
@@ -87,31 +99,34 @@ function event(name,obj,i,source){
  sound(name,false)
 }
 const checkpointKey='zafu.chapter.v5.escape.1'
-let saved='',session=false,caption=0,screen='',completed=false
+let saved='',session=false,screen='',completed=false
 try{
- const record=localStorage.getItem(checkpointKey)
+ const record=host.store.getItem(checkpointKey)
  if(arches.some(([key])=>key===record)||record==='complete')saved=record
  completed=record==='complete'
 }catch{session=true}
 function save(route){
  if(route===saved)return
  saved=route
- try{localStorage.setItem(checkpointKey,route)}catch{session=true}
+ try{host.store.setItem(checkpointKey,route)}catch{session=true}
 }
-function say(text){
- $('#caption').textContent=text;caption=2.38
-}
+// Voices, captions and film cues. Spoken lines are listed in film-lines.json.
+const voices=['V05-P22-1','V05-P23-1','V05-P23-2']
+const talk=dialogue($('#caption'),(name,heavy)=>filmSounds.includes(name)?audio&&!muted&&filmSound(audio,name):sound(name,heavy))
+const say=talk.note
 function start(checkpoint=''){
- caption=0;$('#caption').textContent=''
+ talk.clear()
  bedClock=0;trail(-1);fx.draw(1)
  state=journey(event,checkpoint);yaw=0;pitch=.24;acc=feedback=0
 }
+function enter(){start(host.campaign&&saved!=='complete'?saved:'')}
 function resume(){
- screen='';keys.clear();playing=true
+ screen='';keys.clear();playing=true;talk.mute(muted)
  if(!TEST_BUILD)canvas.requestPointerLock?.()?.catch(()=>{})
  $('main').hidden=true;$('#hud').hidden=false
  if(!muted)try{
-  audio??=new AudioContext();audio.resume()
+  audio??=host.audio();audio.resume()
+  talk.open(audio,voices)
   if(!cue){
    cue=villageAudio(audio)
    villageBeds(audio).then(update=>{beds=update;update(mixAt(state))}).catch(console.error)
@@ -119,6 +134,7 @@ function resume(){
  }catch{}
 }
 function menu(mode){
+ if(mode==='title'&&host.title()){playing=false;return}
  screen=mode;playing=false;document.exitPointerLock?.();keys.clear()
  state.p.held=false;audio?.suspend()
  document.body.classList.remove('film','rescue')
@@ -146,6 +162,8 @@ function tick(dt){
  if(state.p.lock)yaw+=delta(Math.PI-bearing(state.p,state.p.lock)-yaw)*(1-Math.exp(-dt*10))
  yaw+=(+keys.has('ArrowRight')-keys.has('ArrowLeft'))*dt*2.6
  steer()
+ const before=state.film||0
+ if(state.phase==='film'&&talk.skip(keys.has('Space'),dt))state.input('skip')
  state.tick(dt)
  if(!state.freeze){
   state.impact=Math.max(0,(state.impact||0)-dt)
@@ -166,10 +184,11 @@ function tick(dt){
 
  if((bedClock-=dt)<=0){
   bedClock=.08
-  if(beds)beds(mixAt(state))
+  if(beds)beds({...mixAt(state),voice:talk.speaking})
  }
- feedback-=dt;caption-=dt
- if(caption<=0)$('#caption').textContent=''
+ feedback-=dt
+ if(state.phase==='film')talk.film('CS05',before,state.film)
+ else talk.tick(dt)
  if(!p.hp||state.result==='Fall')menu('death')
 }
 function draw(dt){
@@ -177,13 +196,16 @@ function draw(dt){
  const day=1-T.MathUtils.smoothstep(p.z,16,125)
  scene.fog.color.setHex(0x342342).lerp(new T.Color(0xffc782),day)
  scene.background.copy(scene.fog.color)
- scene.fog.density=.043-.018*day
+ scene.fog.density=state.phase==='film'?.011:.043-.018*day
  fill.intensity=1.26+.55*day;sun.intensity=1.89+.43*day;rim.intensity=1.31
  bounce.position.set(p.x+.8,2.3,p.z+1.36)
  map(state,sun)
- const target=new T.Vector3(p.x+.38*Math.cos(yaw),1.46+p.y*.52,p.z+.38*Math.sin(yaw))
- const ray=new T.Vector3(-Math.sin(yaw),Math.tan(pitch+.073),Math.cos(yaw)).normalize()
- let arm=5.26
+ // Coming from the sanctuary, the camera eases in from the wider view used there.
+ settle=Math.max(0,settle-dt*.7)
+ const wide=settle*settle*(3-2*settle)
+ const target=new T.Vector3(p.x+.38*Math.cos(yaw),1.46+.39*wide+p.y*.52,p.z+.38*Math.sin(yaw))
+ const ray=new T.Vector3(-Math.sin(yaw),Math.tan(pitch+.073*(1-wide)),Math.cos(yaw)).normalize()
+ let arm=5.26+.96*wide
  for(let d=.2;d<arm;d+=.15){
   const z=target.z+ray.z*d,x=target.x+ray.x*d
   if(Math.abs(x-center(z))>width(z)+.08){arm=Math.max(.84,d-.24);break}
@@ -194,11 +216,11 @@ function draw(dt){
  if(phase==='slip'){camera.position.set(-2.48,1.71,lip+2.64);camera.lookAt(0,.1,lip)}
  p.floor=state.drop||0
  if(phase==='film'){
-  const u=T.MathUtils.smoothstep(t,0,10)
-  p.x=T.MathUtils.lerp(state.end.x,-.59,u);p.z=T.MathUtils.lerp(state.end.z,3.78,u)
-  p.run=t<9.78?3:0;p.yaw=Math.PI
+  const [me]=homeward(state,t)
+  p.x=T.MathUtils.lerp(me.x,-.59,me.done);p.z=T.MathUtils.lerp(me.z,3.62,me.done)
+  p.run=0;p.yaw=me.yaw
  }
- hero(p,dt,time);details(state,camera,dt);companion(state,dt,camera)
+ hero(p,dt,time);details(state,camera,dt);companion(state,dt,camera);guests(state,dt,camera)
  const a=p.attack
  if(a&&a.t>=a.contact*.36&&a.t<a.contact+.105){
   edgeMesh.localToWorld(base.set(0,.38,0));edgeMesh.localToWorld(tip.set(0,1.6,0))
@@ -206,11 +228,11 @@ function draw(dt){
  }else trail(dt)
  fx.draw(dt)
  const goal=aim(state)
- const f=state.foes.find(o=>o.hp&&!o.entering&&Math.hypot(o.x-p.x,o.z-p.z)<10)
+ const f=state.foes.find(o=>o.hp&&!o.entering&&!o.arrive&&Math.hypot(o.x-p.x,o.z-p.z)<10)
  $('#zone').textContent=state.rescued?'THE RIDGE':arches[state.index][0].toUpperCase()
  $('#hint b').style.transform='rotate('+(Math.atan2(goal.x-p.x,p.z-goal.z)-yaw)+'rad)'
  $('#hint span').textContent=phase==='slip'?'Reach Lyra':state.rescued?'Return to the ridge':'Get Lyra out'
- const bar=f?'PURSUING SHADOW<i style="width:'+100*f.hp/f.max+'%"></i>':''
+ const bar=f?(nameOf(f)||'PURSUING SHADOW')+'<i style="width:'+100*f.hp/f.max+'%"></i>':''
  const d=gaps.map(z=>p.z-z).find(d=>d>=1.45&&d<12)
  const side=half(p.z-8)||half(p.z)
  $('#skills').textContent=near(state)?'F   Pull Lyra up':phase==='slip'?'Move to the broken edge':d?d<3.78?'Space   Jump now':'C   Sprint to the gold lip':side?side<0?'Keep right':'Keep left':f?.wind?'Dodge or parry':state.rescued?'Follow the dawn':'E  Wolf Dash  '+(p.wolfCD?p.wolfCD.toFixed(1):'◆')+'     ·     R  Eclipse  '+(p.power?'◆':p.meter+'%')
@@ -220,7 +242,6 @@ function draw(dt){
  const film=phase==='film'
  document.body.classList.toggle('film',film&&playing)
  document.body.classList.toggle('rescue',phase==='pull'&&playing)
- if(film)$('#caption').textContent=t<17.65?'':t<19.6?'[Two short whistles]':t<22?'':t<26?'Zafu  ·  I have to tell them what I did.':t<31?'Lyra  ·  We’ll tell them together.':''
  $('#shade').style.opacity=playing?film?T.MathUtils.smoothstep(t,35.68,35.8):phase==='fall'?T.MathUtils.smoothstep(state.clock,.18,.7):0:0
  $('#epilogue').style.opacity=film&&playing?T.MathUtils.smoothstep(t,36,37.1):0
  if(feedback<=0)$('#status').textContent=session?'Session only':''
@@ -239,7 +260,7 @@ window.onkeydown=e=>{
   if(e.code==='Tab')e.preventDefault()
 
   keys.add(e.code);steer()
-  if(e.code==='KeyM'){muted=!muted;if(muted)audio?.suspend();else if(audio)audio.resume();else resume()}
+  if(e.code==='KeyM'){muted=host.muted=!muted;talk.mute(muted);if(muted)audio?.suspend();else if(audio)audio.resume();else resume()}
   if(controls[e.code])state.input(controls[e.code])
  }
 }
@@ -257,17 +278,21 @@ function frame(now){
   const dt=clamp(elapsed,.001,.066)
   acc+=dt
   while(acc>=step){tick(step);acc-=step}
-  draw(dt)
+  // Changing the resolution clears the canvas, so it comes before drawing.
   slow=elapsed>.039?slow+1:Math.max(0,slow-1)
-  if(slow>=18&&quality===1){quality=.75;resize()}
+  if(slow>=18&&quality===1){quality=host.quality=.75;resize()}
+  draw(dt)
  }
- requestAnimationFrame(frame)
+ host.frame(frame)
 }
 async function init(){
  const parse=unpack
  const [level,player,blade,model]=await Promise.all([causeway(scene,shade),parse(heroData),parse(crystalData),loadWolf()])
+ await breathe()
+ await threshold(scene,5,'start',shade)
  const mesh=(parent,g,color)=>{const o=new T.Mesh(g,new T.MeshBasicMaterial({color}));parent.add(o);return o}
  const ally={}
+ await breathe()
  const wolves=await Promise.all([-1,0,1].map(slot=>wolfArt(scene,mesh,shadow,model,slot)))
  // Separate spectral fur from the bronze bridge without another dynamic light.
  for(const wolf of scene.getObjectsByProperty('name','Wolf').slice(1)){
@@ -296,21 +321,50 @@ async function init(){
   const dark={time:s.time,p:s.p,foes:s.foes,phase:s.phase,bond:false}
   wolves[1](dark,dt,camera,false);wolves[2](dark,dt,camera,false)
  }
+ await breathe()
  const lyra=await parse(lyraData)
+ await breathe()
  map=level;hero=bladePlayer(scene,player,blade,shadow);edgeMesh=scene.getObjectByName('Crystal Elemental Sword')
- details=epilogue(scene,shadow,player.scene,lyra.scene,edgeMesh)
+ await breathe()
+ const kit=await filmKit('road','relic','hill')
+ await breathe()
+ const home=homecoming(scene,kit)
+ await breathe()
+ details=epilogue(scene,shadow,player.scene,lyra.scene,edgeMesh,kit,home)
+ guests=await foeCast(scene,shadow)
  scene.traverse(o=>{if(o.isSkinnedMesh)o.castShadow=false})
- start();draw(.016);menu('title')
- renderer.compile(scene,camera)
- if(TEST_BUILD)window.qa={near,aim,scene,villageBeds,mixAt,get bedsReady(){return !!beds},get audioState(){return audio?.state},villageAudio,listen(fn){record=fn},start,resume,draw,tick,keys,camera,map,renderer,get state(){return state},get playing(){return playing},
+ enter();draw(.016);
+ await host.warm(scene,camera)
+ if(!host.campaign)menu('title')
+ if(TEST_BUILD)window.qa={voices:()=>talk.ready.length,near,aim,scene,villageBeds,mixAt,get bedsReady(){return !!beds},get audioState(){return audio?.state},villageAudio,listen(fn){record=fn},start,resume,draw,tick,keys,camera,map,renderer,get state(){return state},get playing(){return playing},
   freeze(v){frozen=v},face(a){yaw=a}}
- requestAnimationFrame(frame)
+ host.frame(frame)
 }
-init().catch(e=>{$('p').textContent='Unable to load the span.';throw e})
+const ready=init().catch(e=>{$('p').textContent='Unable to load the span.';throw e})
+// Position and view, so a crossing can continue the same step in the next place.
+function view(){
+ const {p,wolf,lyra}=state,spot=o=>o&&{x:o.x,z:o.z}
+ return {...spot(p),calm:!state.foes.some(f=>f.hp),yaw,pitch,face:p.yaw,wolf:spot(wolf),lyra:spot(lyra)}
+}
+function stand({x,z,face,...o}){
+ Object.assign(state.p,{x,z,yaw:face});yaw=o.yaw;pitch=o.pitch
+ // Sound and picture settings may have changed since this place was built.
+ muted=host.muted
+ if(quality!==host.quality){quality=host.quality;resize()}
+ for(const k of ['wolf','lyra'])if(state[k]&&o[k])Object.assign(state[k],o[k],{yaw:face})
+ settle=1
+}
+return {ready,scene,view,stand,enter,resume,menu,keys,get playing(){return playing},
+ stop(){
+  playing=false;keys.clear();audio?.close();audio=null
+  window.onkeydown=window.onkeyup=window.onmouseup=window.onblur=window.onresize=document.onpointerlockchange=null
+  canvas.onmousedown=canvas.onmousemove=canvas.oncontextmenu=null
+ }}
 // Reuse the two existing Silent Village calls on the G07 ending clock.
 function whistle(audio,beat){
   const now=audio.currentTime,o=audio.createOscillator(),g=audio.createGain()
   o.frequency.setValueAtTime(950,now);o.frequency.linearRampToValueAtTime(beat===2?1150:1280,now+.16)
   g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(.035,now+.04);g.gain.exponentialRampToValueAtTime(.0001,now+.21)
   o.connect(g).connect(audio.destination);o.start(now);o.stop(now+.23)
+}
 }

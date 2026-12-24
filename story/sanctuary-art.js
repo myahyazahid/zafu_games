@@ -24,32 +24,38 @@ export async function sanctuary(scene,shade){
   for(let i=0;i<16;i++){
    const a=i*PI/8,X=sin(a),Z=cos(a)
    if(i===8)continue
+   // The passage from the mirror hall opens here.
+   const door=i===0
    const at=(r,y,u=0)=>[X*r+u*Z,y,Z*r-u*X]
    const h=8+(i%2?0:3)
-   block(...at(13.96,1.4),5.86,2.84,.76,onyx,0,a)
-   block(...at(13.95,6.8),5.86,8,.68,slate,0,a)
-   for(const y of [.44,2.52,2.92,9.56,10.6])block(...at(13.53,y),5.52,.25,.68,bone,0,a)
-   for(const u of [-1.13,1.13]){
-    for(let n=0;n<9;n++){
-     const t=n*PI/8
-     block(...at(13.25,7.46+.9*sin(t),u+.9*cos(t)),.26,.36,.37,n%2?dusk:bone,t,a)
+   if(!door){
+    block(...at(13.96,1.4),5.86,2.84,.76,onyx,0,a)
+    block(...at(13.95,6.8),5.86,8,.68,slate,0,a)
+    for(const y of [.44,2.52,2.92,9.56,10.6])block(...at(13.53,y),5.52,.25,.68,bone,0,a)
+    for(const u of [-1.13,1.13]){
+     for(let n=0;n<9;n++){
+      const t=n*PI/8
+      block(...at(13.25,7.46+.9*sin(t),u+.9*cos(t)),.26,.36,.37,n%2?dusk:bone,t,a)
+     }
+     bar(...at(13.54,5.45,u),1.96,4.67,.21,0x211629,0,a)
+     for(const d of [-1,1]){
+      bar(...at(13.33,5.26,u+d*.82),.074,4.5,.12,trim,0,a)
+      bar(...at(13.31,8.12,u+d*.43),.11,1.94,.12,copper,d*.48,a)
+     }
+     for(let j=-1;j<2;j++)add(thorn,fire,j?0xbb5439:0xffb756,...at(13.29,5.55,u+j*.36),.062,j?1.24:1.96,.08,0,a)
+     add(ring,paint,copper,...at(13.23,7.46,u),.56,.56,.74,0,a)
     }
-    bar(...at(13.54,5.45,u),1.96,4.67,.21,0x211629,0,a)
-    for(const d of [-1,1]){
-     bar(...at(13.33,5.26,u+d*.82),.074,4.5,.12,trim,0,a)
-     bar(...at(13.31,8.12,u+d*.43),.11,1.94,.12,copper,d*.48,a)
-    }
-    for(let j=-1;j<2;j++)add(thorn,fire,j?0xbb5439:0xffb756,...at(13.29,5.55,u+j*.36),.062,j?1.24:1.96,.08,0,a)
-    add(ring,paint,copper,...at(13.23,7.46,u),.56,.56,.74,0,a)
    }
-   const x=12.99*sin(a+.19),z=12.99*cos(a+.19)
+   // Two pillars step aside to frame that passage.
+   const x=i===0?3.62:i===15?-3.62:12.99*sin(a+.19),z=i===0||i===15?12.5:12.99*cos(a+.19)
    column(x,0,z,.76,h,i%5===3)
    for(const y of [1,1.31,6.77,7.12,h-.25])add(drum,paint,copper,x,y,z,1.66,.18,1.66)
-   for(const d of [-1,1])block(...at(13.4,10,d*1.29),.62,5.4,.94,slate,d*.55,a)
+   if(!door)for(const d of [-1,1])block(...at(13.4,10,d*1.29),.62,5.4,.94,slate,d*.55,a)
    add(thorn,rock,bone,x,h+1.22,z,.8,2.2,.8)
    for(let j=0;j<16;j++){
     const q=.05+rng()*.29
-    add(stone,rock,j%3?slate:onyx,...at(12.02+rng(),q*.34,rng()*4-2),q,q*.8,q*1.36,rng(),a)
+    const spot=[12.02+rng(),q*.34,rng()*4-2],turn=rng()
+    if(!door)add(stone,rock,j%3?slate:onyx,...at(...spot),q,q*.8,q*1.36,turn,a)
    }
    if(i%2)torch(...at(11.91,0))
   }
@@ -70,7 +76,6 @@ export async function sanctuary(scene,shade){
   for(let i=0;i<4;i++){deck(0,0,-17-4*i,6.8,4);block(0,8,-17-4*i,8,.5,4,dusk)}
   arch(0,0,-21,3.26,4.24)
   for(const x of [-2.68,2.68])torch(x,0,-19.15)
-  block(0,4,-29,8,10,1,dusk)
   // Eclipsed oculus: dark glass, worn outer bezel and a broken solar crown.
   const disc=new T.CircleGeometry(1,80)
   add(disc,paint,0x0d0a19,0,9.55,-12.64,3.24,3.24,1)

@@ -1,11 +1,15 @@
-import motion from '../assets/characters/lyra/runtime/lyra-ual-v03.json'
 import * as T from 'three'
 import {makeFighter} from './blade-fighter.js'
 import {edge} from './village-effects.js'
+import {Line2} from 'three/addons/lines/Line2.js'
+import {LineGeometry} from 'three/addons/lines/LineGeometry.js'
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
+import {sister} from './sister.js'
+import {ink} from './film-kit.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 const {PI,sin,cos,max,min}=Math,V=T.Vector3,ease=T.MathUtils.smoothstep
-export function ritual(scene,shadow,shade,guardian,hook,lyra,hero){
- const group=new T.Group(),pivot=new T.Group(),base=shadow(),foot=shadow()
+export function ritual(scene,shadow,shade,guardian,hook,lyra,hero,get){
+ const group=new T.Group(),pivot=new T.Group(),base=shadow()
  group.add(pivot);scene.add(group)
  const {pose,body,bones}=makeFighter(guardian.scene,group,pivot)
  const weapon=hook.scene.getObjectByName('Blade').children[0]
@@ -17,11 +21,6 @@ export function ritual(scene,shadow,shade,guardian,hook,lyra,hero){
    #include <opaque_fragment>`)
  }
  pivot.add(weapon)
- const studs=[]
- for(let i=0;i<52;i++){
-  const a=i*PI/26
-  studs.push(new T.OctahedronGeometry(1).scale(.05,i%4?.092:.24,.054).rotateZ(-a).translate(1.77*sin(a),1.77*cos(a),0))
- }
  const embers=new T.InstancedMesh(new T.OctahedronGeometry(1),new T.MeshBasicMaterial({color:0xffcc65,depthWrite:false,blending:T.AdditiveBlending,transparent:true}),32)
  embers.frustumCulled=false
  pivot.add(embers)
@@ -62,26 +61,20 @@ export function ritual(scene,shadow,shade,guardian,hook,lyra,hero){
  }
  const fault=mesh(group,mergeGeometries(cracks),0xff7024)
  const seal=new T.Group();scene.add(seal)
- const rays=new T.Mesh(mergeGeometries(studs),new T.MeshStandardMaterial({color:0xb48c48,metalness:.65,roughness:.38,emissive:0x46200b}))
- seal.add(rays)
+ const emblem=get('sun');emblem.scale.setScalar(3.9);seal.add(emblem)
+ let gold;emblem.traverse(o=>{if(o.isMesh)gold=o.material=o.material.clone()});gold.emissive.setHex(0x6a3208);gold.emissiveIntensity=.9
  const pieces=[]
  for(let j=0;j<12;j++){
-  const arc=mesh(seal,new T.TorusGeometry(1.66,.065,7,9,PI/6-.032),0xdc8337)
+  const arc=new T.Mesh(new T.TorusGeometry(1.4,.12,7,9,PI/6-.032),gold);seal.add(arc)
   arc.rotation.z=j*PI/6;pieces.push(arc)
  }
- const ring=halo(seal,1.53,0xffb455)
  const lamp=new T.PointLight(0xff661e,18,6);scene.add(lamp)
- const ly=lyra.scene;scene.add(ly)
- ly.scale.setScalar(1.55);ly.position.set(-6.6,0,7.64);ly.rotation.y=2.49
- const bone=n=>ly.getObjectByName(n)
- const arm=bone('ArmL'),elbow=bone('ElbowL'),hand=new T.Object3D()
- const wrist=new T.Object3D();wrist.position.set(-.043,-.102,0);elbow.add(wrist);hand.position.set(-.05,-.201,0);elbow.add(hand)
- ly.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;o.material.side=T.DoubleSide}})
- const mark=glow(scene,0xff4e17,.47)
+ const L=sister(lyra.scene,scene,shadow,get),burn=ink(L,0)
+ const wrist=()=>point(L.arms[0][2]).lerp(point(L.arms[0][1]),.2)
+ const mark=glow(scene,0xff4e17,.27)
  const cord=Array.from({length:3},(_,j)=>{
-  const attr=new T.BufferAttribute(new Float32Array(46*3),3)
-  const thread=new T.Line(new T.BufferGeometry().setAttribute('position',attr),new T.LineBasicMaterial({color:j?0xff5840:0xffde92,transparent:true,opacity:j?.52:.86}))
-  thread.frustumCulled=false;scene.add(thread);return thread
+  const thread=new Line2(new LineGeometry(),new LineMaterial({color:j?0xff5840:0xffde92,worldUnits:true,linewidth:j?.007:.013,transparent:true,opacity:j?.52:.86,depthWrite:false,blending:T.AdditiveBlending}))
+  thread.frustumCulled=false;scene.add(thread);thread.points=new Float32Array(46*3);return thread
  })
  const pulse=halo(scene,1,0xffdc6c)
  const curse=new T.Group()
@@ -125,7 +118,7 @@ export function ritual(scene,shadow,shade,guardian,hook,lyra,hero){
   }else if(intro){
    const rise=1-ease(t,6.15,12.65)
    bones.Spine.rotateZ(-.46*rise)
-   bones.Head.rotateZ(-.36*rise)
+   bones.Head.rotateZ(-.36*(1-ease(t,6.4,8))+.62*ease(t,6.4,8)*(1-ease(t,13,16)))
    bones.ArmL.rotateZ(.46*rise)
   }else if((f.wind||f.swing)&&f.side==='L'){
    const drive=f.swing?ease(f.swing,.015,.28):ease(charge,.72,1)
@@ -178,33 +171,36 @@ export function ritual(scene,shadow,shade,guardian,hook,lyra,hero){
   // Lyra takes the left side of the escape span once the tether has snapped.
   const run=gone?ease(c,0,.52)*(1-ease(c,4.25,4.85)):0
   const distance=gone?Math.min(1,Math.max(0,c-.2)/4.38):0
-  ly.position.set(-6.6+4.92*ease(distance,0,.53),0,7.64-33*distance)
-  ly.rotation.y=2.49+.65*ease(distance,0,.53)
-  const frames=motion.Jog_Fwd_Loop
-  const sample=(distance*15.8%1)*frames.length,index=Math.floor(sample)
-  const channel=i=>T.MathUtils.lerp(frames[index][i],frames[(index+1)%frames.length][i],sample-index)*run
-  for(const [id,i] of [['L',1],['R',5]]){
-   bone('Thigh'+id).rotation.x=channel(i)*.86
-   bone('Knee'+id).rotation.x=channel(i+1)*.87
-   if(id==='R'){bone('ArmR').rotation.x=channel(7)*.8;bone('ElbowR').rotation.x=channel(8)*.74}
+  const at={x:-6.6+4.92*ease(distance,0,.53),z:7.64-33*distance,yaw:2.49+.65*ease(distance,0,.53)}
+  const lift=intro?1-ease(t,3,8):listen?ease(c,0,.6):phase==='opening'?1:vault?1-ease(c,0,1):0,heart=point(bones.Chest)
+  L.follow(at,time,dt)
+  if(run)L.play('Jog_Fwd_Loop',distance*7.6*L.length('Jog_Fwd_Loop'),run)
+  L.end()
+  if(!gone){
+   // The thread drags her marked arm toward the stone. She leans away and holds it with the other hand.
+   const pull=intro?1-.55*ease(t,3,8)+.55*ease(t,13.2,14.4)*(1-ease(t,17,18.6)):Math.max(.25,lift),tug=.012*sin(time*23)*pull
+   L.bend(L.chest,-.14*pull,0,0).look(heart,.9,1.1)
+   const f=heart.clone().sub(point(L.chest)).setY(0).normalize(),s=new V(f.z,0,-f.x),from=point(L.chest)
+   const goal=from.clone().addScaledVector(f,.4+tug).addScaledVector(s,.08).add(new V(0,.1+.1*pull,0))
+   L.hand(0,goal,pull,{pole:s.clone().add(new V(0,-1,0)),fingers:f.clone().add(new V(0,.35,0)),palm:s.clone().negate()}).open(0,.7*pull)
+   L.hand(1,point(L.arms[0][1]).lerp(point(L.arms[0][2]),.45).addScaledVector(s,-.05).add(new V(0,-.04,0)),pull,{pole:s.clone().negate().add(new V(0,-1,0)),fingers:s.clone().addScaledVector(f,.5),palm:f.clone().multiplyScalar(.4).add(new V(0,1,0))}).grip(1,.7*pull)
   }
-  const lift=intro?1-ease(t,3,8):listen?ease(c,0,.6):phase==='opening'?1:vault?1-ease(c,0,1):0
-  arm.rotation.set(-1.18*lift+channel(3)*.8,0,.13);elbow.rotation.x=-.62*lift+channel(4)*.74
-  bone('Head').rotation.x=.12*sin(time*1.8)-.18*lift
-  foot.position.set(ly.position.x,.016,ly.position.z);foot.scale.setScalar(1.7)
-  const start=point(wrist),end=point(bones.Chest)
+  burn(1,broken?0:.35+.65*lift)
+  const start=wrist(),end=heart
   mark.position.copy(start);mark.visible=!broken
-  s.placeCrescent=j=>j.position.copy(lift>.01?point(hand):point(bone('Spine')).add(new V(.08,.22,-.13)))
+  s.placeCrescent=j=>{j.visible=false}
   for(let j=0;j<cord.length;j++){
-   const line=cord[j],pos=line.geometry.attributes.position
+   const line=cord[j],pos=line.points
    line.visible=!broken&&!hidden
    line.material.opacity=intro?.9-j*.21:.28-j*.08
    for(let i=0;i<46;i++){
     const a=i/45,b=sin(a*PI)
     tmp.lerpVectors(start,end,a)
-    pos.setXYZ(i,tmp.x+.15*b*cos(a*19+time*3+j),tmp.y+b*(1.43+.16*sin(time*4+i*.48+j)),tmp.z)
+    pos.set([tmp.x+.15*b*cos(a*19+time*3+j),tmp.y+b*(1.43+.16*sin(time*4+i*.48+j)),tmp.z],i*3)
    }
-   pos.needsUpdate=true
+   // The first shot looks along the thread from beside it, so it has to be finer there.
+   line.material.linewidth=(j?.007:.013)*(intro?.3+.7*ease(t,2.6,4):1)
+   line.geometry.setPositions(pos)
   }
   seal.position.set(f.x,3.68,f.z)
   seal.rotation.y=f.yaw
@@ -223,13 +219,13 @@ export function ritual(scene,shadow,shade,guardian,hook,lyra,hero){
   pieces.forEach((o,i)=>{
    const a=(i+.5)*PI/6
    o.position.set(4*split*cos(a),4*split*sin(a)-split*split*5,split*sin(i)*3)
-   o.rotation.x=split*i;o.visible=split<1
+   o.rotation.x=split*i;o.visible=split>0&&split<1
   })
   const open=pinned?(listen&&!s.misses?ease(c,0,.72):1):0
   seal.position.x+=1.15*sin(seal.rotation.y)*open
   seal.position.z+=1.15*cos(seal.rotation.y)*open
-  seal.scale.setScalar(1-.23*open)
-  rays.visible=ring.visible=!broken
+  seal.scale.setScalar(broken?1:1.6-.8*open)
+  emblem.visible=!broken
   curse.visible=listen
   if(listen)curse.quaternion.copy(curse.parent.getWorldQuaternion(q).invert()).multiply(camera.quaternion)
   pulse.visible=listen||phase==='opening'
@@ -237,11 +233,16 @@ export function ritual(scene,shadow,shade,guardian,hook,lyra,hero){
   const beat=c<1.72?1.35:2.35
   pulse.scale.setScalar(listen?.66+min(1.46,Math.abs(c-beat)*2):1.03)
   pulse.material.color.setHex(s.failed?0xf77047:0xffdf75)
-  if(intro){
+  if(intro&&!s.waiting){
    if(t<6){
     const a=ease(t,2.44,6)
     tmp.copy(start).lerp(end,a*.77);tmp.y+=.22*(1-a);tmp.y+=sin(a*.77*PI)*1.43
-    camera.position.copy(tmp).add(v.set(1.23+a*1.85,.36,-1.05+a*2.6));camera.lookAt(tmp)
+    camera.position.copy(tmp).add(v.set(1.23+a*1.85,.36,-1.05+a*2.6).multiplyScalar(.52+.48*ease(t,1.7,3)));camera.lookAt(tmp)
+   }else if(t<8.8){
+    // The face first. The light comes up under the stone.
+    const h=point(bones.Head),u=ease(t,6,8.8)
+    camera.position.set(h.x-.75+.3*u,h.y-.62,h.z+2.5-.35*u);camera.lookAt(h.x,h.y-.06,h.z)
+    lamp.position.set(h.x+.7,h.y-.5,h.z+1.3);lamp.intensity=11*ease(t,6,7.2)
    }else if(t<13){
     camera.position.set(-2.42+ease(t,6,13)*4,2.61,1.13+ease(t,6,13)*2.9);camera.lookAt(f.x,3.62-.84*ease(t,6,13),f.z)
    }else{

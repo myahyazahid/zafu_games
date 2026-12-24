@@ -1,11 +1,16 @@
 import {cataracts} from './forest-water.js'
 import * as T from 'three'
 import {center,width,pillars} from './forest-route.mjs'
+import {ends,starts,hollow,local,length} from './threshold-route.mjs'
 import rockMap from '../assets/environment/village/grassy_cobblestone-Diffuse.webp'
 import normalMap from '../assets/environment/village/grassy_cobblestone-nor_gl.webp'
 import barkMap from '../assets/environment/village/medieval_wood-Diffuse.webp'
 const {min,max,sin,cos,PI,abs}=Math
 const V=T.Vector3,C=T.Color
+// Nothing may grow through the two passages at the ends of the forest.
+const taken=(x,z,margin)=>hollow(starts[0],x,z,margin)||hollow(ends[1],x,z,margin)
+// The ground drops away below the rooms of both passages. They bring their own floor.
+const under=(x,z)=>[starts[0],ends[1]].some(q=>{const {u,v}=local(q,x,z);return abs(u)<q.wide+.4&&v>.55&&v<length-.55})?1.7:0
 export async function grove(scene,shade){
  let seed=723
  const falls=cataracts(scene,shade)
@@ -67,6 +72,7 @@ export async function grove(scene,shade){
   const group=new T.Group(),list=new Map()
   scene.add(group);groups.push({group,z:z0+8})
   function add(g,m,c,x,y,z,w,h,d,rot=0,tilt=0,quat){
+   if(taken(x,z,1.25+Math.min(2,Math.max(w,d))))return
    const key=g.id+'-'+m.id
    if(!list.has(key))list.set(key,{g,m,items:[]})
    dummy.position.set(x,y,z);dummy.scale.set(w,h,d)
@@ -76,6 +82,7 @@ export async function grove(scene,shade){
    list.get(key).items.push([dummy.matrix.clone(),new C(c)])
   }
   function limb(a,b,r,color){
+   if([0,.5,1].some(k=>taken(a.x+(b.x-a.x)*k,a.z+(b.z-a.z)*k,1.2)))return
    const v=b.clone().sub(a),l=v.length()
    const q=new T.Quaternion().setFromUnitVectors(new V(0,1,0),v.normalize())
    add(log,wood,color,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,r,l*1.11,r,0,0,q)
@@ -88,7 +95,7 @@ export async function grove(scene,shade){
    const k=max(0,min(1,(d+pool*1.8-1.6)*.35))
    const c=new C(0xd6bba2).lerp(new C(0x577947),k).multiplyScalar((.31+.61*pool)*(1-.64*k))
    colors.push(...c.toArray());road.attributes.uv.setXY(i,x/6,z/6)
-   p.setY(i,-.012+max(0,d-width(z))*.22)
+   p.setY(i,-.012+max(0,d-width(z))*.22-under(x,z))
   }
   road.computeVertexNormals();road.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   const path=new T.Mesh(road,floor);path.receiveShadow=true;group.add(path)

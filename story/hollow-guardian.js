@@ -2,19 +2,27 @@ import {villageBeds} from './village-beds.js'
 import {edge,sparks} from './village-effects.js'
 import {villageAudio} from './village-samples.js'
 import * as T from 'three'
+import {breathe} from './pace.js'
+import {dialogue} from './dialogue.js'
+import {filmSound,filmSounds} from './film-sounds.js'
+import {threshold} from './threshold.js'
 import {journey,aim} from './sanctuary-route.mjs'
 import {sanctuary} from './sanctuary-art.js'
+import {filmKit} from './film-kit.js'
 import {ritual} from './sanctuary-ritual.js'
 import {wolfArt} from './blade-wolf.js'
 import {loadWolf} from './wolf.js'
 import {bladePlayer} from './blade-art.js'
 import {unpack} from './village-cast.js'
 import {bearing,delta} from './blade-combat.mjs'
+// One mounted chapter. The host owns the page, renderer, audio device, save slot and
+// what follows the exit, so the same code runs alone (solo.js) and in campaign.js.
+export default function chapter(host){
 const clamp=T.MathUtils.clamp
-const $=s=>document.querySelector(s),canvas=$('canvas'),scene=new T.Scene()
+const $=s=>(host.page||document).querySelector(s),canvas=host.renderer.domElement,scene=new T.Scene()
 const camera=new T.PerspectiveCamera(51,16/9,.045,100)
-const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'})
-let quality=1
+const renderer=host.renderer
+let quality=host.quality
 function resize(){
  const k=Math.min(1280/innerWidth,720/innerHeight,1)*quality
  renderer.setSize(innerWidth*k,innerHeight*k,false)
@@ -45,7 +53,7 @@ function shadow(){
  const mesh=new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:shade,transparent:true,depthWrite:false,color:0x100c20,opacity:.75}))
  mesh.rotation.x=-Math.PI/2;scene.add(mesh);return mesh
 }
-let lastBar,lastLife,map,state,hero,playing=false,frozen=false,yaw=0,pitch=.24,acc=0,feedback=0,muted=false,audio
+let settle=0,lastBar,lastLife,map,state,hero,playing=false,frozen=false,yaw=0,pitch=.24,acc=0,feedback=0,muted=host.muted,audio
 const keys=new Set(),step=1/120
 const fx=sparks(scene),trail=edge(scene,0x2fe7ff),base=new T.Vector3(),tip=new T.Vector3()
 let cue,edgeMesh,record,beds,bedClock=0
@@ -64,14 +72,14 @@ function speak(actor,action){
  sound('voice',{role,action})
 }
 function event(name,obj,i,source){
- if(name==='awaken'){save('Guardian');keys.clear();yaw=0;say('Lyra  ·  Its hands, Zafu!');return}
- if(name==='eclipse'){save('Eclipse');say('Lyra  ·  Watch the return swing!');sound('slam',true);return}
- if(name==='listen'){say('Lyra  ·  Listen to me. Two short ones, remember?');return}
+ if(name==='awaken'){save('Guardian');keys.clear();yaw=0;say('Strike the body or a glowing wrist.');return}
+ if(name==='eclipse'){save('Eclipse');say('Watch the return swing.');sound('slam',true);return}
+ if(name==='listen'){talk.say('V05-P20-1');return}
  if(name==='whistle'){if(audio&&!muted)whistle(audio,i);return}
  if(name==='ready'){say('The wolf has its arm. Strike the ring!');sound('bind');return}
- if(name==='vault'){$('#caption').textContent='';caption=0;sound('dash');return}
+ if(name==='vault'){talk.clear();sound('dash');return}
  if(name==='split'){fx.burst('parry',obj,state.p);sound('kill');return}
- if(name==='breach'){save('Broken Altar');keys.clear();yaw=0;pitch=.24;say('Lyra  ·  Zafu, the floor!');sound('slam',true);return}
+ if(name==='breach'){save('Broken Altar');keys.clear();yaw=0;pitch=.24;talk.say('V05-P21-1');sound('slam',true);return}
  if(name==='slam'){sound('slam',true);return}
  if(name==='wrist'){fx.burst('parry',obj,state.p);sound('parry');say('Wrist struck  ·  Guard weakened');return}
  if(name==='rush'||name==='assist'){sound('dash');fx.burst('parry',obj,state.p);return}
@@ -92,28 +100,31 @@ function event(name,obj,i,source){
  sound(name,false)
 }
 const checkpointKey='zafu.chapter.v5.guardian.1'
-let saved='',session=false,caption=0,arrival=0
+let saved='',session=false,arrival=0
 try{
- const record=localStorage.getItem(checkpointKey)
+ const record=host.store.getItem(checkpointKey)
  if(['Guardian','Eclipse','Broken Altar','complete'].includes(record))saved=record
 }catch{session=true}
 function save(route){
  saved=route
- try{localStorage.setItem(checkpointKey,route)}catch{session=true}
+ try{host.store.setItem(checkpointKey,route)}catch{session=true}
 }
-function say(text){
- $('#caption').textContent=text;caption=2.38
-}
+// Voices, captions and film cues. Spoken lines are listed in film-lines.json.
+const voices=['V05-P17-1','V05-P20-1','V05-P21-1']
+const talk=dialogue($('#caption'),(name,heavy)=>filmSounds.includes(name)?audio&&!muted&&filmSound(audio,name):sound(name,heavy))
+const say=talk.note
 function start(checkpoint=''){
- arrival=caption=0;$('#caption').textContent=''
- bedClock=0;trail(-1);fx.draw(1);state=journey(event,checkpoint);if(checkpoint){caption=0;$('#caption').textContent='';save(checkpoint)}yaw=0;pitch=.24;acc=feedback=0
+ arrival=0;talk.clear()
+ bedClock=0;trail(-1);fx.draw(1);state=journey(event,checkpoint);if(checkpoint){talk.clear();save(checkpoint)}yaw=0;pitch=.24;acc=feedback=0
 }
+function enter(){start(host.campaign&&saved!=='complete'?saved:'')}
 function resume(){
- keys.clear();playing=true
+ keys.clear();playing=true;talk.mute(muted)
  if(!TEST_BUILD)canvas.requestPointerLock?.()?.catch(()=>{})
  $('main').hidden=true;$('#hud').hidden=false
  if(!muted)try{
-  audio??=new AudioContext();audio.resume()
+  audio??=host.audio();audio.resume()
+  talk.open(audio,voices)
   if(!cue){
    cue=villageAudio(audio)
    villageBeds(audio).then(update=>{beds=update;update(mixAt(state))}).catch(console.error)
@@ -132,6 +143,7 @@ function menu(mode){
   start(saved);resume()
  })
  option(mode==='title'?'Enter the sanctuary':'Restart sanctuary',()=>{save('');start();resume()})
+ host.options(option,mode)
 }
 function steer(){
  const r=+keys.has('KeyD')-keys.has('KeyA'),f=+keys.has('KeyW')-keys.has('KeyS')
@@ -141,14 +153,18 @@ function tick(dt){
  if(!playing)return
  if(arrival){
   arrival-=dt
-  if(arrival<=0)menu('end')
+  if(arrival<=0){playing=false;if(!host.leave(view()))menu('end')}
   return
  }
  if(keys.has('ArrowRight')||keys.has('ArrowLeft'))state.p.lock=null
  if(state.p.lock)yaw+=delta(Math.PI-bearing(state.p,state.p.lock)-yaw)*(1-Math.exp(-dt*10))
  yaw+=(+keys.has('ArrowRight')-keys.has('ArrowLeft'))*dt*2.6
  steer()
+ let before=state.film||0
+ if(state.phase==='film'&&talk.skip(keys.has('Space'),dt))state.input('skip')
+ const walking=state.phase==='enter'
  state.tick(dt)
+ if(walking&&state.phase==='film'){yaw=0;pitch=.24;before=0}
  if(!state.freeze){
   state.impact=Math.max(0,(state.impact||0)-dt)
   // The final part of the windup follows the simulation, so interrupted
@@ -168,12 +184,13 @@ function tick(dt){
 
  if((bedClock-=dt)<=0){
   bedClock=.08
-  if(beds)beds(mixAt(state))
+  if(beds)beds({...mixAt(state),voice:talk.speaking})
  }
- feedback-=dt;caption-=dt
- if(caption<=0)$('#caption').textContent=''
+ feedback-=dt
+ if(state.phase==='film')talk.film('CS04',before,state.film)
+ else talk.tick(dt)
  if(!p.hp)menu('death')
- else if(state.result==='Escape'){arrival=1.7;p.run=0;save('complete')}
+ else if(state.result==='Escape'&&host.open()){arrival=host.campaign?.001:1.7;if(!host.campaign)p.run=0;save('complete')}
 }
 function draw(dt){
  const {p,time}=state
@@ -185,12 +202,15 @@ function draw(dt){
  fill.intensity=1.3;sun.intensity=1.75;rim.intensity=1.33
  bounce.position.set(p.x+.8,2.3,p.z+1.36)
  map(state,sun)
- const target=new T.Vector3(p.x+.55*Math.cos(yaw),1.85+p.y*.53,p.z+.55*Math.sin(yaw))
+ settle=state.phase==='enter'?Math.max(0,settle-dt*.5):0
+ const wide=settle*settle*(3-2*settle)
+ const target=new T.Vector3(p.x+(.55-.19*wide)*Math.cos(yaw),1.85-.59*wide+p.y*.53,p.z+(.55-.19*wide)*Math.sin(yaw))
  const ray=new T.Vector3(-Math.sin(yaw),Math.tan(pitch),Math.cos(yaw)).normalize()
- let arm=6.28
+ let arm=6.28-1.66*wide
  for(let d=.2;d<arm;d+=.15){
   const z=target.z+ray.z*d,x=target.x+ray.x*d
   if(state.phase==='escape'&&z<-10.6&&Math.abs(x)<2.8)continue
+  if(state.phase==='enter'&&z>10.6&&z<25.4&&Math.abs(x)<2.55)continue
   if(Math.hypot(x,z)>11.86){arm=Math.max(.74,d-.21);break}
  }
  if(arm<3.45&&state.phase!=='escape'){
@@ -204,7 +224,8 @@ function draw(dt){
  camera.position.copy(target).addScaledVector(ray,Math.max(.32,arm-.06))
  camera.lookAt(target)
  p.floor=h
- hero(p,dt,time);details(state,camera,dt);companion(state,dt,camera,false)
+ hero(p,dt,time);// Until the film begins, the arena holds its first pose.
+ details(state.phase==='enter'?{...state,phase:'film',film:0,waiting:true}:state,camera,dt);companion(state,dt,camera,false)
  const a=p.attack
  if(a&&a.t>=a.contact*.36&&a.t<a.contact+.105){
   edgeMesh.localToWorld(base.set(0,.38,0));edgeMesh.localToWorld(tip.set(0,1.6,0))
@@ -216,7 +237,7 @@ function draw(dt){
  $('#zone').textContent=phase==='escape'?'THE ESCAPE':'THE SANCTUARY'
  $('#title').textContent=''
  $('#hint b').style.transform='rotate('+(Math.atan2(goal.x-p.x,p.z-goal.z)-yaw)+'rad)'
- $('#hint span').textContent=phase==='escape'?'Cross the broken altar':'Defeat the Hollow Guardian'
+ $('#hint span').textContent=phase==='escape'?'Cross the broken altar':phase==='enter'?'Enter the sanctuary':'Defeat the Hollow Guardian'
  const bar=phase==='play'?'THE HOLLOW GUARDIAN<i style="width:'+100*f.hp/f.max+'%"></i>':''
  const tell={sweep:'Jump the sweep',reverse:'Reverse sweep  ·  Jump',hammer:'Dodge the fist',fracture:'Dash sideways',hook:'Parry the hook'}
  const cue=phase==='listen'?'Release attack  ·  '+state.pulses+' / 2':phase==='opening'?'J / LMB   Split the ring':f.wind?tell[f.action]:f.exposed?'Strike the '+(f.side==='L'?'left':'right')+' wrist':f.stun?'Staggered  ·  Strike now':'E  Wolf Dash  '+(p.wolfCD?p.wolfCD.toFixed(1):'◆')+'     ·     R  Eclipse  '+(p.power?'◆':p.meter+'%')
@@ -226,8 +247,7 @@ function draw(dt){
  if(lastLife!==life){$('#life').innerHTML=life;lastLife=life}
  const film=phase==='film'
  document.body.classList.toggle('film',film&&playing)
- $('#foot').hidden=film||phase==='vault';$('#skills').hidden=film||phase==='vault'||phase==='escape'
- if(film)$('#caption').textContent=t<2?'':t<6?'Lyra  ·  It feeds on my mark.':t<13?'':t<18?'Lyra  ·  Its hands, Zafu!':''
+ $('#foot').hidden=film||phase==='vault';$('#skills').hidden=film||phase==='vault'||phase==='escape'||phase==='enter'
  if(feedback<=0)$('#status').textContent=session?'Session only':''
  renderer.render(scene,camera)
 }
@@ -241,7 +261,7 @@ window.onkeydown=e=>{
   if(e.code==='Tab')e.preventDefault()
   if(arrival)return
   keys.add(e.code);steer()
-  if(e.code==='KeyM'){muted=!muted;if(muted)audio?.suspend();else if(audio)audio.resume();else resume()}
+  if(e.code==='KeyM'){muted=host.muted=!muted;talk.mute(muted);if(muted)audio?.suspend();else if(audio)audio.resume();else resume()}
   if(controls[e.code])state.input(controls[e.code])
  }
 }
@@ -259,31 +279,59 @@ function frame(now){
   const dt=clamp(elapsed,.001,.066)
   acc+=dt
   while(acc>=step){tick(step);acc-=step}
-  draw(dt)
+  // Changing the resolution clears the canvas, so it comes before drawing.
   slow=elapsed>.039?slow+1:Math.max(0,slow-1)
-  if(slow>=18&&quality===1){quality=.75;resize()}
+  if(slow>=18&&quality===1){quality=host.quality=.75;resize()}
+  draw(dt)
  }
- requestAnimationFrame(frame)
+ host.frame(frame)
 }
 async function init(){
  const parse=unpack
  const [level,player,blade,guardian,hook,model]=await Promise.all([sanctuary(scene,shade),parse(heroData),parse(crystalData),parse(bossData),parse(hookData),loadWolf()])
+ await breathe()
+ await Promise.all([threshold(scene,4,'start',shade),threshold(scene,5,'end',shade)])
  const mesh=(parent,g,color)=>{const o=new T.Mesh(g,new T.MeshBasicMaterial({color}));parent.add(o);return o}
+ await breathe()
  companion=await wolfArt(scene,mesh,shadow,model,-1)
+ await breathe()
  const lyra=await parse(lyraData)
+ await breathe()
  map=level;hero=bladePlayer(scene,player,blade,shadow);edgeMesh=scene.getObjectByName('Crystal Elemental Sword')
- details=ritual(scene,shadow,shade,guardian,hook,lyra,player.scene)
- start();draw(.016);menu('title')
- renderer.compile(scene,camera)
- if(TEST_BUILD)window.qa={aim,scene,villageBeds,mixAt,get bedsReady(){return !!beds},get audioState(){return audio?.state},villageAudio,listen(fn){record=fn},start,resume,draw,tick,keys,camera,map,renderer,get state(){return state},get playing(){return playing},
+ await breathe()
+ details=ritual(scene,shadow,shade,guardian,hook,lyra,player.scene,await filmKit('relic'))
+ enter();draw(.016);
+ await host.warm(scene,camera)
+ if(!host.campaign)menu('title')
+ if(TEST_BUILD)window.qa={voices:()=>talk.ready.length,aim,scene,villageBeds,mixAt,get bedsReady(){return !!beds},get audioState(){return audio?.state},villageAudio,listen(fn){record=fn},start,resume,draw,tick,keys,camera,map,renderer,get state(){return state},get playing(){return playing},
   freeze(v){frozen=v},face(a){yaw=a}}
- requestAnimationFrame(frame)
+ host.frame(frame)
 }
-init().catch(e=>{$('p').textContent='Unable to load the sanctuary.';throw e})
+const ready=init().catch(e=>{$('p').textContent='Unable to load the sanctuary.';throw e})
+// Position and view, so a crossing can continue the same step in the next place.
+function view(){
+ const {p,wolf,lyra}=state,spot=o=>o&&{x:o.x,z:o.z}
+ return {...spot(p),calm:!state.foes.some(f=>f.hp),yaw,pitch,face:p.yaw,wolf:spot(wolf),lyra:spot(lyra)}
+}
+function stand({x,z,face,...o}){
+ Object.assign(state.p,{x,z,yaw:face});yaw=o.yaw;pitch=o.pitch
+ settle=1
+ // Sound and picture settings may have changed since this place was built.
+ muted=host.muted
+ if(quality!==host.quality){quality=host.quality;resize()}
+ for(const k of ['wolf','lyra'])if(state[k]&&o[k])Object.assign(state[k],o[k],{yaw:face})
+}
+return {ready,scene,view,stand,enter,resume,menu,keys,get playing(){return playing},
+ stop(){
+  playing=false;keys.clear();audio?.close();audio=null
+  window.onkeydown=window.onkeyup=window.onmouseup=window.onblur=window.onresize=document.onpointerlockchange=null
+  canvas.onmousedown=canvas.onmousemove=canvas.oncontextmenu=null
+ }}
 // Reuse the two existing Silent Village calls on the G06 pulse clock.
 function whistle(audio,beat){
   const now=audio.currentTime,o=audio.createOscillator(),g=audio.createGain()
   o.frequency.setValueAtTime(950,now);o.frequency.linearRampToValueAtTime(beat===2?1150:1280,now+.16)
   g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(.035,now+.04);g.gain.exponentialRampToValueAtTime(.0001,now+.21)
   o.connect(g).connect(audio.destination);o.start(now);o.stop(now+.23)
+}
 }

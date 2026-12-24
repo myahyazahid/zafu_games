@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Zafu • Wild Odyssey</title>
+<style id="chapter-style"></style>
+<style>
+#cover,#curtain{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;font:18px Georgia,serif;color:#fff4d7;text-align:center}
+#cover[hidden]{display:none}
+#cover{background:linear-gradient(90deg,#080a14ab,#11121ad9,#090a1344);backdrop-filter:blur(4px);z-index:5}
+#cover strong{font-size:clamp(40px,6vw,84px);font-weight:400;margin:16px 0 4px}
+#cover em,#curtain em{font:600 13px system-ui;letter-spacing:.32em;color:#f7c176}
+#note{line-height:1.6;margin:8px 0 26px;color:#ded2bb}
+#choices{display:grid;justify-items:center}
+#sources{max-width:min(960px,88vw);max-height:32vh;overflow:auto;margin-top:18px;font:12px/1.7 system-ui;color:#cfc3a8}
+#sources a{color:#dbcdad}
+#curtain{background:#07060f;opacity:0;pointer-events:none;transition:opacity .45s;z-index:9;align-content:center;gap:12px}
+body:has(#cover:not([hidden])) #life,body:has(#cover:not([hidden])) #status{display:none}
+#curtain.clear{background:none;pointer-events:none;place-content:start center;padding-top:21vh;text-shadow:0 2px 14px #000c,0 0 3px #000a}
+#still{position:fixed;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;pointer-events:none;z-index:8}
+#still.on{opacity:1;visibility:visible;animation:drift 4s cubic-bezier(.2,.6,.4,1) both;will-change:transform,opacity}
+#still.gone{opacity:0;visibility:hidden;transition:opacity .75s,visibility 0s .75s}
+@keyframes drift{to{transform:scale(1.09)}}
+#curtain.quiet>*:not(#retry){visibility:hidden}
+#curtain.on{opacity:1;pointer-events:auto}
+#chapter-name{font-size:clamp(32px,4.6vw,64px)}
+#passage{color:#cfc3a8;font-style:italic}
+#retry{pointer-events:auto}#retry[hidden]{display:none}
+</style>
+<canvas></canvas><div id="chapter"></div>
+<div id="cover" hidden><em>A TALE OF TWO SHORT WHISTLES</em><strong>Zafu · Wild Odyssey</strong><div id="note"></div><div id="choices"></div><div id="sources" hidden></div></div>
+<canvas id="still"></canvas>
+<div id="curtain" class="on quiet"><em id="chapter-number"></em><span id="chapter-name"></span><span id="passage"></span><button id="retry" hidden>The path did not open. Try again</button></div>
+<script>/*GAME*/</script></html>

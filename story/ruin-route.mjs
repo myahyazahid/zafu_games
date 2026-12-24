@@ -1,4 +1,6 @@
 import {battle,enemy,bearing,distance,delta,move} from './blade-combat.mjs'
+import {company,turns} from './foes.mjs'
+import {arriving,leaving,spawn,target} from './threshold-route.mjs'
 const {min,max,abs,hypot,sin,cos,PI}=Math
 const clamp=(v,a,b)=>min(b,max(a,v))
 export const cover=[[-3.75,99,1.68],[2.45,94,1.05],[-2.45,85,1.12],[3.35,70,1.15],[-4.85,49,1.24],[3.8,45,1.18],[-3.7,32,1.18],[3.2,24,1.1],[-2.35,13,.9]]
@@ -8,10 +10,10 @@ export function clear(x,z,r=0){
  const lane=z<114-r&&z> -54+r&&abs(x)<width(z)-r
  const turn=z> -54+r&&z< -46-r&&x>0&&x<26-r
  const stair=x>18+r&&x<26-r&&z> -54+r&&z< -9-r
- return (lane||turn||stair)&&!cover.some(([X,Z,R])=>hypot(x-X,z-Z)<R+r)
+ return arriving(1,x,z,r)||leaving(2,x,z,r)||(lane||turn||stair)&&!cover.some(([X,Z,R])=>hypot(x-X,z-Z)<R+r)
 }
 function visible(p,f){
- if(!f||f.hidden||abs(f.z-p.z)>20||p.x>10)return false
+ if(!f||f.hidden||f.arrive||abs(f.z-p.z)>20||p.x>10)return false
  const n=Math.ceil(distance(p,f)*3)
  for(let i=1;i<n;i++)if(!clear(p.x+(f.x-p.x)*i/n,p.z+(f.z-p.z)*i/n,.04))return false
  return true
@@ -19,7 +21,7 @@ function visible(p,f){
 export function aim(s){
  const p=s.p
  if(s.stage===3||s.phase==='crossing'){
-  if(p.x>18)return {x:22,z:-10}
+  if(p.x>18)return target(2)
   if(p.z< -48||p.x>5)return {x:22,z:-50}
   return {x:0,z:-51}
  }
@@ -27,7 +29,7 @@ export function aim(s){
  return p.lock||s.foes.filter(f=>f.hp).sort((a,b)=>distance(p,a)-distance(p,b))[0]||{x:0,z:p.z-7}
 }
 export function journey(emit,checkpoint=''){
- let s
+ let s,guests,queue
  const blank={hidden:true,hp:0,dead:2}
  function constrain(a,angle,d){
   const r=a.r||.35,ox=a.x-d*sin(angle),oz=a.z-d*cos(angle)
@@ -103,25 +105,32 @@ export function journey(emit,checkpoint=''){
    }
   }
  }
+ const waves=[[
+  {role:'caster',x:-.35,z:89,hp:182,at:103,say:'scar'},
+  {breed:'stelae',type:'statue',at:95}
+ ],[
+  {role:'stalker',x:-.82,z:48,hp:340,at:61,gap:0,say:'split'},
+  {role:'caster',x:-2.2,z:39,hp:186,at:61},
+  {breed:'dragonkin',type:'step',at:61,from:{x:-6.7,z:47},to:{x:-3.6,z:44.6},pace:5.5}
+ ]]
  function advance(dt,spawn){
   const {p,foes,wolf:w}=s
+  guests.tick(dt)
   function unit(role,x,z,hp){
    const f=spawn(role,x,z,hp,role==='caster'?.09:.28)
    f.constrain=constrain;f.post=z
    if(role==='stalker')s.cast[0]=f
+   return f
   }
-  if(s.stage===0&&!foes.length&&p.z<103){
-   unit('caster',-.35,89,182)
-   s.scar=2;emit('scar',p)
-  }
-  if(s.stage===1&&!foes.length&&p.z<61){
-   unit('stalker',-.82,48,340);unit('caster',-2.2,39,186)
-   emit('split',p)
-  }
+  if(s.stage<2)queue.tick(dt,s,e=>{
+   if(e.breed)return guests.bring(e)
+   if(e.say){if(e.say==='scar')s.scar=2;emit(e.say,p)}
+   return unit(e.role,e.x,e.z,e.hp)
+  })
   if(s.stage===2&&!foes.length&&p.z<18)unit('caster',.65,-9.8,140)
   s.scar=max(0,s.scar-dt)
-  if(s.stage<2&&foes.length&&foes.every(f=>!f.hp&&f.dead>1)){
-   foes.length=0;s.cast=[blank];s.stage++;p.hp=min(100,p.hp+27)
+  if(s.stage<2&&queue.done&&foes.length&&foes.every(f=>!f.hp&&f.dead>1)){
+   foes.length=0;s.cast=[blank];s.stage++;queue=turns(waves[s.stage]||[]);p.hp=min(p.maxHp,p.hp+27)
    emit(s.stage===1?'court':'span',p)
   }
   if(s.stage===2&&p.z<0&&p.z> -6.8&&s.phase!=='crossing'){
@@ -129,12 +138,15 @@ export function journey(emit,checkpoint=''){
   }
   if(s.phase!=='crossing'&&s.phase!=='falling')ally(dt)
  }
- s=battle('hunt',emit,{units:[],gallery:true,constrain,advance,intercept,visible,deflect,dash,awake:(f,p)=>(s.stage<3||p.z> -18)&&abs(p.z-f.z)<24})
+ s=battle('hunt',emit,{units:[],gallery:true,constrain,advance,entrance:(f,dt,resolve)=>guests.act(f,dt,resolve),intercept,visible,deflect,dash,awake:(f,p)=>(s.stage<3||p.z> -18)&&abs(p.z-f.z)<24})
  const {p}=s
  s.stage=checkpoint==='Broken Span'?2:checkpoint==='Sun Court'?1:0
  s.cast=[blank];s.phase='ruins';s.scar=0
+ guests=company(s,emit,{constrain,clear:(x,z,r)=>clear(x,z,r)&&z>(s.stage?28:72)})
+ queue=turns(waves[s.stage]||[])
+ if(!s.stage)guests.rest('stelae',4.6,86,-.9,'statue')
  s.leading=s.bond=true;s.pendant='zafu';p.unbound=false
- Object.assign(p,{x:0,z:[108,66,20][s.stage]})
+ Object.assign(p,{x:0,z:[spawn(1).z,66,20][s.stage],hp:250,maxHp:250})
  const w=s.wolf=Object.assign(enemy(1.5,p.z+1,0,true),{role:'wolf',yaw:PI,cd:0,r:.42,recover:0,rush:0,constrain})
  const tick=s.tick,input=s.input
  s.input=k=>{if(s.phase==='ruins')input(k)}

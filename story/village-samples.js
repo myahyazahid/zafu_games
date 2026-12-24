@@ -9,24 +9,21 @@ const contacts=[2,62,2,62,2,62,42]
 const pitch=[1,1.045,1.075,.975,.91,1,1]
 const enemyWind={sweep:53,cleave:22,bash:40,crush:53,chop:53,punch:22,scratch:53}
 const enemyHit={sweep:5,cleave:7,bash:21,crush:18,chop:7,punch:21,scratch:21,drop:21}
+// Buffers are not tied to a device, so the next chapter can use them straight away.
+let clips=null
+function unpacked(ctx){
+ const read=(data,rate)=>Object.fromEntries(Object.entries(data).map(([id,encoded])=>{
+  const pcm=new Int16Array(bytesOf(encoded).buffer)
+  const clip=ctx.createBuffer(1,pcm.length,rate),samples=clip.getChannelData(0)
+  for(let k=0;k<pcm.length;k++)samples[k]=pcm[k]/32768
+  return [id,clip]
+ }))
+ return {bank:read(amvsData,44100),takes:read(voiceData,24000)}
+}
 export function villageAudio(ctx){
  let output
  const fallback=atmosphere(ctx,false,bus=>output=bus)
- const bank={}
- for(const [id,encoded] of Object.entries(amvsData)){
-  const pcm=new Int16Array(bytesOf(encoded).buffer)
-  const clip=ctx.createBuffer(1,pcm.length,44100),samples=clip.getChannelData(0)
-  for(let k=0;k<pcm.length;k++)samples[k]=pcm[k]/32768
-  bank[id]=clip
- }
- const takes={},active={},indices={}
- for(const [key,data] of Object.entries(voiceData)){
-  const pcm=new Int16Array(bytesOf(data).buffer)
-  const clip=ctx.createBuffer(1,pcm.length,24000)
-  const samples=clip.getChannelData(0)
-  for(let i=0;i<pcm.length;i++)samples[i]=pcm[i]/32768
-  takes[key]=clip
- }
+ const {bank,takes}=clips??=unpacked(ctx),active={},indices={}
  function voice({role,action},t){
   const prev=active[role],hit=action==='hit'
   if(prev){

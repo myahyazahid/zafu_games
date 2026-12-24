@@ -2,6 +2,10 @@ import {villageBeds} from './village-beds.js'
 import {edge,sparks} from './village-effects.js'
 import {villageAudio} from './village-samples.js'
 import * as T from 'three'
+import {breathe} from './pace.js'
+import {dialogue} from './dialogue.js'
+import {threshold} from './threshold.js'
+import {passed} from './threshold-route.mjs'
 import {journey,clear,aim,center} from './forest-route.mjs'
 import {grove} from './forest-grove.js'
 import {wolfArt} from './blade-wolf.js'
@@ -9,11 +13,16 @@ import {loadWolf} from './wolf.js'
 import {bladePlayer} from './blade-art.js'
 import {villageCast,unpack} from './village-cast.js'
 import {bearing,delta} from './blade-combat.mjs'
+import {foeCast} from './foe-cast.js'
+import {foeCue,nameOf} from './foes.mjs'
+// One mounted chapter. The host owns the page, renderer, audio device, save slot and
+// what follows the exit, so the same code runs alone (solo.js) and in campaign.js.
+export default function chapter(host){
 const clamp=T.MathUtils.clamp
-const $=s=>document.querySelector(s),canvas=$('canvas'),scene=new T.Scene()
+const $=s=>(host.page||document).querySelector(s),canvas=host.renderer.domElement,scene=new T.Scene()
 const camera=new T.PerspectiveCamera(51,16/9,.045,100)
-const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'})
-let quality=1
+const renderer=host.renderer
+let quality=host.quality
 function resize(){
  const k=Math.min(1280/innerWidth,720/innerHeight,1)*quality
  renderer.setSize(innerWidth*k,innerHeight*k,false)
@@ -44,7 +53,7 @@ function shadow(){
  const mesh=new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:shade,transparent:true,depthWrite:false,color:0x100c20,opacity:.75}))
  mesh.rotation.x=-Math.PI/2;scene.add(mesh);return mesh
 }
-let lastBar,lastLife,map,state,hero,guards,playing=false,frozen=false,yaw=0,pitch=.24,acc=0,feedback=0,muted=false,audio
+let lastBar,lastLife,map,state,hero,guards,guests,playing=false,frozen=false,yaw=0,pitch=.24,acc=0,feedback=0,muted=host.muted,audio
 const keys=new Set(),step=1/120
 const fx=sparks(scene),trail=edge(scene,0x2fe7ff),base=new T.Vector3(),tip=new T.Vector3()
 let cue,edgeMesh,record,beds,bedClock=0
@@ -75,17 +84,18 @@ function streams(){
 }
 function speak(actor,action){
  if(actor.role==='wolf'){if(!muted)air?.(action==='attack'?83:132,.34);return}
- const role=actor===state.p?'zafu':actor.role
+ const role=actor===state.p?'zafu':actor.voice||actor.role
  sound('voice',{role,action})
 }
 function event(name,obj,i,source){
- if(name==='recognition'){signal();say('Zafu  ·  Lyra’s crescent…');return}
- if(name==='pendant'){sound('bind');say('Zafu  ·  You were trying to bring me to her.');return}
+ if(foeCue(name,obj,sound))return
+ if(name==='recognition'){signal();say('[Two short whistles. The wolf lowers its head.]');return}
+ if(name==='pendant'){sound('bind');talk.say('V05-P06-1');return}
  if(name==='unlock'){sound('power');return}
  if(name==='pack'||name==='cross'){if(!muted)air?.(178,.93);return}
  if(name==='duel'){save('Moon Basin');say('Break the curse. Watch his shoulder.');return}
  if(name==='trail'){if(state.stage===1)save('Split Cedar');say('The tracks continue beyond the trees.');return}
- if(name==='lead'){say('Zafu  ·  Lead the way.');return}
+ if(name==='lead'){say('Follow the gray wolf.');return}
  if(name==='fall'&&obj.hp)say('Behind you!')
  if(name==='rush'||name==='sync'||name==='assist'){sound(name==='rush'?'dash':'bind');fx.burst('parry',obj,state.p);return}
  if(name==='cut')speak(obj,i===4||i===6?'heavy':'attack')
@@ -104,18 +114,19 @@ function event(name,obj,i,source){
  sound(name,obj.role==='raider')
 }
 const checkpointKey='zafu.chapter.v5.forest.1'
-let saved='',session=false,caption=0,arrival=0
+let saved='',session=false,arrival=0
 try{
- const record=localStorage.getItem(checkpointKey)
+ const record=host.store.getItem(checkpointKey)
  if(['Split Cedar','Moon Basin','complete'].includes(record))saved=record
 }catch{session=true}
 function save(route){
  saved=route
- try{localStorage.setItem(checkpointKey,route)}catch{session=true}
+ try{host.store.setItem(checkpointKey,route)}catch{session=true}
 }
-function say(text){
- $('#caption').textContent=text;caption=2.38
-}
+// Voices, captions and film cues. Spoken lines are listed in film-lines.json.
+const voices=['V05-P06-1']
+const talk=dialogue($('#caption'))
+const say=talk.note
 function signal(){
  if(!audio||muted)return
  for(const delay of [0,.32]){
@@ -126,15 +137,17 @@ function signal(){
  }
 }
 function start(checkpoint=''){
- arrival=caption=0;$('#caption').textContent=''
+ arrival=0;talk.clear()
  bedClock=0;trail(-1);fx.draw(1);state=journey(event,checkpoint);yaw=0;pitch=.24;acc=feedback=0
 }
+function enter(){start(host.campaign&&saved!=='complete'?saved:'')}
 function resume(){
- keys.clear();playing=true
+ keys.clear();playing=true;talk.mute(muted)
  if(!TEST_BUILD)canvas.requestPointerLock?.()?.catch(()=>{})
  $('main').hidden=true;$('#hud').hidden=false
  if(!muted)try{
-  audio??=new AudioContext();audio.resume()
+  audio??=host.audio();audio.resume()
+  talk.open(audio,voices)
   if(!cue){
    cue=villageAudio(audio);streams()
    villageBeds(audio).then(update=>{beds=update;update(mixAt(state))}).catch(console.error)
@@ -153,6 +166,7 @@ function menu(mode){
   start(saved);resume()
  })
  option(mode==='title'?'Enter the forest':'Restart hunt',()=>{save('');start();resume()})
+ host.options(option,mode)
 }
 function steer(){
  const r=+keys.has('KeyD')-keys.has('KeyA'),f=+keys.has('KeyW')-keys.has('KeyS')
@@ -162,7 +176,7 @@ function tick(dt){
  if(!playing)return
  if(arrival){
   arrival-=dt
-  if(arrival<=0)menu('end')
+  if(arrival<=0){playing=false;if(!host.leave(view()))menu('end')}
   return
  }
  if(keys.has('ArrowRight')||keys.has('ArrowLeft'))state.p.lock=null
@@ -190,12 +204,12 @@ function tick(dt){
 
  if((bedClock-=dt)<=0){
   bedClock=.08
-  if(beds)beds(mixAt(state))
+  if(beds)beds({...mixAt(state),voice:talk.speaking})
  }
- feedback-=dt;caption-=dt
- if(caption<=0)$('#caption').textContent=''
+ feedback-=dt
+ talk.tick(dt)
  if(!p.hp)menu('death')
- else if(state.leading&&p.z<=-76&&!p.y&&!p.evade){arrival=1.7;p.run=0;save('complete')}
+ else if(state.leading&&passed(1,p)&&host.open()){arrival=host.campaign?.001:1.7;if(!host.campaign)p.run=0;save('complete')}
 }
 function draw(dt){
  const {p,time}=state,h=0
@@ -221,7 +235,7 @@ function draw(dt){
  }
  camera.lookAt(target)
  p.floor=h
- hero(p,dt,time);guards(state,dt,camera);for(const drawWolf of wolves)drawWolf(state,dt,camera,false)
+ hero(p,dt,time);guards(state,dt,camera);guests(state,dt,camera);for(const drawWolf of wolves)drawWolf(state,dt,camera,false)
  const a=p.attack
  if(a&&a.t>=a.contact*.36&&a.t<a.contact+.105){
   edgeMesh.localToWorld(base.set(0,.38,0));edgeMesh.localToWorld(tip.set(0,1.6,0))
@@ -234,10 +248,10 @@ function draw(dt){
  $('#hint b').style.transform='rotate('+(Math.atan2(goal.x-p.x,p.z-goal.z)-yaw)+'rad)'
  $('#hint span').textContent=state.leading?'Follow the wolf':state.bond?'Fight together':duel?'Break the curse':state.phase==='recognition'?'Lyra’s crescent':'Hunt the Shadow Wolf'
  const enemy=state.phase!=='recognition'&&state.foes.find(f=>f.hp&&!f.entering&&f===goal)
- const bar=enemy?(duel?'THE CURSED WOLF':enemy.shadow?'SHADOW WOLF':'FOREST STALKER')+'<i style="width:'+100*enemy.hp/enemy.max+'%"></i>':''
+ const bar=enemy?(nameOf(enemy)||(duel?'THE CURSED WOLF':enemy.shadow?'SHADOW WOLF':'FOREST STALKER'))+'<i style="width:'+100*enemy.hp/enemy.max+'%"></i>':''
  $('#skills').textContent=(state.bond?'E  Wolf Dash  '+(p.wolfCD?p.wolfCD.toFixed(1):'◆')+'     ·     ':'')+'R  Eclipse  '+(p.power?'◆':p.meter+'%')
  if(bar!==lastBar){$('#hunt').innerHTML=bar;lastBar=bar}
- const life='Zafu　'+p.hp+' HP<i style="width:'+p.hp*1.78+'px"></i><i style="background:#77efcf;height:4px;width:'+Math.round(p.energy)*1.78+'px"></i>'
+ const life=`Zafu<small>${p.hp} / ${p.maxHp} HP</small><i style="--fill:${100*p.hp/p.maxHp}%"></i><i style="--fill:${Math.round(p.energy)}%"></i>`
  if(lastLife!==life){$('#life').innerHTML=life;lastLife=life}
  if(feedback<=0)$('#status').textContent=session?'Session only':duel&&state.foes[0].recover?'Strike now':''
  renderer.render(scene,camera)
@@ -252,7 +266,7 @@ window.onkeydown=e=>{
   if(e.code==='Tab')e.preventDefault()
   if(arrival)return
   keys.add(e.code);steer()
-  if(e.code==='KeyM'){muted=!muted;if(muted)audio?.suspend();else if(audio)audio.resume();else resume()}
+  if(e.code==='KeyM'){muted=host.muted=!muted;talk.mute(muted);if(muted)audio?.suspend();else if(audio)audio.resume();else resume()}
   if(controls[e.code])state.input(controls[e.code])
  }
 }
@@ -270,23 +284,51 @@ function frame(now){
   const dt=clamp(elapsed,.001,.066)
   acc+=dt
   while(acc>=step){tick(step);acc-=step}
-  draw(dt)
+  // Changing the resolution clears the canvas, so it comes before drawing.
   slow=elapsed>.039?slow+1:Math.max(0,slow-1)
-  if(slow>=18&&quality===1){quality=.75;resize()}
+  if(slow>=18&&quality===1){quality=host.quality=.75;resize()}
+  draw(dt)
  }
- requestAnimationFrame(frame)
+ host.frame(frame)
 }
 async function init(){
  const parse=unpack
  const [level,player,blade,squad]=await Promise.all([grove(scene,shade),parse(heroData),parse(crystalData),villageCast(scene,shadow)])
+ await breathe()
+ await Promise.all([threshold(scene,0,'start',shade),threshold(scene,1,'end',shade)])
+ await breathe()
  const model=await loadWolf()
  const mesh=(parent,g,color)=>{const o=new T.Mesh(g,new T.MeshBasicMaterial({color}));parent.add(o);return o}
+ await breathe()
  wolves=await Promise.all([-1,0,1].map(i=>wolfArt(scene,mesh,shadow,model,i)))
+ guests=await foeCast(scene,shadow)
  scene.traverse(o=>{if(o.isSkinnedMesh)o.castShadow=false})
+ await breathe()
  map=level;hero=bladePlayer(scene,player,blade,shadow);guards=squad;edgeMesh=scene.getObjectByName('Crystal Elemental Sword')
- start();draw(.016);menu('title')
+ enter();draw(.016);
+ await host.warm(scene,camera)
+ if(!host.campaign)menu('title')
  if(TEST_BUILD)window.qa={aim,center,scene,villageBeds,mixAt,get bedsReady(){return !!beds},get audioState(){return audio?.state},villageAudio,listen(fn){record=fn},start,resume,draw,tick,keys,camera,map,renderer,get state(){return state},get playing(){return playing},
   freeze(v){frozen=v},face(a){yaw=a}}
- requestAnimationFrame(frame)
+ host.frame(frame)
 }
-init().catch(e=>{$('p').textContent='Unable to load the forest.';throw e})
+const ready=init().catch(e=>{$('p').textContent='Unable to load the forest.';throw e})
+// Position and view, so a crossing can continue the same step in the next place.
+function view(){
+ const {p,wolf,lyra}=state,spot=o=>o&&{x:o.x,z:o.z}
+ return {...spot(p),calm:!state.foes.some(f=>f.hp),yaw,pitch,face:p.yaw,wolf:spot(wolf),lyra:spot(lyra)}
+}
+function stand({x,z,face,...o}){
+ Object.assign(state.p,{x,z,yaw:face});yaw=o.yaw;pitch=o.pitch
+ // Sound and picture settings may have changed since this place was built.
+ muted=host.muted
+ if(quality!==host.quality){quality=host.quality;resize()}
+ for(const k of ['wolf','lyra'])if(state[k]&&o[k])Object.assign(state[k],o[k],{yaw:face})
+}
+return {ready,scene,view,stand,enter,resume,menu,keys,get playing(){return playing},
+ stop(){
+  playing=false;keys.clear();audio?.close();audio=null
+  window.onkeydown=window.onkeyup=window.onmouseup=window.onblur=window.onresize=document.onpointerlockchange=null
+  canvas.onmousedown=canvas.onmousemove=canvas.oncontextmenu=null
+ }}
+}

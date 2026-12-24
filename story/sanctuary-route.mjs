@@ -1,7 +1,10 @@
 import {battle,bearing,delta,distance,move,enemy} from './blade-combat.mjs'
+import {passed,target,spawn} from './threshold-route.mjs'
 const {PI,sin,cos,hypot,max,min,abs}=Math
-export const exit={x:0,z:-25}
+export const exit=target(5)
 export const aim=s=>s.phase==='escape'?exit:s.boss
+// The chapter opens inside the passage. The film starts where Zafu steps onto the inner ring.
+const inner=8.6,gate=11.1
 const clamp=(v,a,b)=>min(b,max(a,v))
 const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u)}
 const script=['hammer','hook','sweep','fracture','hook','hammer','sweep']
@@ -9,9 +12,12 @@ const fury=['sweep','reverse','fracture','hammer','hook','sweep','reverse','hook
 export function journey(send=()=>{},cp=''){
  let s,down=false
  function constrain(o){
+  if(s.phase==='enter'&&o.z>gate){o.x=clamp(o.x,-2.3,2.3);o.z=min(25.1,o.z);return}
   if(s.phase==='escape'&&s.gate<.86&&o.z<-10.2)o.z=-10.2
   if(s.phase==='escape'&&abs(o.x)<2.86&&o.z<-9){
-   o.z=max(-26,o.z);return
+   o.z=max(-38.5,o.z)
+   if(o.z<-28)o.x=clamp(o.x,-2.3,2.3)
+   return
   }
   if(s.phase==='escape'&&o.z<-11){o.x=clamp(o.x,-2.85,2.85);return}
   const r=hypot(o.x,o.z),limit=o===s.p?11.45:8.55
@@ -75,11 +81,16 @@ export function journey(send=()=>{},cp=''){
  const {p,tick,input}=s,f=s.boss=s.foes[0]
  Object.assign(p,{hp:250,maxHp:250,x:0,z:8,wolfCD:0})
  Object.assign(f,{boss:true,x:0,z:-3.5,hp:6200,max:6200,side:'L',exposed:0,constrain,action:'hammer',cd:1})
- Object.assign(s,{phase:'film',film:0,clock:0,impact:0,bond:true,wrists:{L:0,R:0},misses:0,pulses:0,gate:0})
+ Object.assign(s,{phase:cp?'film':'enter',film:0,clock:0,impact:0,bond:true,wrists:{L:0,R:0},misses:0,pulses:0,gate:0})
  const w=s.wolf=Object.assign(enemy(2.48,5.43,1,true),{role:'wolf',recover:0,rush:0,span:.32,yaw:PI})
  function clear(){
   p.attack=p.lock=null;p.guard=p.held=false;p.evade=p.buffer=p.run=p.hold=p.stun=p.chain=p.y=p.vy=0
   f.wind=f.swing=f.stun=f.exposed=f.flash=0;w.rush=0;s.freeze=0
+ }
+ // Everyone takes the place the film expects, whichever way Zafu came in.
+ function arrive(){
+  clear();s.phase='film';s.film=0
+  Object.assign(p,{x:0,z:8,yaw:PI});Object.assign(w,{x:2.48,z:5.43,yaw:PI})
  }
  function awaken(){
   s.phase='play';s.film=20;clear();p.inv=.85;p.hp=250
@@ -110,12 +121,15 @@ export function journey(send=()=>{},cp=''){
   if(cp==='Broken Altar'){p.z=-4;w.z=-2}
   emit('breach',f)
  }
+ s.arrive=arrive
+ if(!cp){const at=spawn(4);Object.assign(p,{...at,yaw:PI});Object.assign(w,{x:1.5,z:at.z-1.2})}
  if(cp==='Broken Altar'){s.film=20;escape()}
  else if(cp)awaken()
  s.input=k=>{
   if(s.result)return
   if(k==='up')down=false
   if(s.phase==='film'){if(k==='skip')awaken();return}
+  if(k==='skip')return
   if(k==='slash')down=true
   if(s.phase==='opening'&&k==='slash'){finish();return}
   if(s.phase==='vault')return
@@ -135,6 +149,7 @@ export function journey(send=()=>{},cp=''){
   if(d>.14){w.yaw=Math.atan2(x-w.x,z-w.z);w.x+=(x-w.x)*k;w.z+=(z-w.z)*k}
   else w.yaw=bearing(w,f)
   if(s.phase==='escape'&&w.z<-10)w.x=clamp(w.x,-2.28,2.28)
+  else if(s.phase==='enter'&&w.z>10.9)w.x=clamp(w.x,-2.2,2.2)
   else if(hypot(w.x,w.z)>11.48){const k=11.48/hypot(w.x,w.z);w.x*=k;w.z*=k}
   if(w.rush){
    w.rush=max(0,w.rush-dt)
@@ -166,6 +181,7 @@ export function journey(send=()=>{},cp=''){
   if(s.result||s.freeze||before!==s.phase)return
   follow(dt)
   p.wolfCD=max(0,p.wolfCD-dt)
+  if(s.phase==='enter'){if(p.z<inner&&!p.y&&!p.evade)arrive();return}
   const prev=s.clock;s.clock+=dt
   if(s.phase==='listen'){
    for(const beat of [1.35,2.35])if(prev<beat&&s.clock>=beat){
@@ -179,7 +195,7 @@ export function journey(send=()=>{},cp=''){
    s.misses++;s.clock=0;emit('ready',p)
   }else if(s.phase==='escape'){
    s.gate=min(1,s.clock/1.8)
-   if(p.z<-24&&!p.y)s.result='Escape'
+   if(passed(5,p))s.result='Escape'
   }
  }
  return s
